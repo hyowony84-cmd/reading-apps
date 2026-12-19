@@ -3,14 +3,14 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
-<title>문해력 학습 앱</title>
-<meta name="description" content="초4 추론 문해력 · 초6 한 문장 요약 문해력 — 매일 10일치 지문으로 문해력을 키워요.">
+<title>학습 앱</title>
+<meta name="description" content="초4 추론 문해력 · 초6 한 문장 요약 문해력 · 초6 과학 단어장 — 매일 조금씩 재미있게 공부해요.">
 <meta name="theme-color" content="#FFFDF7" media="(prefers-color-scheme: light)">
 <meta name="theme-color" content="#13151A" media="(prefers-color-scheme: dark)">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="default">
-<meta name="apple-mobile-web-app-title" content="문해력 학습">
+<meta name="apple-mobile-web-app-title" content="학습 앱">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ctext y='.9em' font-size='90'%3E📚%3C/text%3E%3C/svg%3E">
 <style>
 :root {
@@ -88,6 +88,7 @@ body {
 .section-label { font-size: 13px; font-weight: 800; color: var(--quiet); letter-spacing: 0.2px; margin: 4px 2px -6px; }
 .cards { display: grid; grid-template-columns: 1fr; gap: 16px; }
 @media (min-width: 620px) { .cards { grid-template-columns: 1fr 1fr; } }
+@media (min-width: 940px) { .wrap { max-width: 1040px; } .cards { grid-template-columns: repeat(3, 1fr); } }
 .app-card {
   display: flex;
   flex-direction: column;
@@ -104,6 +105,7 @@ body {
 .app-card:active { transform: translate(3px, 3px); box-shadow: 3px 3px 0 var(--ink); }
 .app-card.g4 { border-top: 12px solid var(--sky); }
 .app-card.g6 { border-top: 12px solid var(--lavender); }
+.app-card.sci { border-top: 12px solid var(--mint); }
 .card-top { display: flex; align-items: center; gap: 12px; }
 .card-emoji {
   width: 56px; height: 56px; flex-shrink: 0;
@@ -113,6 +115,7 @@ body {
 }
 .g4 .card-emoji { background: var(--sky); }
 .g6 .card-emoji { background: var(--lavender); }
+.sci .card-emoji { background: var(--mint); }
 .card-title {
   font-family: "Jua", "Apple SD Gothic Neo", system-ui, sans-serif;
   font-size: 21px; line-height: 1.25;
@@ -146,6 +149,7 @@ body {
 }
 .g4 .go-btn { background: var(--sky); color: #141414; border-color: #141414; box-shadow: 3px 3px 0 #141414; }
 .g6 .go-btn { background: var(--lavender); color: #141414; border-color: #141414; box-shadow: 3px 3px 0 #141414; }
+.sci .go-btn { background: var(--mint); color: #141414; border-color: #141414; box-shadow: 3px 3px 0 #141414; }
 .foot-note {
   font-size: 12.5px; line-height: 1.55; color: var(--quiet);
   text-align: center; padding: 4px 8px 0;
@@ -157,8 +161,8 @@ body {
   <header class="hero">
     <div class="hero-emoji" aria-hidden="true">📚</div>
     <div>
-      <div class="hero-title">문해력 학습 앱</div>
-      <div class="hero-sub">매일 한 지문씩, 10일 동안 문해력을 키워 봐요!</div>
+      <div class="hero-title">학습 앱</div>
+      <div class="hero-sub">매일 조금씩, 재미있게 공부해 봐요!</div>
     </div>
   </header>
 
@@ -206,6 +210,28 @@ body {
       </div>
       <div class="go-btn">초6 한 문장 요약 시작하기 →</div>
     </a>
+
+    <a class="app-card sci" href="./grade6-science/">
+      <div class="card-top">
+        <span class="card-emoji" aria-hidden="true">🔬</span>
+        <div>
+          <div class="card-title">초6 과학 단어장</div>
+          <div class="card-grade">초등학교 6학년 · 과학 · 60단원</div>
+        </div>
+      </div>
+      <p class="card-desc">2024·2023학년도 진단검사 과학 1~30번을 단어 학습 → 단어 퀴즈 → 개념 설명 → 기출 문제 4단계로 공부해요.</p>
+      <div class="pills">
+        <span class="pill">단어 카드</span>
+        <span class="pill">단어 퀴즈</span>
+        <span class="pill">개념 설명</span>
+        <span class="pill">기출 문제</span>
+      </div>
+      <div class="progress-row">
+        <div class="progress-text"><span>단어 익힘</span><span id="sciProgressText">0 / 600개</span></div>
+        <div class="bar-track"><div class="bar-fill" id="sciProgressBar"></div></div>
+      </div>
+      <div class="go-btn">초6 과학 단어장 시작하기 →</div>
+    </a>
   </div>
 
   <p class="foot-note">학습 기록은 이 브라우저에 저장돼요. 같은 휴대폰에서 다시 열면 이어서 공부할 수 있어요.</p>
@@ -225,6 +251,21 @@ body {
     if (textEl) textEl.textContent = done + " / 10일";
     if (barEl) barEl.style.width = Math.round((done / 10) * 100) + "%";
   });
+  var SCI_TOTAL = 600;
+  var sciDone = 0;
+  try {
+    var sciRaw = get("science_2024_app_state_v1");
+    var sciState = sciRaw ? JSON.parse(sciRaw) : null;
+    var sciLearned = sciState && sciState.learned;
+    if (sciLearned && typeof sciLearned === "object") {
+      Object.keys(sciLearned).forEach(function (k) { if (sciLearned[k]) sciDone++; });
+      if (sciDone > SCI_TOTAL) sciDone = SCI_TOTAL;
+    }
+  } catch (e) { sciDone = 0; }
+  var sciTextEl = document.getElementById("sciProgressText");
+  var sciBarEl = document.getElementById("sciProgressBar");
+  if (sciTextEl) sciTextEl.textContent = sciDone + " / " + SCI_TOTAL + "개";
+  if (sciBarEl) sciBarEl.style.width = Math.round((sciDone / SCI_TOTAL) * 100) + "%";
 })();
 </script>
 </body>

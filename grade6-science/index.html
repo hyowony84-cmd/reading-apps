@@ -1,0 +1,3140 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="초등 과학 단어장 — 중1 기초학력 진단검사 과학 2024·2023학년도 1~30번 60단원 600단어 학습">
+  <meta name="theme-color" content="#f4f7fb">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="default">
+  <meta name="apple-mobile-web-app-title" content="초6 과학 단어장">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ctext y='.9em' font-size='90'%3E%F0%9F%94%AC%3C/text%3E%3C/svg%3E">
+  <title>초등 과학 단어장 2024·2023학년도 통합판 (1~30번)</title>
+  <style>
+    :root {
+      --bg: #f4f7fb;
+      --card: #ffffff;
+      --ink: #0f172a;
+      --muted: #526071;
+      --line: #dbe3ee;
+      --blue: #0066ff;
+      --blue-soft: #eef5ff;
+      --green: #047857;
+      --green-soft: #ecfdf5;
+      --amber: #b45309;
+      --amber-soft: #fffbeb;
+      --red: #dc2626;
+      --red-soft: #fef2f2;
+      --hl: #fef08a;
+      --navy: #0b162a;
+      --shadow: 0 6px 20px rgba(15, 23, 42, 0.06);
+      --radius: 16px;
+    }
+
+    * {
+      box-sizing: border-box;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    body {
+      margin: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "Apple SD Gothic Neo", "Malgun Gothic", "Noto Sans KR", sans-serif;
+      background: var(--bg);
+      color: var(--ink);
+      line-height: 1.65;
+      padding-bottom: 108px;
+    }
+
+    .wrap {
+      max-width: 820px;
+      margin: 0 auto;
+      padding: 14px 14px 24px;
+    }
+
+    /* 상단 접이식 영역 (기본 접힘) */
+    .top-toggle-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      margin-bottom: 10px;
+    }
+
+    .btn-top-toggle {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      background: var(--card);
+      color: var(--ink);
+      border: 1px solid var(--line);
+      border-radius: 12px;
+      padding: 9px 14px;
+      font-size: 0.9rem;
+      font-weight: 700;
+      cursor: pointer;
+      box-shadow: var(--shadow);
+    }
+
+    .btn-top-toggle:hover {
+      border-color: var(--blue);
+      color: var(--blue);
+    }
+
+    .quick-badges {
+      display: flex;
+      gap: 6px;
+      flex-wrap: wrap;
+    }
+
+    .btn-mini {
+      background: var(--card);
+      color: var(--ink);
+      border: 1px solid var(--line);
+      border-radius: 11px;
+      padding: 8px 11px;
+      font-size: 0.84rem;
+      font-weight: 700;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+    }
+
+    .btn-mini.wrong-btn {
+      background: var(--red-soft);
+      border-color: #fecaca;
+      color: var(--red);
+    }
+
+    .btn-mini.reset-btn {
+      color: var(--muted);
+    }
+
+    .top-drawer {
+      display: none;
+      background: var(--card);
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      padding: 16px;
+      margin-bottom: 14px;
+      box-shadow: var(--shadow);
+    }
+
+    .top-drawer.open {
+      display: block;
+    }
+
+    .app-title-box {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      margin-bottom: 14px;
+    }
+
+    .app-title-left {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .logo-badge {
+      width: 46px;
+      height: 46px;
+      border-radius: 14px;
+      background: var(--blue);
+      color: #fff;
+      display: grid;
+      place-items: center;
+      font-size: 1.35rem;
+      font-weight: 800;
+      flex-shrink: 0;
+    }
+
+    .app-title {
+      margin: 0;
+      font-size: 1.15rem;
+      font-weight: 800;
+    }
+
+    .app-sub {
+      margin: 2px 0 0;
+      font-size: 0.85rem;
+      color: var(--muted);
+    }
+
+    .filter-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+      margin-bottom: 10px;
+    }
+
+    @media (max-width: 560px) {
+      .filter-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    select, input[type="text"] {
+      width: 100%;
+      padding: 11px 12px;
+      border-radius: 12px;
+      border: 1px solid var(--line);
+      background: #fff;
+      color: var(--ink);
+      font-size: 0.94rem;
+      font-family: inherit;
+    }
+
+    .search-row {
+      margin-bottom: 12px;
+    }
+
+    .progress-bar-box {
+      background: #f8fafc;
+      border: 1px solid var(--line);
+      border-radius: 12px;
+      padding: 10px 12px;
+    }
+
+    .progress-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 0.88rem;
+      font-weight: 700;
+      margin-bottom: 6px;
+    }
+
+    .progress-track {
+      width: 100%;
+      height: 10px;
+      background: #e2e8f0;
+      border-radius: 999px;
+      overflow: hidden;
+    }
+
+    .progress-fill {
+      height: 100%;
+      background: var(--green);
+      width: 0%;
+      transition: width 0.25s ease;
+    }
+
+    /* 단원 정보 카드 */
+    .unit-card {
+      background: var(--card);
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      padding: 16px 18px;
+      margin-bottom: 12px;
+      box-shadow: var(--shadow);
+    }
+
+    .unit-meta {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+      margin-bottom: 6px;
+    }
+
+    .pill {
+      display: inline-block;
+      padding: 3px 10px;
+      border-radius: 999px;
+      font-size: 0.78rem;
+      font-weight: 700;
+      background: var(--blue-soft);
+      color: var(--blue);
+    }
+
+    .pill.area {
+      background: #f1f5f9;
+      color: #334155;
+    }
+
+    .unit-count {
+      font-size: 0.86rem;
+      color: var(--muted);
+      font-weight: 600;
+    }
+
+    .unit-title {
+      margin: 4px 0 10px;
+      font-size: 1.25rem;
+      font-weight: 800;
+    }
+
+    .unit-subrow {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    .mastery-chip {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 6px 12px;
+      border-radius: 999px;
+      background: var(--green-soft);
+      color: var(--green);
+      font-size: 0.86rem;
+      font-weight: 800;
+    }
+
+    .unit-jump-btns {
+      display: flex;
+      gap: 6px;
+    }
+
+    .btn-ghost {
+      border: 1px solid var(--line);
+      background: #fff;
+      color: var(--ink);
+      border-radius: 10px;
+      padding: 6px 11px;
+      font-size: 0.84rem;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    .btn-ghost:disabled {
+      opacity: 0.4;
+      cursor: not-allowed;
+    }
+
+    /* 4단계 탭 */
+    .step-tabs {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 8px;
+      margin-bottom: 14px;
+    }
+
+    .step-tab {
+      background: var(--card);
+      border: 1px solid var(--line);
+      border-radius: 14px;
+      padding: 11px 6px;
+      text-align: center;
+      cursor: pointer;
+      transition: all 0.15s ease;
+      box-shadow: 0 2px 8px rgba(15, 23, 42, 0.04);
+    }
+
+    .step-tab .num {
+      display: inline-grid;
+      place-items: center;
+      width: 24px;
+      height: 24px;
+      border-radius: 999px;
+      background: #e2e8f0;
+      color: var(--ink);
+      font-size: 0.82rem;
+      font-weight: 800;
+      margin-bottom: 4px;
+    }
+
+    .step-tab .label {
+      display: block;
+      font-size: 0.84rem;
+      font-weight: 800;
+      color: #334155;
+      line-height: 1.25;
+    }
+
+    .step-tab.active {
+      background: var(--blue);
+      border-color: var(--blue);
+      color: #fff;
+    }
+
+    .step-tab.active .num {
+      background: #fff;
+      color: var(--blue);
+    }
+
+    .step-tab.active .label {
+      color: #fff;
+    }
+
+    /* 메인 학습 패널 */
+    .panel {
+      background: var(--card);
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      padding: 18px;
+      box-shadow: var(--shadow);
+    }
+
+    .mode-toolbar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      flex-wrap: wrap;
+      padding-bottom: 14px;
+      margin-bottom: 16px;
+      border-bottom: 1px solid var(--line);
+    }
+
+    .mode-hint {
+      font-size: 0.9rem;
+      font-weight: 700;
+      color: var(--muted);
+    }
+
+    .mode-hint strong {
+      color: var(--blue);
+    }
+
+    .seg-group {
+      display: inline-flex;
+      background: #f1f5f9;
+      padding: 4px;
+      border-radius: 12px;
+      gap: 4px;
+    }
+
+    .seg-btn {
+      border: none;
+      background: transparent;
+      padding: 7px 13px;
+      border-radius: 9px;
+      font-size: 0.86rem;
+      font-weight: 800;
+      color: #475569;
+      cursor: pointer;
+    }
+
+    .seg-btn.active {
+      background: #fff;
+      color: var(--blue);
+      box-shadow: 0 2px 6px rgba(15, 23, 42, 0.08);
+    }
+
+    /* 1단계: 단어카드 (뒤집기 없이 처음부터 모두 노출) */
+    .flashcard-counter {
+      text-align: center;
+      font-size: 0.88rem;
+      font-weight: 700;
+      color: var(--muted);
+      margin-bottom: 10px;
+    }
+
+    .vocab-card-full {
+      border: 2px solid #cbd5e1;
+      border-radius: 18px;
+      padding: 22px 20px;
+      background: #fff;
+    }
+
+    .vocab-card-full.learned {
+      border-color: #6ee7b7;
+      background: #fafffd;
+    }
+
+    .vc-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      margin-bottom: 10px;
+    }
+
+    .vc-word {
+      font-size: 1.8rem;
+      font-weight: 900;
+      color: var(--ink);
+      margin: 0;
+    }
+
+    .vc-hanja-box {
+      background: #f8fafc;
+      border: 1px solid var(--line);
+      border-radius: 12px;
+      padding: 10px 14px;
+      margin: 12px 0;
+      font-size: 0.96rem;
+    }
+
+    .vc-hanja-label {
+      font-size: 0.78rem;
+      font-weight: 800;
+      color: var(--muted);
+      display: block;
+      margin-bottom: 2px;
+    }
+
+    .vc-meaning {
+      font-size: 1.08rem;
+      font-weight: 700;
+      color: var(--ink);
+      margin: 12px 0 8px;
+    }
+
+    .vc-english-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      background: var(--blue-soft);
+      border-radius: 12px;
+      padding: 10px 14px;
+      margin: 10px 0 16px;
+    }
+
+    .vc-english {
+      font-size: 1.05rem;
+      font-weight: 800;
+      color: var(--blue);
+    }
+
+    .vc-actions {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .btn-tts {
+      border: 1px solid var(--line);
+      background: #fff;
+      color: var(--ink);
+      border-radius: 10px;
+      padding: 7px 12px;
+      font-size: 0.84rem;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    .btn-learn {
+      border: 1px solid var(--line);
+      background: #f8fafc;
+      color: var(--ink);
+      border-radius: 11px;
+      padding: 10px 15px;
+      font-size: 0.9rem;
+      font-weight: 800;
+      cursor: pointer;
+      flex: 1;
+    }
+
+    .btn-learn.is-learned {
+      background: var(--green);
+      border-color: var(--green);
+      color: #fff;
+    }
+
+    .card-nav-row {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+      margin-top: 14px;
+    }
+
+    .btn-nav-card {
+      padding: 12px 14px;
+      border-radius: 12px;
+      border: 1px solid var(--line);
+      background: #fff;
+      color: var(--ink);
+      font-size: 0.95rem;
+      font-weight: 800;
+      cursor: pointer;
+    }
+
+    .btn-nav-card:disabled {
+      opacity: 0.4;
+      cursor: not-allowed;
+    }
+
+    /* 단어 전체보기: 단어별 가로형 상세 카드 */
+    .vocab-table-wrap {
+      width: 100%;
+      display: flex;
+      flex-direction: column;
+      gap: 9px;
+    }
+
+    .vocab-word-card {
+      width: 100%;
+      box-sizing: border-box;
+      padding: 12px 14px;
+      border: 1px solid var(--line);
+      border-radius: 13px;
+      background: #fff;
+    }
+
+    .vocab-word-card.learned-row {
+      background: #f0fdf4;
+      border-color: #bbf7d0;
+    }
+
+    .vocab-word-head {
+      display: flex;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 7px;
+      margin-bottom: 6px;
+    }
+
+    .vocab-word-title {
+      color: #b91c1c;
+      font-size: 1.02rem;
+      font-weight: 900;
+    }
+
+    .vocab-word-hanja {
+      color: #475569;
+      font-size: 0.88rem;
+      font-weight: 600;
+    }
+
+    .vocab-word-meaning {
+      color: var(--ink);
+      font-size: 0.92rem;
+      line-height: 1.55;
+      overflow-wrap: anywhere;
+      margin: 3px 0;
+    }
+
+    .vocab-word-english {
+      color: var(--blue);
+      font-size: 0.9rem;
+      font-weight: 700;
+      line-height: 1.5;
+      overflow-wrap: anywhere;
+      margin: 3px 0 8px;
+    }
+
+    .vocab-word-actions {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    @media (max-width: 560px) {
+      .vocab-word-card { padding: 10px 11px; }
+      .vocab-word-title { font-size: 0.98rem; }
+      .vocab-word-meaning, .vocab-word-english { font-size: 0.86rem; }
+    }
+
+    /* 2단계: 단어 퀴즈 (한자 힌트 숨김) */
+    .quiz-progress {
+      font-size: 0.88rem;
+      font-weight: 700;
+      color: var(--muted);
+      margin-bottom: 10px;
+    }
+
+    .quiz-prompt-box {
+      background: #f8fafc;
+      border: 1px solid var(--line);
+      border-radius: 16px;
+      padding: 18px;
+      margin-bottom: 14px;
+    }
+
+    .quiz-tag {
+      font-size: 0.78rem;
+      font-weight: 800;
+      color: var(--blue);
+      margin-bottom: 6px;
+      display: block;
+    }
+
+    .quiz-meaning {
+      font-size: 1.15rem;
+      font-weight: 800;
+      margin: 0 0 10px;
+    }
+
+    .quiz-eng {
+      display: inline-block;
+      background: var(--blue-soft);
+      color: var(--blue);
+      padding: 5px 12px;
+      border-radius: 999px;
+      font-size: 0.92rem;
+      font-weight: 800;
+    }
+
+    .choice-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+    }
+
+    @media (max-width: 520px) {
+      .choice-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    .choice-btn {
+      padding: 13px 14px;
+      border-radius: 12px;
+      border: 1px solid var(--line);
+      background: #fff;
+      color: var(--ink);
+      font-size: 1rem;
+      font-weight: 800;
+      text-align: left;
+      cursor: pointer;
+    }
+
+    .choice-btn:hover:not(:disabled) {
+      border-color: var(--blue);
+      background: var(--blue-soft);
+    }
+
+    .choice-btn.correct {
+      background: var(--green-soft);
+      border-color: var(--green);
+      color: var(--green);
+    }
+
+    .choice-btn.wrong {
+      background: var(--red-soft);
+      border-color: var(--red);
+      color: var(--red);
+    }
+
+    .type-row {
+      display: flex;
+      gap: 8px;
+    }
+
+    .btn-primary {
+      background: var(--blue);
+      color: #fff;
+      border: none;
+      border-radius: 12px;
+      padding: 11px 16px;
+      font-size: 0.94rem;
+      font-weight: 800;
+      cursor: pointer;
+      white-space: nowrap;
+    }
+
+    .feedback-box {
+      margin-top: 14px;
+      padding: 14px 16px;
+      border-radius: 14px;
+      border: 1px solid var(--line);
+      background: #f8fafc;
+    }
+
+    .feedback-box.ok {
+      background: var(--green-soft);
+      border-color: #a7f3d0;
+      color: #064e3b;
+    }
+
+    .feedback-box.no {
+      background: var(--red-soft);
+      border-color: #fecaca;
+      color: #7f1d1d;
+    }
+
+    .quiz-next-wrap {
+      margin-top: 12px;
+      display: flex;
+      justify-content: flex-end;
+    }
+
+    /* 3단계: 개념 설명 원문 + 하이라이트 팝업 */
+    .passage-heading {
+      margin: 0 0 14px;
+      font-size: 1.25rem;
+      font-weight: 900;
+      color: #6d28d9;
+      text-align: center;
+    }
+
+    .passage-para {
+      margin: 0 0 12px;
+      font-size: 1rem;
+      line-height: 1.8;
+    }
+
+    .word-hl {
+      background: var(--hl);
+      padding: 1px 4px;
+      border-radius: 5px;
+      font-weight: 700;
+      cursor: pointer;
+      border-bottom: 1px dashed #ca8a04;
+    }
+
+    .word-hl:hover {
+      background: #fde047;
+    }
+
+    .passage-tip {
+      margin-top: 14px;
+      padding: 10px 14px;
+      border-radius: 12px;
+      background: var(--amber-soft);
+      color: var(--amber);
+      font-size: 0.86rem;
+      font-weight: 700;
+    }
+
+    /* 4단계: 기출문제 + PDF 그림 */
+    .exam-q-title {
+      font-size: 1.06rem;
+      font-weight: 800;
+      margin: 0 0 14px;
+    }
+
+    .exam-question-text { font-size: 1.04rem; line-height: 1.75; font-weight: 800; color: var(--text); margin: 12px 0 16px; white-space: pre-wrap; }
+    .exam-opt-list { list-style: none; margin: 0; padding: 0; display: grid; gap: 9px; }
+    .exam-opt-text { display: flex; align-items: flex-start; gap: 9px; padding: 11px 12px; border: 1px solid var(--line); border-radius: 11px; background: var(--surface); line-height: 1.6; }
+    .exam-opt-number { flex: 0 0 24px; font-weight: 900; color: var(--blue); }
+    .exam-text-card {
+      background: #fff;
+      border: 1px solid var(--line);
+      border-radius: 14px;
+      padding: 16px;
+      line-height: 1.8;
+    }
+    .exam-passage-paragraph {
+      margin: 0 0 12px;
+      white-space: pre-wrap;
+      word-break: keep-all;
+      overflow-wrap: anywhere;
+      line-height: 1.85;
+    }
+    .exam-source-note {
+      margin: 16px 0 0;
+      padding: 10px 12px;
+      border-radius: 10px;
+      background: #f8fafc;
+      color: var(--muted);
+      font-size: .82rem;
+    }
+
+    .exam-figure-box {
+      background: #f8fafc;
+      border: 1px solid var(--line);
+      border-radius: 14px;
+      padding: 12px;
+      margin-bottom: 14px;
+      text-align: center;
+    }
+
+    .exam-figure-caption {
+      font-size: 0.8rem;
+      color: var(--muted);
+      margin-top: 6px;
+      font-weight: 600;
+    }
+
+    .exam-box-quote {
+      border: 1px solid #cbd5e1;
+      background: #fff;
+      border-radius: 12px;
+      padding: 12px 14px;
+      margin-bottom: 14px;
+      font-size: 0.95rem;
+    }
+
+    .exam-opt-list {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .exam-opt-btn {
+      width: 100%;
+      text-align: left;
+      padding: 12px 14px;
+      border-radius: 12px;
+      border: 1px solid var(--line);
+      background: #fff;
+      color: var(--ink);
+      font-size: 0.95rem;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+
+    .exam-opt-btn:disabled { opacity: 1; cursor: default; }
+    .exam-opt-btn .exam-opt-number { display:inline-block; min-width:25px; color:var(--blue); font-weight:900; }
+    .exam-opt-btn.correct {
+      background: var(--green-soft);
+      border-color: var(--green);
+      color: var(--green);
+    }
+
+    .exam-opt-btn.wrong {
+      background: var(--red-soft);
+      border-color: var(--red);
+      color: var(--red);
+    }
+
+    .explanation-card {
+      margin-top: 14px;
+      padding: 14px 16px;
+      border-radius: 14px;
+      background: #f0f9ff;
+      border: 1px solid #bae6fd;
+      color: #0c4a6e;
+      font-size: 0.93rem;
+    }
+
+    /* 최하단 단계 이동 바 (이미지 스타일 반영) */
+    .bottom-stage-bar {
+      position: fixed;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      background: rgba(255, 255, 255, 0.97);
+      border-top: 1px solid var(--line);
+      box-shadow: 0 -6px 24px rgba(15, 23, 42, 0.08);
+      z-index: 50;
+    }
+
+    .bottom-stage-inner {
+      max-width: 820px;
+      margin: 0 auto;
+      padding: 10px 14px;
+      display: grid;
+      grid-template-columns: 1fr auto 1.35fr;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .btn-prev-stage {
+      background: #f1f5f9;
+      color: #475569;
+      border: 1px solid var(--line);
+      border-radius: 14px;
+      padding: 12px 10px;
+      font-size: 0.92rem;
+      font-weight: 800;
+      cursor: pointer;
+      line-height: 1.2;
+    }
+
+    .btn-prev-stage:disabled {
+      opacity: 0.45;
+      cursor: not-allowed;
+    }
+
+    .stage-indicator {
+      text-align: center;
+      font-size: 0.95rem;
+      font-weight: 900;
+      color: var(--ink);
+      padding: 0 4px;
+      white-space: nowrap;
+    }
+
+    .btn-next-stage {
+      background: var(--blue);
+      color: #fff;
+      border: none;
+      border-radius: 14px;
+      padding: 12px 12px;
+      font-size: 0.92rem;
+      font-weight: 800;
+      cursor: pointer;
+      line-height: 1.25;
+      box-shadow: 0 4px 12px rgba(0, 102, 255, 0.25);
+    }
+
+    .btn-next-stage.unit-complete {
+      background: var(--green);
+      box-shadow: 0 4px 12px rgba(4, 120, 87, 0.25);
+    }
+
+    /* 모달 (단어 팝업 & 오답노트) */
+    .modal-backdrop {
+      display: none;
+      position: fixed;
+      inset: 0;
+      background: rgba(15, 23, 42, 0.55);
+      z-index: 100;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+    }
+
+    .modal-backdrop.open {
+      display: flex;
+    }
+
+    .modal-card {
+      background: #fff;
+      border-radius: 18px;
+      max-width: 560px;
+      width: 100%;
+      max-height: 82vh;
+      overflow-y: auto;
+      padding: 20px;
+      box-shadow: 0 20px 50px rgba(0, 0, 0, 0.25);
+    }
+
+    .modal-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 12px;
+    }
+
+    .modal-title {
+      margin: 0;
+      font-size: 1.15rem;
+      font-weight: 900;
+    }
+
+    .btn-close {
+      border: none;
+      background: #f1f5f9;
+      color: var(--ink);
+      width: 34px;
+      height: 34px;
+      border-radius: 999px;
+      font-size: 1.1rem;
+      font-weight: 800;
+      cursor: pointer;
+    }
+
+    .wrong-item {
+      border: 1px solid var(--line);
+      border-radius: 12px;
+      padding: 12px;
+      margin-bottom: 10px;
+      background: #fff;
+    }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <!-- 상단 접기/펼치기 바 (기본 접힘) -->
+    <div class="top-toggle-row">
+      <button type="button" class="btn-top-toggle" id="btnTopToggle" onclick="toggleTopDrawer()">
+        <span id="topToggleIcon">▼</span>
+        <span id="topToggleText">단원 · 진도 메뉴 열기</span>
+      </button>
+      <div class="quick-badges">
+        <button type="button" class="btn-mini wrong-btn" onclick="openWrongModal()">
+          오답노트 <strong id="wrongCountBadge">0</strong>
+        </button>
+        <button type="button" class="btn-mini reset-btn" onclick="resetAllProgress()">
+          초기화
+        </button>
+      </div>
+    </div>
+
+    <!-- 접히는 상단 메뉴 영역 -->
+    <div class="top-drawer" id="topDrawer">
+      <div class="app-title-box">
+        <div class="app-title-left">
+          <div class="logo-badge">과</div>
+          <div>
+            <h1 class="app-title">초등 과학 단어장 (2024·2023학년도 통합판)</h1>
+            <p class="app-sub">중1 기초학력 진단검사 과학 2024·2023학년도 각 1~30번 수록</p>
+          </div>
+        </div>
+      </div>
+
+      <div class="filter-grid">
+        <select id="yearFilter" onchange="applyFilters()">
+          <option value="전체">전체 학년도 (60단원)</option>
+          <option value="2024학년도">2024학년도 (30단원)</option>
+          <option value="2023학년도">2023학년도 (30단원)</option>
+        </select>
+        <select id="areaFilter" onchange="applyFilters()">
+          <option value="전체">전체 과학 영역 (60단원)</option>
+          <option value="지구과학">지구과학</option>
+          <option value="화학">화학</option>
+          <option value="생명과학">생명과학</option>
+          <option value="물리">물리</option>
+        </select>
+
+        <select id="unitSelect" onchange="selectUnitById(this.value)"></select>
+      </div>
+
+      <div class="search-row">
+        <input type="text" id="searchInput" placeholder="단원명 또는 단어 검색 (예: 자전, 산소, 광합성, 전기)" oninput="applyFilters()" />
+      </div>
+
+      <div class="progress-bar-box">
+        <div class="progress-top">
+          <span>전체 단어 익힘률</span>
+          <span id="totalProgressText">0% (0/600)</span>
+        </div>
+        <div class="progress-track">
+          <div class="progress-fill" id="totalProgressFill"></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- 단원 카드 -->
+    <div class="unit-card">
+      <div class="unit-meta">
+        <span class="pill" id="unitYearPill">2024학년도</span>
+        <span class="pill area" id="unitAreaPill">지구과학</span>
+        <span class="unit-count" id="unitPositionText">1 / 30 단원</span>
+      </div>
+      <h2 class="unit-title" id="unitTitleText">1번 · 지구의 자전과 공전</h2>
+      <div class="unit-subrow">
+        <div class="mastery-chip" id="unitLearnedBadge">단어 익힘 0 / 10</div>
+        <div class="unit-jump-btns">
+          <button type="button" class="btn-ghost" id="btnPrevUnit" onclick="moveUnit(-1)">이전 단원</button>
+          <button type="button" class="btn-ghost" id="btnNextUnit" onclick="moveUnit(1)">다음 단원</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- 4단계 탭 -->
+    <div class="step-tabs">
+      <button type="button" class="step-tab active" data-step="1" onclick="setStep(1)">
+        <span class="num">1</span>
+        <span class="label">단어 학습</span>
+      </button>
+      <button type="button" class="step-tab" data-step="2" onclick="setStep(2)">
+        <span class="num">2</span>
+        <span class="label">단어 퀴즈</span>
+      </button>
+      <button type="button" class="step-tab" data-step="3" onclick="setStep(3)">
+        <span class="num">3</span>
+        <span class="label">개념 설명</span>
+      </button>
+      <button type="button" class="step-tab" data-step="4" onclick="setStep(4)">
+        <span class="num">4</span>
+        <span class="label">기출 문제</span>
+      </button>
+    </div>
+
+    <!-- 본문 패널 -->
+    <div class="panel" id="mainPanel"></div>
+  </div>
+
+  <!-- 최하단 단계 넘기기 바 -->
+  <div class="bottom-stage-bar">
+    <div class="bottom-stage-inner">
+      <button type="button" class="btn-prev-stage" id="btnPrevStage" onclick="prevStage()">
+        &lt; 이전<br />단계
+      </button>
+      <div class="stage-indicator" id="stageIndicatorText">1 / 4 단계</div>
+      <button type="button" class="btn-next-stage" id="btnNextStage" onclick="nextStage()">
+        다음: 단어<br />퀴즈 &gt;
+      </button>
+    </div>
+  </div>
+
+  <!-- 단어 팝업 모달 (3단계 설명 글 단어 클릭 시) -->
+  <div class="modal-backdrop" id="wordModal" onclick="closeModalOnBackdrop(event, 'wordModal')">
+    <div class="modal-card">
+      <div class="modal-head">
+        <h3 class="modal-title" id="wmWord">단어</h3>
+        <button type="button" class="btn-close" onclick="closeModal('wordModal')">×</button>
+      </div>
+      <div id="wmBody"></div>
+    </div>
+  </div>
+
+  <!-- 오답노트 모달 -->
+  <div class="modal-backdrop" id="wrongModal" onclick="closeModalOnBackdrop(event, 'wrongModal')">
+    <div class="modal-card">
+      <div class="modal-head">
+        <h3 class="modal-title">오답노트</h3>
+        <button type="button" class="btn-close" onclick="closeModal('wrongModal')">×</button>
+      </div>
+      <div id="wrongListBody"></div>
+    </div>
+  </div>
+
+  <script>
+    const EXAM_DATA = {"2024-01":{"question":"지구의 자전과 공전의 공통점으로 옳은 것은?","options":["회전축","회전하는 속도","회전하는 방향","회전하는 거리","한 바퀴 회전하는 데 걸리는 시간"],"note":""},"2024-02":{"question":"우리나라가 겨울일 때 여름철 별자리인 거문고자리를 볼 수 없는 까닭은?","options":["여름철 별자리의 크기가 너무 작기 때문이다.","여름철 별자리가 너무 멀리 떨어져 있기 때문이다.","여름철 별자리가 어두운 별들로 이루어져 있기 때문이다.","여름철 별자리가 태양 반대 방향에 있어 태양 빛이 없기 때문이다.","여름철 별자리가 태양과 같은 방향에 있어 태양 빛 때문에 볼 수 없기 때문이다."],"note":"별자리 그림이 포함된 문항입니다."},"2024-03":{"question":"다음은 여러 날 동안 관찰한 달의 모양을 설명한 것이다. 빈칸에 들어갈 알맞은 말을 순서대로 나열한 것은?","options":["왼, 왼, 오른","왼, 오른, 왼","왼, 오른, 오른","오른, 왼, 오른","오른, 오른, 왼"],"note":"달 모양 변화 그림이 포함된 문항입니다."},"2024-04":{"question":"기체 발생 장치에서 핀치 집게를 조절하여 묽은 과산화 수소수를 조금씩 흘려 보낼 때 나타나는 현상에 대한 설명으로 옳은 것은?","options":["아무런 변화가 없다.","ㄱ자 유리관 끝에서 물이 나온다.","ㄱ자 유리관 끝에서 거품이 나온다.","가지 달린 삼각 플라스크가 차가워진다.","가지 달린 삼각 플라스크에서 연기가 나온다."],"note":"기체 발생 장치 그림이 포함된 문항입니다."},"2024-05":{"question":"다음과 같이 탄산음료를 컵에 따를 때 볼 수 있는 기체에 대한 설명으로 옳은 것은?","options":["냄새가 난다.","색깔이 있다.","금속을 녹슬게 한다.","석회수를 뿌옇게 한다.","다른 물질이 타는 것을 돕는 성질이 있다."],"note":"탄산음료 그림이 포함된 문항입니다."},"2024-06":{"question":"다음은 온도에 따른 기체의 부피 변화를 알아보는 실험이다. (가) 과정에서 나타나는 현상으로 옳은 것은?","options":["아무런 변화가 없다.","물방울이 점점 작아진다.","물방울이 위로 올라간다.","물방울이 아래로 내려간다.","물방울이 여러 개로 나누어진다."],"note":"플라스틱 스포이트를 뜨거운 물이 든 비커에 넣는 실험입니다."},"2024-07":{"question":"식물 세포와 동물 세포의 공통점이 아닌 것은?","options":["핵이 있다.","세포벽이 있다.","세포막이 있다.","대부분 크기가 매우 작아 맨눈으로 관찰하기 어렵다.","크기와 모양이 다양하고 그에 따라 하는 일도 다르다."],"note":"세포 그림이 포함된 문항입니다."},"2024-08":{"question":"다음은 식물의 어떤 부분을 확대한 것이다. ㉠ 부분에서 하는 일은?","options":["물을 흡수한다.","양분을 저장한다.","식물을 지지한다.","물을 밖으로 내보낸다.","물이 이동하는 통로이다."],"note":"식물 뿌리털 그림이 포함된 문항입니다."},"2024-09":{"question":"증산 작용에 대한 설명으로 옳지 않은 것은?","options":["주로 잎에서 일어난다.","빛, 이산화 탄소, 물이 필요하다.","식물의 온도를 조절하는 역할도 한다.","물이 기공을 통해 식물 밖으로 나가는 것이다.","뿌리에서 흡수한 물이 식물 꼭대기까지 올라가도록 돕는다."],"note":""},"2024-10":{"question":"다음 설명에 해당하는 것의 기호와 이름을 옳게 짝 지은 것은? (꽃받침과 수술대로 이루어져 있다. 꽃가루를 만든다.)","options":["ㄱ - 암술","ㄱ - 수술","ㄴ - 꽃잎","ㄷ - 수술","ㄹ - 꽃받침"],"note":"꽃 구조 그림의 기호를 함께 확인하는 문항입니다."},"2024-11":{"question":"레이저 지시기의 빛을 수조 위쪽에서 아래쪽으로 비스듬히 비추었을 때, 빛이 나아가는 모습으로 옳은 것은?","options":[],"note":"빛의 진행 경로가 그림 선택지로 제시된 문항입니다."},"2024-12":{"question":"물속에 있는 물체의 모습이 실제와 다르게 보이는 예로 옳지 않은 것은?","options":["물이 얕아 보일 때","물에 잠긴 다리가 짧아 보일 때","햇빛이 거울에 비쳐 반짝거릴 때","물에 잠긴 물체가 실제와 다르게 보일 때","눈에 보이는 다슬기를 한 번에 잡을 수 없을 때"],"note":""},"2024-13":{"question":"다음은 볼록 렌즈와 평면 유리를 통과한 햇빛이 하얀색 도화지에 만든 원의 크기이다. 실험 결과를 바르게 짝 지은 것은?","options":[],"note":"거리별 원의 크기와 선택지가 표·그림으로 제시된 문항입니다."},"2024-14":{"question":"전자석의 극을 바꾸는 방법으로 알맞은 것은?","options":["전지 여러 개를 직렬로 연결한다.","전자석을 만들 때 에나멜선을 더 많이 감는다.","전자석을 만들 때 에나멜선 끝부분을 사포로 더 많이 벗긴다.","전자석을 만들 때 둥근머리 볼트 대신 나무젓가락을 사용한다.","전지의 극을 반대로 하여 전선에 흐르는 전류의 방향을 반대로 바꾼다."],"note":""},"2024-15":{"question":"다음 전기 회로에서 전구에 불이 켜지지 않는 까닭으로 옳은 것은?","options":["전구가 고장 났기 때문이다.","전지가 오래되었기 때문이다.","스위치를 연결하지 않았기 때문이다.","전지를 전지 끼우개에 끼워서 연결했기 때문이다.","전구에 연결된 전선을 모두 전지의 (-)극에만 연결했기 때문이다."],"note":"전기 회로 그림이 포함된 문항입니다."},"2024-16":{"question":"다음 전기 회로에 대한 설명으로 옳은 것은?","options":["전지를 병렬로 연결하였다.","전구를 직렬로 연결하였다.","전지 두 개를 서로 같은 극끼리 연결하였다.","전구의 불이 꺼져도 나머지 전구에는 불이 켜진다.","전구 두 개를 한 줄로 연결했을 때보다 전구 불이 더 밝다."],"note":"전기 회로 그림이 포함된 문항입니다."},"2024-17":{"question":"태양의 남중 고도에 대한 설명으로 옳은 것은?","options":["하루 중 기온이 가장 높을 때의 고도이다.","하루 중 태양 고도가 가장 높을 때의 고도이다.","하루 중 그림자 길이가 가장 길 때의 고도이다.","하루 중 태양이 정북쪽에 위치할 때의 고도이다.","우리나라에서는 오후 2시 30분 무렵에 측정할 수 있다."],"note":""},"2024-18":{"question":"다음은 수호와 해민이가 나눈 대화의 일부이다. 빈칸에 들어갈 말을 바르게 짝 지은 것은?","options":["짧아졌어 - 기온","짧아졌어 - 태양 고도","변함없어 - 태양 고도","길어졌어 - 기온","길어졌어 - 태양 고도"],"note":"대화 말풍선이 포함된 문항입니다."},"2024-19":{"question":"다음은 태양이 남중했을 때의 모습이다. (가), (나), (다)의 계절을 바르게 짝 지은 것은?","options":[],"note":"태양 남중 고도 그림과 계절 조합 선택지가 그림으로 제시된 문항입니다."},"2024-20":{"question":"다음은 태양과 지구의 모습을 나타낸 그림이다. 지구가 (가), (나) 위치에 있을 때에 대한 설명으로 옳은 것은? (단, 태양과 지구의 상대적인 크기와 거리는 고려하지 않음.)","options":["지구가 (가)에 있을 때 우리나라는 가을이다.","지구가 (나)에 있을 때 우리나라는 겨울이다.","지구가 (가)에 있을 때 우리나라에서는 낮의 길이가 더 짧다.","지구가 (나)에 있을 때 우리나라에서는 태양의 남중 고도가 더 높다.","지구가 (가)에 있을 때 남반구에 있는 뉴질랜드와 우리나라의 계절은 같다."],"note":"태양과 지구의 위치 그림이 포함된 문항입니다."},"2024-21":{"question":"다음과 같이 초가 탈 때 관찰할 수 있는 현상으로 옳지 않은 것은?","options":["불꽃 모양은 위아래로 길쭉하다.","시간이 지날수록 초의 길이가 짧아진다.","손을 가까이 하면 손이 점점 따뜻해진다.","불꽃의 위치에 관계없이 밝기는 모두 같다.","심지 윗부분은 검은색이고, 아랫부분은 하얀색이다."],"note":"초와 불꽃 그림이 포함된 문항입니다."},"2024-22":{"question":"초가 연소할 때에 생기는 물질을 알아보기 위해 다음과 같은 실험을 하였다. 염화 코발트 종이의 색깔 변화로 옳은 것은?","options":["푸른색 → 흰색","푸른색 → 푸른색","푸른색 → 붉은색","푸른색 → 노란색","푸른색 → 검은색"],"note":"투명한 아크릴 통 안쪽 벽면에 푸른색 염화 코발트 종이를 붙이고 촛불을 넣는 실험입니다."},"2024-23":{"question":"불을 끄기 위한 조건으로 옳은 것은?","options":["탈 물질을 공급한다.","산소 공급을 막는다.","산소를 계속 공급한다.","이산화 탄소 공급을 막는다.","발화점 이상으로 온도를 높인다."],"note":""},"2024-24":{"question":"뼈에 대한 설명으로 옳지 않은 것은?","options":["운동 기관이다.","몸을 지지하는 역할을 한다.","심장, 폐, 뇌 등을 보호한다.","우리 몸의 형태를 만들어 준다.","길이가 줄어들거나 늘어나면서 몸을 움직이게 한다."],"note":""},"2024-25":{"question":"다음은 호흡 기관을 나타낸 그림이다. 호흡 기관의 이름을 옳게 짝 지은 것은?","options":["㉠ - 코","㉡ - 기관지","㉢ - 기관","㉣ - 폐"],"note":"호흡 기관 그림과 번호가 포함된 문항입니다."},"2024-26":{"question":"배설 기관끼리 바르게 짝 지은 것은?","options":["간, 쓸개","위, 항문","심장, 혈관","콩팥, 방광","큰창자, 작은창자"],"note":""},"2024-27":{"question":"심장의 위치와 생김새에 대한 설명으로 옳은 것은?","options":["주먹 모양이다.","온몸에 퍼져 있다.","등허리 쪽에 있다.","강낭콩 모양으로 두 개 있다.","가늘고 긴 관이 복잡하게 얽힌 모양이다."],"note":""},"2024-28":{"question":"햇빛을 받아 광합성을 하여 살아가는 데 필요한 에너지를 얻는 생물끼리 옳게 짝 지은 것은?","options":["뱀, 벼","뱀, 토끼","뱀, 감나무","벼, 감나무","토끼, 감나무"],"note":""},"2024-29":{"question":"다음은 민석이가 점심을 먹고 축구를 할 때 나타나는 에너지 전환 과정이다. 빈칸에 들어갈 에너지 형태로 옳은 것은?","options":["빛에너지","열에너지","운동 에너지","위치 에너지","전기 에너지"],"note":"에너지 전환 과정 그림이 포함된 문항입니다."},"2024-30":{"question":"어느 학교의 에너지 이용 실태이다. 다음 중 개선해야 할 것은?","options":["창문이 단창으로 되어 있다.","교실 벽에 단열재를 사용하였다.","옥상에 태양열 발전기를 설치하였다.","발광 다이오드(LED)등이 설치되어 있다.","에너지 절약 표시가 붙어 있는 제품을 사용했다."],"note":"학교 에너지 이용 실태 그림이 포함된 문항입니다."},"2023-01":{"question":"다음은 하루 동안 같은 장소에서 달을 관측하여 기록한 것이다. (가)~(마)에서 먼저 관측한 달부터 순서대로 옳게 나타낸 것은?","options":[],"note":"달 모양 관측 그림과 순서 조합 선택지가 그림으로 제시된 문항입니다."},"2023-02":{"question":"다음 중 낮과 밤에 대한 설명으로 옳지 않은 것은?","options":["태양 빛을 받는 쪽은 낮이 된다.","태양이 달에 가려지면 밤이 된다.","밤은 태양 빛을 받지 못할 때를 말한다.","지구가 자전하기 때문에 낮과 밤이 생긴다.","낮과 밤은 하루에 한 번씩 번갈아 나타난다."],"note":""},"2023-03":{"question":"지구의의 우리나라에 관측자 모형을 붙인 다음, 네 사람이 별자리 ㄱ~ㄹ을 전등 쪽으로 들고 지구의를 서쪽에서 동쪽으로 공전시켰다. (다) 위치에서 우리나라가 한밤일 때 관측자 모형에게 가장 잘 보이는 별자리는?","options":["ㄱ","ㄴ","ㄷ","ㄹ","모두 잘 보인다."],"note":"지구의와 별자리 위치 그림이 포함된 문항입니다."},"2023-04":{"question":"다음은 어느 날 밤의 하늘을 관찰하는 모습이다. 이 날로부터 약 30일 후에 볼 수 있는 달의 모양은?","options":[],"note":"달 모양 그림 선택지로 제시된 문항입니다."},"2023-05":{"question":"다음 중 산소가 이용된 예로 옳은 것은?","options":[],"note":"그림 선택지로 제시된 문항입니다."},"2023-06":{"question":"다음 중 집기병 안에 들어 있는 기체가 이산화 탄소인지 확인할 수 있는 방법으로 알맞은 것은?","options":["색깔을 관찰한다.","식초를 넣어 본다.","냄새를 맡아 본다.","석회수를 넣고 흔들어 본다.","꺼진 성냥을 집기병에 넣어 본다."],"note":""},"2023-07":{"question":"다음 실험을 통해 알 수 있는 온도 변화에 따른 기체의 부피 변화를 바르게 짝지은 것은?","options":["온도가 높아질 때 커진다 / 온도가 낮아질 때 커진다.","온도가 높아질 때 작아진다 / 온도가 낮아질 때 작아진다.","온도가 높아질 때 커진다 / 온도가 낮아질 때 작아진다.","온도가 높아질 때 작아진다 / 온도가 낮아질 때 커진다.","온도가 높아질 때 변화 없다 / 온도가 낮아질 때 변화 없다."],"note":"실험 장치 그림이 포함된 문항입니다."},"2023-08":{"question":"식물의 뿌리에 대한 설명으로 옳지 않은 것은?","options":["물을 흡수한다.","식물을 지지한다.","양분을 저장하기도 한다.","식물에 따라 뿌리의 생김새도 다양하다.","뿌리털은 수염 모양의 뿌리에서만 볼 수 있다."],"note":""},"2023-09":{"question":"햇빛을 받은 모종과 햇빛을 받지 않은 모종의 잎을 따서 엽록소를 제거한 뒤 아이오딘-아이오딘화 칼륨 용액을 떨어뜨렸을 때의 색깔 변화로 옳게 짝 지은 것은?","options":["변화 없음 / 변화 없음","변화 없음 / 청람색","청람색 / 청람색","청람색 / 붉은색","청람색 / 변화 없음"],"note":"실험 결과 그림이 포함된 문항입니다."},"2023-10":{"question":"다양한 꽃가루받이 방법에 대한 설명으로 옳지 않은 것은?","options":["꽃가루가 새에 의해 옮겨진다.","꽃가루가 물에 의해 옮겨진다.","꽃가루가 동물에게 먹혀서 옮겨진다.","꽃가루가 바람에 날려 암술로 이동한다.","꽃가루가 곤충에 의해 암술로 옮겨진다."],"note":""},"2023-11":{"question":"식물의 각 부분이 하는 일에 대해 잘못 알고 있는 친구는?","options":["소라: 뿌리는 물을 흡수하는 일을 해.","민수: 줄기에는 물이 이동하는 통로가 있어.","다은: 양분을 만드는 일을 하는 곳은 뿌리야.","진우: 뿌리로 흡수한 물은 잎에 있는 기공을 통해 밖으로 나가.","혜나: 열매는 어린 씨를 보호하고 씨가 익으면 멀리 퍼뜨리는 일을 해."],"note":""},"2023-12":{"question":"다음은 동전을 넣은 컵에 물을 붓지 않았을 때 컵 속의 동전 모습과 물을 부었을 때 컵 속의 동전 모습을 나타낸 것이다. 실험 결과와 관련된 빛의 성질로 옳은 것은?","options":["빛의 직진","빛의 반사","빛의 확대","빛의 굴절","빛의 흡수"],"note":"컵과 동전 그림이 포함된 문항입니다."},"2023-13":{"question":"다음 중 볼록 렌즈에 레이저 지시기의 빛을 비추었을 때의 결과로 옳은 것은?","options":[],"note":"빛의 진행 경로 그림 선택지로 제시된 문항입니다."},"2023-14":{"question":"다음 중 간이 사진기로 본 모양이 실제 모양과 다르게 보이는 것은?","options":[],"note":"간이 사진기로 본 그림 선택지로 제시된 문항입니다."},"2023-15":{"question":"다음 중 우리 생활에서 볼록 렌즈를 이용해 만든 기구가 아닌 것은?","options":["현미경 - 작은 물체를 확대할 때","망원경 - 멀리 있는 물체를 확대할 때","사진기 - 빛을 모아 사진을 촬영할 때","프리즘 - 햇빛을 여러 가지 빛깔로 나눌 때","돋보기안경 - 가까운 것이 잘 보이지 않는 사람의 시력을 교정할 때"],"note":""},"2023-16":{"question":"다음 전기 회로 중 전구에 불이 켜지는 것은?","options":[],"note":"전기 회로 그림 선택지로 제시된 문항입니다."},"2023-17":{"question":"전구의 연결 방법을 설명한 것으로 옳지 않은 것은?","options":["전구의 직렬연결은 전구 두 개 이상을 한 줄로 연결하는 방법이다.","전구의 병렬연결은 전구 두 개 이상을 여러 개의 줄에 나누어 한 개씩 연결하는 방법이다.","전구 두 개를 직렬연결한 전기 회로에서 전구 한 개를 빼내면 나머지 전구에 불이 꺼진다.","전구 두 개를 병렬연결한 전기 회로에서 전구 한 개를 빼내도 나머지 전구에는 불이 켜진다.","전구 두 개를 직렬연결한 전기 회로의 전구가 전구 두 개를 병렬연결한 전기 회로의 전구보다 더 밝다."],"note":""},"2023-18":{"question":"나침반 바늘이 가리키는 방향을 보고 전자석의 극을 옳게 추리한 것은?","options":[],"note":"나침반과 전자석의 방향 그림 선택지로 제시된 문항입니다."},"2023-19":{"question":"다음 빈칸에 들어갈 말로 옳은 것은?","options":["태양 높이 / 남중 고도","태양 각도 / 중앙 고도","태양 각도 / 남중 고도","태양 고도 / 최고 고도","태양 고도 / 남중 고도"],"note":""},"2023-20":{"question":"다음은 계절별 태양의 위치 변화를 나타낸 그림이다. 계절의 낮의 길이를 옳게 비교한 것은?","options":[],"note":"계절별 태양 위치 그림과 비교 선택지가 그림으로 제시된 문항입니다."},"2023-21":{"question":"다음 중 계절마다 기온이 달라지는 까닭으로 가장 알맞은 것은?","options":["지구 온난화 때문이다.","태양의 온도가 달라지기 때문이다.","태양의 남중 고도가 달라지기 때문이다.","태양과 지구 사이의 거리가 달라지기 때문이다.","계절에 따라 태양 빛의 세기가 달라지기 때문이다."],"note":""},"2023-22":{"question":"교실에는 책상과 의자가 나무로 되어 있어 화재가 발생하면 위험하다. 이것과 관련 있는 연소의 조건은?","options":["산소","탈 물질","이산화 탄소","발화점 이상의 온도","발화점 미만의 온도"],"note":""},"2023-23":{"question":"다음은 초가 타기 전과 타고 난 후의 비커 속 산소 비율을 측정한 결과이다. 아래와 같이 산소의 비율이 달라진 까닭으로 옳은 것은?","options":["초가 탈 때 물이 필요하기 때문이다.","초가 탈 때 산소가 생기기 때문이다.","초가 타면서 산소를 사용했기 때문이다.","초가 탈 때 이산화 탄소가 필요하기 때문이다.","초가 타는 것과 산소는 관계가 없기 때문이다."],"note":"초가 타기 전 약 21%, 타고 난 후 약 17%로 측정한 그림이 포함된 문항입니다."},"2023-24":{"question":"다음 보기에서 우리 생활에서 탈 물질을 없애서 불을 끄는 방법을 모두 고른 것은?","options":["ㄱ, ㄴ","ㄱ, ㅁ","ㄴ, ㄷ","ㄷ, ㄹ","ㄹ, ㅁ"],"note":"보기: ㄱ 심지 자르기, ㄴ 흙·모래로 덮기, ㄷ 물수건으로 덮기, ㄹ 물 뿌리기, ㅁ 가스 연료 잠그기"},"2023-25":{"question":"음식물이 지나가는 기관을 순서대로 나열한 것은?","options":["입 → 식도 → 위 → 작은창자 → 큰창자 → 항문","식도 → 입 → 큰창자 → 위 → 작은창자 → 항문","입 → 작은창자 → 위 → 식도 → 큰창자 → 항문","입 → 식도 → 작은창자 → 위 → 큰창자 → 항문","입 → 식도 → 위 → 작은창자 → 큰창자 → 항문"],"note":"소화 기관 그림이 포함된 문항입니다."},"2023-26":{"question":"다음에서 설명하고 있는 것은? “심장에서 나온 혈액은 혈관을 따라 온몸을 거친 다음에 다시 심장으로 돌아오는 과정을 반복한다.”","options":["소화","배설","순환","배출","호흡"],"note":""},"2023-27":{"question":"두 친구가 몸속 기관이 하는 일에 관한 대화를 나누고 있다. 빈칸에 들어갈 알맞은 우리 몸속 기관은?","options":["위","폐","심장","콩팥","혈관"],"note":"대화 말풍선이 포함된 문항입니다."},"2023-28":{"question":"다음은 날아오는 공을 본 후 공을 피하기까지 자극이 전달되고 반응하는 과정을 나타낸 것이다. 이 과정에서 공을 피하겠다고 결정하는 것은?","options":["감각 기관","운동 기관","명령을 전달하는 신경계","자극을 전달하는 신경계","행동을 결정하는 신경계"],"note":"자극과 반응 과정 그림이 포함된 문항입니다."},"2023-29":{"question":"전기나 기름에서 더 이상 에너지를 얻을 수 없을 때 생기는 일과 거리가 먼 것은?","options":["겨울에 난방을 할 수 없다.","밤에 밝게 생활할 수 있다.","자동차를 탈 수 없어 걸어 다녀야 한다.","전기가 필요한 전기 기구들은 사용할 수 없다.","휴대 전화를 충전할 수 없어 전화를 할 수 없다."],"note":""},"2023-30":{"question":"다음 에너지 전환 과정에 대한 자료를 보고 알 수 있는 내용으로 옳지 않은 것은?","options":["식물은 태양의 빛에너지를 이용해 양분을 만든다.","물의 에너지 전환으로 전기 에너지를 만들 수 있다.","태양 전지는 태양의 빛에너지를 전기 에너지로 전환시킨다.","수력 발전소에서는 물의 화학 에너지로 전기 에너지를 얻는다.","우리 생활의 에너지 전환 과정은 태양으로부터 온 빛 에너지에서 시작된다."],"note":"에너지 전환 그림과 나머지 선택지 일부가 그림으로 제시된 문항입니다."}};
+    // 정답은 문제의 개념과 도식 자료를 검토해 입력한 학습용 답안입니다. 공식 정답표가 제공된 것은 아닙니다.
+    const ANSWER_KEY = {
+      "2024-01":3,"2024-02":5,"2024-03":5,"2024-04":3,"2024-05":4,"2024-06":3,"2024-07":2,"2024-08":1,"2024-09":2,"2024-10":2,
+      "2024-11":3,"2024-12":3,"2024-13":4,"2024-14":5,"2024-15":5,"2024-16":4,"2024-17":2,"2024-18":2,"2024-19":1,"2024-20":4,
+      "2024-21":4,"2024-22":3,"2024-23":2,"2024-24":5,"2024-25":2,"2024-26":4,"2024-27":1,"2024-28":4,"2024-29":3,"2024-30":1,
+      "2023-01":3,"2023-02":2,"2023-03":4,"2023-04":3,"2023-05":3,"2023-06":4,"2023-07":3,"2023-08":5,"2023-09":5,"2023-10":3,
+      "2023-11":3,"2023-12":4,"2023-13":2,"2023-14":4,"2023-15":4,"2023-16":2,"2023-17":5,"2023-18":3,"2023-19":5,"2023-20":4,
+      "2023-21":3,"2023-22":2,"2023-23":3,"2023-24":2,"2023-25":5,"2023-26":3,"2023-27":4,"2023-28":5,"2023-29":2,"2023-30":4
+    };
+
+    const UNITS_2024 = [
+      {
+        id: "2024-01", year: "2024학년도", num: 1, area: "지구과학",
+        title: "지구의 자전과 공전",
+        vocab: [
+          ["자전", "自 스스로 자 / 轉 구를 전", "지구가 스스로 도는 운동", "rotation"],
+          ["공전", "公 공평할 공 / 轉 구를 전", "지구가 태양 주위를 도는 운동", "revolution"],
+          ["축", "軸 굴대 축", "물체가 도는 중심이 되는 선", "axis"],
+          ["궤도", "軌 바퀴 자국 궤 / 道 길 도", "지구가 공전하는 길", "orbit"],
+          ["방향", "方 모 방 / 向 향할 향", "물체가 가리키는 쪽", "direction"],
+          ["주기", "周 두루 주 / 期 기약할 기", "같은 일이 반복되는 일정한 시간", "cycle"],
+          ["태양계", "太 클 태 / 陽 해 양 / 系 이을 계", "태양과 그 주위를 도는 행성들의 모임", "solar system"],
+          ["별자리", "星 별 성 / 座 자리 좌", "여러 개의 별이 모여 만든 모양", "constellation"],
+          ["반복", "反 돌이킬 반 / 復 다시 복", "같은 일을 여러 번 되풀이함", "repetition"],
+          ["연도", "年 해 연 / 度 법도 도", "공전으로 인해 1년의 시간이 흐르는 주기", "year"]
+        ],
+        passageHeading: "지구는 어떻게 빙글빙글 돌까?",
+        passage: [
+          "지구는 두 가지 방식으로 계속 돌고 있어요. 하나는 스스로 도는 것(자전)이고, 다른 하나는 태양 주위를 도는 것(공전)이에요. 그런데 이 두 가지 운동에는 공통점이 있어요!",
+          "첫째, 자전과 공전 모두 같은 방향으로 움직여요. 지구는 서쪽에서 동쪽으로 자전하고, 태양 주위를 도는 공전도 같은 방향이에요. 마치 장난감 팽이를 돌릴 때 일정한 방향으로 계속 도는 것과 비슷해요.",
+          "둘째, 자전과 공전은 모두 둥근 궤도를 따라 움직여요. 자전은 지구가 자기 축을 중심으로 빙글빙글 도는 것이고, 공전은 태양을 중심으로 큰 원을 그리며 도는 것이에요.",
+          "셋째, 둘 다 일정한 주기로 반복돼요. 지구는 하루에 한 바퀴(24시간) 자전하고, 1년에 한 바퀴(365일) 공전해요. 마치 시곗바늘이 정해진 시간마다 같은 길을 도는 것과 비슷해요."
+        ],
+        question: "1. 지구의 자전과 공전의 공통점으로 옳은 것은?",
+        diagramType: "rotation_revolution",
+        options: [
+          "① 회전축",
+          "② 회전하는 속도",
+          "③ 회전하는 방향",
+          "④ 회전하는 거리",
+          "⑤ 한 바퀴 회전하는 데 걸리는 시간"
+        ],
+        answer: 3,
+        explanation: "지구의 자전과 공전은 모두 서쪽에서 동쪽으로 같은 방향이며, 일정한 주기로 반복됩니다."
+      },
+      {
+        id: "2024-02", year: "2024학년도", num: 2, area: "지구과학",
+        title: "계절에 따른 별자리 변화",
+        vocab: [
+          ["별자리", "星 별 성 / 座 자리 좌", "밤하늘에 있는 별들이 모여 특정한 모양을 이룬 것", "constellation"],
+          ["공전", "公 공평할 공 / 轉 구를 전", "지구가 태양 주위를 도는 운동", "revolution"],
+          ["자전", "自 스스로 자 / 轉 구를 전", "지구가 스스로 도는 운동", "rotation"],
+          ["태양빛", "太 클 태 / 陽 해 양 / 光 빛 광", "태양에서 나오는 밝은 빛", "sunlight"],
+          ["방향", "方 모 방 / 向 향할 향", "물체가 있는 쪽이나 가리키는 쪽", "direction"],
+          ["계절", "季 계절 계 / 節 마디 절", "봄, 여름, 가을, 겨울과 같이 날씨가 일정한 기간마다 변하는 것", "season"],
+          ["밤하늘", "밤 / 하늘", "해가 진 후 볼 수 있는 하늘", "night sky"],
+          ["거문고자리", "", "여름철에 볼 수 있고 거문고 모양을 닮은 별자리", "Lyra"],
+          ["오리온자리", "", "겨울철에 볼 수 있고 사냥꾼 오리온의 이름을 딴 별자리", "Orion"],
+          ["태양", "太 클 태 / 陽 해 양", "우리 지구에 빛과 열을 주는 거대한 별", "sun"]
+        ],
+        passageHeading: "여름 별자리는 겨울에 어디로 갔을까?",
+        passage: [
+          "밤하늘에는 많은 별자리가 있지만, 계절에 따라 보이는 별자리가 달라요. 왜 그럴까요?",
+          "지구는 태양 주위를 1년 동안 한 바퀴 돌면서(공전하면서) 계절이 바뀌어요. 여름에는 우리가 밤에 보는 하늘이 태양과 반대쪽이 되기 때문에 여름철 별자리를 볼 수 있어요. 하지만 겨울이 되면 지구가 태양을 한 바퀴 도는 과정에서 우리가 보는 하늘의 방향이 바뀌어요. 그러면 여름에 보이던 별자리는 낮 동안 태양이 있는 방향에 위치하게 되어 태양빛 때문에 보이지 않아요. 마치 강한 손전등을 켠 상태에서 작은 불빛을 보기 어려운 것과 같아요.",
+          "이런 이유로 여름철에 볼 수 있었던 거문고자리 같은 별자리는 겨울철에는 보이지 않아요. 대신 겨울철에는 오리온자리 같은 새로운 별자리를 볼 수 있답니다!"
+        ],
+        question: "2. 우리나라가 겨울일 때 여름철 별자리인 거문고자리를 볼 수 없는 까닭은?",
+        diagramType: "seasonal_constellations",
+        options: [
+          "① 여름철 별자리의 크기가 너무 작기 때문이다.",
+          "② 여름철 별자리가 너무 멀리 떨어져 있기 때문이다.",
+          "③ 여름철 별자리가 어두운 별들로 이루어져 있기 때문이다.",
+          "④ 여름철 별자리가 태양 반대 방향에 있어 태양 빛이 없기 때문이다.",
+          "⑤ 여름철 별자리가 태양과 같은 방향에 있어 태양 빛 때문에 볼 수 없기 때문이다."
+        ],
+        answer: 5,
+        explanation: "지구가 공전하면서 겨울철 밤하늘 방향이 바뀌어 여름철 별자리가 낮에 태양과 같은 방향에 놓이게 되고 밝은 태양 빛 때문에 보이지 않습니다."
+      },
+      {
+        id: "2024-03", year: "2024학년도", num: 3, area: "지구과학",
+        title: "달의 모양 변화",
+        vocab: [
+          ["초승달", "初 처음 초 / 昇 오를 승", "음력 초기에 볼 수 있는 가느다란 달", "crescent moon"],
+          ["상현달", "上 위 상 / 弦 활 시위 현", "반달 모양으로 오른쪽이 밝은 달", "first quarter moon"],
+          ["보름달", "", "둥글게 빛나는 달", "full moon"],
+          ["하현달", "下 아래 하 / 弦 활 시위 현", "반달 모양으로 왼쪽이 밝은 달", "last quarter moon"],
+          ["그믐달", "", "거의 보이지 않는 달", "new moon"],
+          ["공전", "公 공평할 공 / 轉 구를 전", "달이 지구 주위를 도는 운동", "revolution"],
+          ["반사", "反 돌이킬 반 / 射 쏠 사", "빛이 물체에 부딪혀 되돌아오는 것", "reflection"],
+          ["태양빛", "太 클 태 / 陽 해 양 / 光 빛 광", "태양에서 나오는 빛", "sunlight"],
+          ["방향", "方 모 방 / 向 향할 향", "물체가 향하는 쪽", "direction"],
+          ["관찰", "觀 볼 관 / 察 살필 찰", "사물이나 현상을 주의 깊게 살펴보는 것", "observation"]
+        ],
+        passageHeading: "달의 모습이 매일 바뀌는 이유는?",
+        passage: [
+          "밤하늘을 보면 달의 모양이 매일 조금씩 달라지는 것을 볼 수 있어요. 어떤 날은 초승달처럼 가늘고, 어떤 날은 둥근 보름달이 되지요. 왜 이런 변화가 생길까요?",
+          "달은 스스로 빛을 내지 못하고 태양빛을 반사해요. 그런데 달이 지구를 돌면서(공전하면서) 태양빛이 비치는 방향이 달라져요. 초승달이 처음 보일 때는 오른쪽 부분부터 밝아지고, 날이 지나면서 점점 왼쪽까지 커져서 보름달이 돼요. 그 이후에는 오른쪽부터 다시 어두워지면서 점점 가늘어지고, 마지막에는 아예 보이지 않는 그믐달이 돼요.",
+          "이처럼 달의 모양이 변하는 것은 달이 지구 주위를 돌면서 태양빛을 받는 부분이 바뀌기 때문이에요. 하늘을 보며 달의 변화를 관찰해 보면 아주 재미있을 거예요!"
+        ],
+        question: "3. 다음은 여러 날 동안 관찰한 달의 모양을 설명한 것이다. (가)~(다) 안에 들어갈 알맞은 말을 순서대로 나열한 것은?",
+        boxText: "여러 날 동안 달의 모양은 초승달에서 시작하여 ( ㉠ )쪽 부분이 보이기 시작하면서 점점 ( ㉡ )쪽으로 커지다가 보름달이 지나면서부터는 ( ㉢ )쪽이 점점 보이지 않게 되고 다시 그믐달 모양이 된다.",
+        diagramType: "moon_phases",
+        options: [
+          "① 왼, 왼, 오른",
+          "② 왼, 오른, 왼",
+          "③ 왼, 오른, 오른",
+          "④ 오른, 왼, 오른",
+          "⑤ 오른, 오른, 왼"
+        ],
+        answer: 4,
+        explanation: "초승달은 오른쪽부터 밝아져 왼쪽 방향으로 커지며 보름달이 되고, 이후 오른쪽부터 차차 어두워집니다."
+      },
+      {
+        id: "2024-04", year: "2024학년도", num: 4, area: "화학",
+        title: "산소 기체 발생 실험",
+        vocab: [
+          ["기체", "氣 기운 기 / 體 몸 체", "공기처럼 눈에 보이지 않지만 공간을 채우는 물질", "gas"],
+          ["발생", "發 필 발 / 生 날 생", "어떤 것이 새로 생기는 것", "generation"],
+          ["실험", "實 열매 실 / 驗 시험할 험", "과학적인 방법으로 변화를 관찰하는 것", "experiment"],
+          ["산소", "酸 실 산 / 素 본디 소", "공기 중에 있으며 생물이 숨 쉬는 데 필요한 기체", "oxygen"],
+          ["과산화수소", "過 지날 과 / 酸 실 산 / 化 될 화 / 水 물 수 / 素 본디 소", "물보다 산소 원자가 하나 더 있는 화합물", "hydrogen peroxide"],
+          ["촉매", "觸 닿을 촉 / 媒 중매 매", "반응을 빠르게 도와주는 물질", "catalyst"],
+          ["거품", "", "액체 속에서 기체가 방울처럼 올라오는 것", "bubble"],
+          ["유리관", "琉 유리 유 / 璃 유리 리 / 管 대롱 관", "실험에서 사용하는 긴 유리 대롱", "glass tube"],
+          ["집기병", "集 모을 집 / 氣 기운 기 / 瓶 병 병", "기체를 모아두는 병", "gas jar"],
+          ["연소", "燃 탈 연 / 燒 불사를 소", "물질이 산소와 만나 불타는 과정", "combustion"]
+        ],
+        passageHeading: "산소가 보글보글! 신기한 실험!",
+        passage: [
+          "어떤 물질을 섞으면 새로운 기체가 생길 수 있어요. 실험에서 묽은 과산화수소수에 이산화 망가니즈를 넣으면 신기한 변화가 일어나요. 바로 산소 기체가 만들어져요!",
+          "이 실험 장치는 '기체 발생 장치'라고 불러요. 과산화수소수가 이산화 망가니즈와 만나면 거품이 생기고, 여기서 나온 기체가 유리관을 따라 이동해요. ㄱ자 유리관 끝에서 거품이 나오는데, 이 거품 속에 바로 산소가 들어 있어요! 거품이 물속에서 톡톡 터지는 모습을 보면 신기하겠죠?",
+          "이렇게 만든 산소는 여러 실험에서 사용돼요. 예를 들어, 불을 더 활활 타게 만드는 성질이 있어서 산소를 이용해 촛불이 더 밝게 타는 실험도 할 수 있어요. 과학은 우리 주변에서 일어나는 놀라운 변화를 직접 볼 수 있게 해줘요!"
+        ],
+        question: "4. 기체 발생 장치에서 핀치 집게를 조절하여 묽은 과산화수소수를 조금씩 흘려 보낼 때 나타나는 현상에 대한 설명으로 옳은 것은?",
+        diagramType: "oxygen_apparatus",
+        options: [
+          "① 아무런 변화가 없다.",
+          "② ㄱ자 유리관 끝에서 물이 나온다.",
+          "③ ㄱ자 유리관 끝에서 거품이 나온다.",
+          "④ 가지 달린 삼각 플라스크가 차가워진다.",
+          "⑤ 가지 달린 삼각 플라스크에서 연기가 나온다."
+        ],
+        answer: 3,
+        explanation: "묽은 과산화수소수가 이산화 망가니즈와 반응하여 산소 기체가 발생하고, ㄱ자 유리관 끝에서 거품이 나옵니다."
+      },
+      {
+        id: "2024-05", year: "2024학년도", num: 5, area: "화학",
+        title: "이산화탄소의 성질과 확인",
+        vocab: [
+          ["이산화탄소", "二 둘 이 / 酸 실 산 / 化 될 화 / 炭 숯 탄 / 素 본디 소", "탄소 원자가 산소 원자 두 개와 결합한 기체", "carbon dioxide"],
+          ["탄산음료", "炭 숯 탄 / 酸 실 산 / 飲 마실 음 / 料 재료 료", "이산화탄소가 들어 있는 음료", "carbonated drink"],
+          ["기체", "氣 기운 기 / 體 몸 체", "눈에 보이지 않지만 공간을 채우는 물질", "gas"],
+          ["거품", "", "액체 속에서 기체가 방울처럼 올라오는 것", "bubble"],
+          ["석회수", "石 돌 석 / 灰 재 회 / 水 물 수", "물에 석회(수산화칼슘)가 녹아 있는 액체", "limewater"],
+          ["광합성", "光 빛 광 / 合 합할 합 / 成 이룰 성", "식물이 빛을 이용해 양분을 만드는 과정", "photosynthesis"],
+          ["뿌옇게", "", "연기나 안개처럼 흐리고 희미하게", "hazily"],
+          ["청량감", "清 맑을 청 / 涼 서늘할 량 / 感 느낄 감", "시원하고 상쾌한 느낌", "refreshing sensation"],
+          ["실험", "實 열매 실 / 驗 시험할 험", "과학적인 방법으로 변화를 관찰하는 것", "experiment"],
+          ["산성", "酸 실 산 / 性 성품 성", "신맛이 나고 금속과 반응하는 성질", "acidity"]
+        ],
+        passageHeading: "콜라 속 거품은 어디에서 나올까?",
+        passage: [
+          "탄산음료를 컵에 따르면 작은 거품이 뽀글뽀글 올라오는 것을 볼 수 있어요. 이 거품은 이산화탄소라는 기체예요!",
+          "이산화탄소는 물에 녹아 있을 때는 눈에 보이지 않아요. 하지만 뚜껑을 열거나 컵에 따르면, 기체가 물 밖으로 나와 거품처럼 보이게 돼요. 특히 이산화탄소는 석회수와 만나면 뿌옇게 변하는 특징이 있어요. 그래서 과학 실험에서 이산화탄소를 확인할 때 석회수를 사용하기도 해요.",
+          "이산화탄소는 우리가 숨을 쉴 때 내뱉는 공기에도 들어 있고, 식물이 광합성을 할 때 사용하는 중요한 기체예요. 또한, 소다나 탄산음료에 넣으면 청량감을 주는 역할도 해요. 다음에 탄산음료를 마실 때, 거품을 자세히 관찰해 보면 재미있을 거예요!"
+        ],
+        question: "5. 다음과 같이 탄산음료를 컵에 따를 때 볼 수 있는 기체에 대한 설명으로 옳은 것은?",
+        diagramType: "co2_soda",
+        options: [
+          "① 냄새가 난다.",
+          "② 색깔이 있다.",
+          "③ 금속을 녹슬게 한다.",
+          "④ 석회수를 뿌옇게 한다.",
+          "⑤ 다른 물질이 타는 것을 돕는 성질이 있다."
+        ],
+        answer: 4,
+        explanation: "탄산음료에서 나오는 기체는 이산화탄소이며, 석회수를 뿌옇게 흐리게 만듭니다."
+      },
+      {
+        id: "2024-06", year: "2024학년도", num: 6, area: "화학",
+        title: "온도에 따른 기체의 부피 변화",
+        vocab: [
+          ["기체", "氣 기운 기 / 體 몸 체", "공기처럼 눈에 보이지 않지만 공간을 채우는 물질", "gas"],
+          ["부피", "부 / 皮 가죽 피", "물질이 차지하는 공간의 크기", "volume"],
+          ["팽창", "膨 부풀 팽 / 脹 부풀 창", "물질이 커지는 것", "expansion"],
+          ["수축", "收 거둘 수 / 縮 줄일 축", "작아지는 것", "contraction"],
+          ["온도", "溫 따뜻할 온 / 度 법도 도", "물체의 따뜻하거나 차가운 정도", "temperature"],
+          ["실험", "實 열매 실 / 驗 시험할 험", "과학적인 방법으로 변화를 관찰하는 것", "experiment"],
+          ["스포이트", "", "액체를 빨아들이는 작은 실험 도구", "dropper"],
+          ["관찰", "觀 볼 관 / 察 살필 찰", "사물이나 현상을 주의 깊게 살펴보는 것", "observation"],
+          ["공기", "空 빌 공 / 氣 기운 기", "우리가 숨 쉬는 기체", "air"],
+          ["페트병", "", "플라스틱으로 만든 음료수 병", "plastic bottle"]
+        ],
+        passageHeading: "기체도 온도에 따라 변할까?",
+        passage: [
+          "풍선을 따뜻한 곳에 두면 커지고, 차가운 곳에 두면 작아지는 걸 본 적 있나요? 이것은 기체가 온도에 따라 부피가 변하기 때문이에요.",
+          "실험에서 플라스틱 스포이트를 물에 넣으면 안에 있는 공기가 일정한 크기를 유지해요. 하지만 뜨거운 물에 넣으면 공기가 팽창하면서 물방울이 관 안으로 밀려 올라가요. 반대로, 차가운 물에 넣으면 공기가 수축해서 물방울이 아래로 내려가요. 즉, 기체는 온도가 올라가면 부피가 커지고, 온도가 내려가면 부피가 작아지는 성질이 있어요.",
+          "이 원리는 실제 생활에서도 볼 수 있어요. 예를 들어, 여름에 페트병 뚜껑을 열면 '톡' 소리가 나는 이유도 공기가 팽창하기 때문이에요. 또, 겨울에 타이어 공기가 줄어드는 것도 같은 원리예요. 이렇게 기체의 부피 변화는 우리 주변에서 쉽게 관찰할 수 있어요!"
+        ],
+        question: "6. 다음은 온도에 따른 기체의 부피 변화를 알아보는 실험이다. (ㄴ) 과정에서 나타나는 현상으로 옳은 것은?",
+        boxText: "<실험 과정> ㄱ. 플라스틱 스포이트를 식용 색소를 탄 물에서 살짝 눌렀다가 놓아 스포이트 관 가운데에 물방울이 오도록 한다. ㄴ. 플라스틱 스포이트를 뒤집어서 뜨거운 물이 든 비커에 넣는다.",
+        diagramType: "gas_volume_dropper",
+        options: [
+          "① 아무런 변화가 없다.",
+          "② 물방울이 점점 커진다.",
+          "③ 물방울이 위로 올라간다.",
+          "④ 물방울이 아래로 내려간다.",
+          "⑤ 물방울이 여러 개로 나누어진다."
+        ],
+        answer: 3,
+        explanation: "뜨거운 물 속에서 공기가 열을 받아 팽창하면서 관 속 물방울이 위쪽으로 밀려 올라갑니다."
+      },
+      {
+        id: "2024-07", year: "2024학년도", num: 7, area: "생명과학",
+        title: "식물 세포와 동물 세포",
+        vocab: [
+          ["세포", "細 가늘 세 / 胞 태보 포", "생물을 이루는 가장 작은 기본 단위", "cell"],
+          ["세포막", "細 가늘 세 / 胞 태보 포 / 膜 막 막", "세포를 둘러싸고 있는 얇은 막", "cell membrane"],
+          ["세포벽", "細 가늘 세 / 胞 태보 포 / 壁 벽 벽", "식물 세포를 감싸고 있는 단단한 벽", "cell wall"],
+          ["엽록체", "葉 잎 엽 / 綠 푸를 록 / 體 몸 체", "식물 세포에 있는, 광합성을 돕는 부분", "chloroplast"],
+          ["핵", "核 핵 핵", "세포의 중심으로, 유전 정보를 담고 있는 부분", "nucleus"],
+          ["동물 세포", "動 움직일 동 / 物 물건 물 / 細 가늘 세 / 胞 태보 포", "동물의 몸을 이루는 세포", "animal cell"],
+          ["식물 세포", "植 심을 식 / 物 물건 물 / 細 가늘 세 / 胞 태보 포", "식물의 몸을 이루는 세포", "plant cell"],
+          ["광합성", "光 빛 광 / 合 합할 합 / 成 이룰 성", "식물이 햇빛을 이용해 양분을 만드는 과정", "photosynthesis"],
+          ["현미경", "顯 나타날 현 / 微 작을 미 / 鏡 거울 경", "작은 물체를 크게 볼 수 있는 기구", "microscope"],
+          ["에너지", "", "생물이 살아가는 데 필요한 힘", "energy"]
+        ],
+        passageHeading: "식물과 동물, 우리 몸의 작은 차이는?",
+        passage: [
+          "우리 몸을 이루는 세포와 식물을 이루는 세포는 비슷하지만, 몇 가지 차이점이 있어요.",
+          "식물 세포에는 세포벽이라는 단단한 벽이 있어요. 세포벽은 식물의 몸을 튼튼하게 만들어 주는 역할을 해요. 반면, 동물 세포에는 세포벽이 없고, 대신 부드러운 세포막만 있어요. 이 차이 덕분에 식물은 단단한 줄기와 잎을 가질 수 있고, 동물은 더 자유롭게 움직일 수 있어요.",
+          "또한, 식물 세포에는 엽록체가 있어요. 엽록체는 초록색을 띠고 있으며, 식물이 햇빛을 이용해 양분을 만드는 데 도움을 줘요. 반면, 동물 세포에는 엽록체가 없어요. 대신, 동물은 먹이를 먹고 소화하여 에너지를 얻어요.",
+          "이처럼 식물 세포와 동물 세포는 모두 생명을 유지하는 중요한 역할을 하지만, 구조와 기능에서 차이가 있어요. 다음에 현미경으로 세포를 관찰할 기회가 있다면, 두 세포의 차이를 직접 찾아보세요!"
+        ],
+        question: "7. 식물 세포와 동물 세포의 공통점이 아닌 것은?",
+        diagramType: "plant_animal_cell",
+        options: [
+          "① 핵이 있다.",
+          "② 세포벽이 있다.",
+          "③ 세포막이 있다.",
+          "④ 대부분 크기가 매우 작아 맨눈으로 관찰하기 어렵다.",
+          "⑤ 크기와 모양이 다양하고 그에 따라 하는 일도 다르다."
+        ],
+        answer: 2,
+        explanation: "세포벽과 엽록체는 식물 세포에만 있고 동물 세포에는 없습니다."
+      },
+      {
+        id: "2024-08", year: "2024학년도", num: 8, area: "생명과학",
+        title: "뿌리털의 역할",
+        vocab: [
+          ["뿌리", "", "식물을 땅에 고정하고 물과 양분을 흡수하는 기관", "root"],
+          ["확대", "擴 넓힐 확 / 大 클 대", "더 크게 보이거나 넓히는 것", "magnification"],
+          ["흡수", "吸 마실 흡 / 收 거둘 수", "물이나 영양분을 빨아들이는 것", "absorption"],
+          ["영양", "營 경영할 영 / 養 기를 양", "생물이 자라기 위해 필요한 성분", "nutrition"],
+          ["식물", "植 심을 식 / 物 물건 물", "땅에 뿌리를 내리고 자라는 생물", "plant"],
+          ["세포", "細 가늘 세 / 胞 태보 포", "생물을 이루는 가장 작은 단위", "cell"],
+          ["수분", "水 물 수 / 分 나눌 분", "식물의 생장에 필요한 물", "moisture"],
+          ["생장", "生 날 생 / 長 자랄 장", "식물이 자라는 과정", "growth"],
+          ["통로", "通 통할 통 / 路 길 로", "사람이나 물체가 지나갈 수 있는 길이나 공간", "passage"],
+          ["광합성", "光 빛 광 / 合 합할 합 / 成 이룰 성", "식물이 햇빛을 이용해 영양분을 만드는 과정", "photosynthesis"]
+        ],
+        passageHeading: "뿌리의 털은 무슨 일을 할까?",
+        passage: [
+          "식물의 뿌리를 보면 아주 가느다란 털 같은 구조가 붙어 있는 것을 볼 수 있어요. 이것을 뿌리털이라고 해요. 뿌리털은 눈에 보이지 않을 정도로 작고 가늘지만, 식물에게는 아주 중요한 역할을 해요.",
+          "뿌리털은 흙 속에서 물과 영양분을 빨아들이는 일을 해요. 뿌리털이 많으면 많을수록 식물은 더 많은 물과 영양분을 흡수할 수 있어요. 마치 스펀지가 물을 빨아들이듯이, 뿌리털도 흙 속의 물을 끌어당겨 식물이 잘 자라도록 도와줘요.",
+          "만약 뿌리털이 없거나 손상되면 식물은 물과 영양분을 제대로 흡수하지 못해 시들어 버릴 수 있어요. 그래서 식물을 옮겨 심을 때는 뿌리털이 손상되지 않도록 조심해야 해요. 뿌리털 덕분에 식물은 건강하게 자라고, 우리도 싱싱한 채소와 과일을 먹을 수 있답니다!"
+        ],
+        question: "8. 다음은 식물의 어떤 부분을 확대한 것이다. 표시된 부분에서 하는 일은?",
+        diagramType: "root_hair",
+        options: [
+          "① 물을 흡수한다.",
+          "② 양분을 저장한다.",
+          "③ 식물을 지지한다.",
+          "④ 물을 밖으로 내보낸다.",
+          "⑤ 물이 이동하는 통로이다."
+        ],
+        answer: 1,
+        explanation: "뿌리털은 흙 속의 물과 무기양분을 흡수하여 표면적을 넓혀 효율적으로 빨아들입니다."
+      },
+      {
+        id: "2024-09", year: "2024학년도", num: 9, area: "생명과학",
+        title: "증산 작용",
+        vocab: [
+          ["증산 작용", "蒸 찔 증 / 散 흩을 산 / 作 지을 작 / 用 쓸 용", "식물이 잎을 통해 수증기를 내보내는 과정", "transpiration"],
+          ["기공", "氣 기운 기 / 孔 구멍 공", "식물 잎에 있는 작은 구멍", "stoma"],
+          ["뿌리", "", "식물이 땅속에서 물을 흡수하는 부분", "root"],
+          ["수증기", "水 물 수 / 蒸 찔 증 / 氣 기운 기", "물이 기체가 된 것", "water vapor"],
+          ["순환", "循 돌 순 / 環 고리 환", "어떤 것이 계속 움직이며 돌아가는 것", "circulation"],
+          ["흡수", "吸 마실 흡 / 收 거둘 수", "물이나 기체를 빨아들이는 것", "absorption"],
+          ["온도 조절", "溫 따뜻할 온 / 度 법도 도 / 調 고를 조 / 節 마디 절", "온도를 적절하게 유지하는 일", "temperature regulation"],
+          ["식물", "植 심을 식 / 物 물건 물", "땅에 뿌리를 내리고 자라는 생물", "plant"],
+          ["잎맥", "", "잎에 있는 가느다란 관", "leaf vein"],
+          ["성장", "成 이룰 성 / 長 길 장", "생물이 자라서 커지는 것", "growth"]
+        ],
+        passageHeading: "식물도 우리처럼 땀을 흘릴까?",
+        passage: [
+          "우리 몸은 더우면 땀을 흘려서 체온을 조절해요. 그런데 식물도 우리처럼 물을 내보내는 과정이 있어요. 이를 증산 작용이라고 해요.",
+          "식물은 뿌리로 물을 흡수한 뒤, 잎의 작은 구멍인 기공을 통해 물을 수증기 형태로 내보내요. 이렇게 하면 잎의 온도가 낮아지고, 마치 사람이 땀을 흘려 시원해지는 것과 같은 효과를 얻을 수 있어요. 또한, 물이 계속 올라오도록 도와줘서 뿌리에서 흡수한 물이 꼭대기 잎까지 전달될 수 있어요.",
+          "이 과정 덕분에 식물은 물을 순환시키면서 시원함을 유지하고, 건강하게 성장할 수 있어요. 우리가 나무 그늘에 있으면 시원함을 느낄 수 있는 것도 바로 이 증산 작용 덕분이에요. 다음에 나무 아래에 서 있으면, 식물이 내보내는 물을 떠올려 보세요!"
+        ],
+        question: "9. 증산 작용에 대한 설명으로 옳지 않은 것은?",
+        diagramType: "transpiration_leaf",
+        options: [
+          "① 주로 잎에서 일어난다.",
+          "② 빛, 이산화 탄소, 물이 필요하다.",
+          "③ 식물의 온도를 조절하는 역할도 한다.",
+          "④ 물이 기공을 통해 식물 밖으로 나가는 것이다.",
+          "⑤ 뿌리에서 흡수한 물을 식물 꼭대기까지 올라가도록 돕는다."
+        ],
+        answer: 2,
+        explanation: "빛, 이산화 탄소, 물이 필요한 것은 광합성입니다. 증산 작용은 잎의 기공을 통해 물이 수증기로 빠져나가는 현상입니다."
+      },
+      {
+        id: "2024-10", year: "2024학년도", num: 10, area: "생명과학",
+        title: "꽃의 구조와 역할",
+        vocab: [
+          ["꽃잎", "", "꽃에서 가장 화려한 부분으로, 곤충을 유인하는 역할을 함", "petal"],
+          ["꽃받침", "", "꽃을 보호하는 역할을 하는 부분", "sepal"],
+          ["수술", "雄 수컷 수 / 蕊 꽃술 술", "꽃가루를 만드는 기관", "stamen"],
+          ["암술", "雌 암컷 암 / 蕊 꽃술 술", "씨앗이 만들어지는 기관", "pistil"],
+          ["꽃가루", "", "수술에서 만들어지는 작은 가루로, 씨앗을 만드는 데 필요함", "pollen"],
+          ["씨앗", "", "식물이 자라기 위한 작은 알맹이", "seed"],
+          ["꽃줄기", "", "꽃을 지탱하는 부분", "flower stem"],
+          ["수정", "受 받을 수 / 精 정할 정", "꽃가루가 암술에 붙어 씨앗이 만들어지는 과정", "fertilization"],
+          ["곤충", "昆 많을 곤 / 蟲 벌레 충", "몸이 머리, 가슴, 배의 세 부분으로 나뉘고 다리가 여섯 개인 작은 동물", "insect"],
+          ["번식", "繁 많을 번 / 殖 불릴 식", "생물이 새끼를 낳아 개체를 늘리는 과정", "reproduction"]
+        ],
+        passageHeading: "꽃 속에는 어떤 비밀이 숨어 있을까?",
+        passage: [
+          "꽃을 자세히 보면 여러 가지 부분으로 이루어져 있어요. 꽃의 구조는 크게 암술(ㄱ), 꽃잎(ㄴ), 수술(ㄷ), 꽃받침(ㄹ)으로 나눌 수 있어요.",
+          "꽃잎은 색이 화려하고 향기가 나서 곤충을 끌어들이는 역할을 해요. 꽃받침은 꽃을 보호하는 부분이에요. 꽃의 생식 기관은 수술과 암술이에요. 수술은 꽃가루를 만드는 기관으로, 꽃가루가 암술머리에 닿으면 씨앗이 생길 수 있어요. 암술은 씨앗이 만들어지는 곳으로, 꽃의 중심에 자리 잡고 있어요.",
+          "꽃이 없다면 식물은 씨를 만들 수 없어요. 식물의 번식에 중요한 역할을 하는 꽃은 단순히 예쁘기만 한 것이 아니라, 새로운 식물이 자라도록 도와주는 소중한 기관이에요. 다음에 꽃을 볼 때, 꽃잎, 수술, 암술, 꽃받침을 하나하나 살펴보며 꽃이 하는 일을 떠올려 보세요!"
+        ],
+        question: "10. 다음 설명에 해당하는 것의 기호와 이름을 옳게 짝 지은 것은?",
+        boxText: "· 꽃밥과 수술대로 이루어져 있다.\n· 꽃가루를 만든다.",
+        diagramType: "flower_structure",
+        options: [
+          "① ㄱ - 암술",
+          "② ㄴ - 꽃잎",
+          "③ ㄷ - 수술",
+          "④ ㄷ - 꽃받침",
+          "⑤ ㄹ - 꽃받침"
+        ],
+        answer: 3,
+        explanation: "꽃밥과 수술대로 이루어져 꽃가루를 만드는 기관은 수술(ㄷ)입니다."
+      },
+      {
+        id: "2024-11", year: "2024학년도", num: 11, area: "물리",
+        title: "빛의 굴절",
+        vocab: [
+          ["레이저", "", "빛을 한 방향으로 강하게 모아 쏘는 장치", "laser"],
+          ["굴절", "屈 굽을 굴 / 折 꺾을 절", "빛이 지나가는 방향이 꺾이는 현상", "refraction"],
+          ["지시기", "指 가리킬 지 / 示 보일 시 / 器 그릇 기", "특정한 방향이나 대상을 가리키는 도구", "pointer"],
+          ["수조", "水 물 수 / 槽 통 조", "물을 담아 두는 큰 통이나 상자", "water tank"],
+          ["속도", "速 빠를 속 / 度 법도 도", "물체가 움직이는 빠르기", "speed"],
+          ["방향", "方 모 방 / 向 향할 향", "물체가 움직이는 쪽", "direction"],
+          ["투명", "透 통할 투 / 明 밝을 명", "빛이 쉽게 지나갈 수 있는 성질", "transparency"],
+          ["렌즈", "", "빛을 모으거나 퍼뜨리는 유리 조각", "lens"],
+          ["관찰", "觀 볼 관 / 察 살필 찰", "사물이나 현상을 자세히 살펴보는 것", "observation"],
+          ["꺾이다", "", "원래 방향에서 바뀌는 것", "bend"]
+        ],
+        passageHeading: "물속에 들어간 빛, 어디로 갈까?",
+        passage: [
+          "우리는 물속에 손을 넣었을 때 손이 휘어진 것처럼 보이는 경험을 한 적이 있어요. 이것은 빛이 공기에서 물로 들어갈 때 방향이 바뀌기 때문이에요. 이 현상을 빛의 굴절이라고 해요.",
+          "빛은 서로 다른 물질을 지나갈 때 속도가 달라져요. 공기에서 물로 들어가는 경우, 빛의 속도가 줄어들면서 더 수직에 가까운 방향으로 꺾여요. 반대로, 물에서 공기로 나올 때는 속도가 빨라지면서 원래 방향보다 더 벌어지게 돼요.",
+          "이 원리는 안경, 돋보기, 카메라 렌즈 등 다양한 곳에서 활용돼요. 다음에 컵 속의 빨대를 관찰해 보세요. 빨대가 휘어져 보이는 것도 같은 이유예요! 빛의 굴절을 알고 보면 주변에서 신기한 현상을 더 많이 발견할 수 있어요."
+        ],
+        question: "11. 레이저 지시기의 빛을 수조 위쪽에서 아래쪽으로 비스듬히 비추었을 때, 빛이 나아가는 모습으로 옳은 것은?",
+        diagramType: "laser_tank_refraction",
+        options: [
+          "① 공기에서 직진하다 수면에서 멈춘다.",
+          "② 공기에서 물로 들어가며 법선(수직선)에서 멀어지게 꺾인다.",
+          "③ 공기에서 물로 들어가며 법선(수직선)에 가깝게 꺾인다.",
+          "④ 공기에서 물로 들어가며 수면 위쪽으로 반사만 한다.",
+          "⑤ 물속에서 다시 공기로 나올 때 법선에 가깝게 꺾인다."
+        ],
+        answer: 3,
+        explanation: "빛이 공기에서 물로 비스듬히 들어갈 때 속력이 느려지며 경계면의 수직선(법선)에 가깝게 꺾입니다."
+      },
+      {
+        id: "2024-12", year: "2024학년도", num: 12, area: "물리",
+        title: "물속 물체가 다르게 보이는 현상",
+        vocab: [
+          ["빛", "", "우리 눈에 보이는 에너지", "light"],
+          ["굴절", "屈 굽을 굴 / 折 꺾을 절", "빛이 다른 물질을 지나면서 방향이 바뀌는 현상", "refraction"],
+          ["반사", "反 돌이킬 반 / 射 쏠 사", "빛이 거울이나 물체에 부딪혀 되돌아오는 현상", "reflection"],
+          ["물체", "物 물건 물 / 體 몸 체", "모양이 있는 물건", "object"],
+          ["투명", "透 통할 투 / 明 밝을 명", "빛이 쉽게 지나가는 성질", "transparency"],
+          ["위치", "位 자리 위 / 置 둘 치", "어떤 것이 있는 자리", "position"],
+          ["다슬기", "", "깨끗한 강이나 하천에 사는 작은 연체동물", "freshwater snail"],
+          ["연못", "", "물이 고여 있는 작은 호수", "pond"],
+          ["관찰", "觀 볼 관 / 察 살필 찰", "사물이나 현상을 자세히 살펴보는 것", "observation"],
+          ["왜곡", "歪 기울 왜 / 曲 굽을 곡", "실제와 다르게 보이는 현상", "distortion"]
+        ],
+        passageHeading: "물속 동전이 이상하게 보이는 이유는?",
+        passage: [
+          "우리가 물속에 손을 넣거나 빨대를 담그면 휘어져 보이는 것을 본 적이 있나요? 이는 빛의 굴절 때문이에요. 빛은 공기와 물처럼 서로 다른 물질을 지날 때 방향이 바뀌어요. 그래서 물속에 있는 물체가 실제보다 짧아 보이거나, 위치가 다르게 보일 수 있어요.",
+          "예를 들어, 연못에 있는 물고기를 잡으려고 하면 보이는 위치와 실제 위치가 다를 수 있어요. 또한, 수영장에서 친구의 다리가 짧아 보이는 것도 같은 원리예요. 하지만 햇빛이 거울에 반사되어 반짝이는 것은 빛의 반사 때문이지 굴절 때문이 아니에요.",
+          "이처럼 물속에서 보이는 모습이 실제와 다르게 보이는 이유는 빛의 굴절 때문이에요. 다음에 물속에 있는 물체를 관찰할 때 이 점을 생각해 보세요!"
+        ],
+        question: "12. 물속에 있는 물체의 모습이 실제와 다르게 보이는 예로 옳지 않은 것은?",
+        diagramType: "water_refraction_examples",
+        options: [
+          "① 물이 얕아 보일 때",
+          "② 물에 잠긴 다리가 짧아 보일 때",
+          "③ 햇빛이 거울에 비쳐 반짝거릴 때",
+          "④ 물에 잠긴 젓가락이 꺾여 보일 때",
+          "⑤ 눈에 보이는 다슬기를 한 번에 잡을 수 없을 때"
+        ],
+        answer: 3,
+        explanation: "햇빛이 거울에 비쳐 반짝거리는 것은 빛의 반사 현상이며, 물속 물체가 휘어지거나 떠 보이는 것은 빛의 굴절 때문입니다."
+      },
+      {
+        id: "2024-13", year: "2024학년도", num: 13, area: "물리",
+        title: "볼록 렌즈와 평면 유리를 통과한 빛",
+        vocab: [
+          ["도화지", "圖 그림 도 / 畫 그림 화 / 紙 종이 지", "그림을 그릴 때 사용하는 흰 종이", "drawing paper"],
+          ["볼록 렌즈", "", "가운데가 두껍고 빛을 모아주는 렌즈", "convex lens"],
+          ["평면 유리", "平 평평할 평 / 面 납작할 면", "빛을 그대로 통과시키는 유리", "flat glass"],
+          ["초점", "焦 탈 초 / 點 점 점", "빛이 한곳에 모이는 지점", "focus"],
+          ["굴절", "屈 굽을 굴 / 折 꺾을 절", "빛이 다른 물질을 지날 때 방향이 바뀌는 현상", "refraction"],
+          ["퍼지다", "", "어떤 것이 넓게 펼쳐지는 것", "spread"],
+          ["통과", "通 통할 통 / 過 지날 과", "어떤 것을 지나가는 것", "pass through"],
+          ["광학", "光 빛 광 / 學 배울 학", "빛의 성질을 연구하는 학문", "optics"],
+          ["실험", "實 열매 실 / 驗 시험할 험", "과학적인 방법으로 변화를 관찰하는 것", "experiment"],
+          ["현미경", "顯 나타날 현 / 微 작을 미 / 鏡 거울 경", "아주 작은 것을 확대해서 보는 기구", "microscope"]
+        ],
+        passageHeading: "볼록 렌즈와 유리를 통과한 빛은 어떻게 다를까?",
+        passage: [
+          "햇빛이 볼록 렌즈를 통과하면 빛이 한곳으로 모이는 현상이 나타나요. 거리에 따라 빛이 모이는 정도가 달라지며, 렌즈에서 멀어질수록 빛이 퍼지게 돼요. 반면, 평면 유리를 통과한 빛은 방향이 바뀌지 않고 그대로 나아가요.",
+          "실험에서 볼록 렌즈를 가까운 곳에 두면 빛이 넓게 퍼지고, 적절한 거리에서는 가장 작은 밝은 점을 만들어요. 그리고 렌즈가 멀어지면 다시 빛이 퍼지면서 원의 크기가 커져요. 반면, 평면 유리는 거리에 관계없이 같은 크기의 원을 만들어요.",
+          "이 원리는 돋보기, 안경, 현미경 등 여러 광학 기구에서 사용돼요. 다음에 돋보기를 이용해 햇빛을 모아 보며 빛의 모이는 모습을 관찰해 보세요!"
+        ],
+        question: "13. 다음은 볼록 렌즈와 평면 유리를 통과한 햇빛이 하얀색 도화지에 만든 원의 크기이다. 실험 결과를 옳게 짝 지은 것은?",
+        diagramType: "convex_vs_flat_glass",
+        options: [
+          "① 볼록 렌즈: 5cm(큰 원)→25cm(작은 점)→45cm(큰 원) / 평면 유리: 거리와 무관하게 같은 크기",
+          "② 볼록 렌즈: 5cm(작은 점)→25cm(큰 원)→45cm(작은 점) / 평면 유리: 멀수록 커짐",
+          "③ 볼록 렌즈: 거리와 무관하게 같은 크기 / 평면 유리: 25cm에서 가장 작음",
+          "④ 볼록 렌즈: 멀수록 계속 작아짐 / 평면 유리: 가까울수록 큼",
+          "⑤ 볼록 렌즈와 평면 유리 모두 같은 크기의 원을 만듦"
+        ],
+        answer: 1,
+        explanation: "볼록 렌즈는 초점 거리 근처에서 가장 작은 밝은 점을 만들고 그보다 멀어지면 빛이 퍼져 원이 커지며, 평면 유리는 거리에 관계없이 같은 크기입니다."
+      },
+      {
+        id: "2024-14", year: "2024학년도", num: 14, area: "물리",
+        title: "전자석의 극 바꾸기",
+        vocab: [
+          ["전자석", "電 번개 전 / 磁 자석 자 / 石 돌 석", "전기를 이용해 자석처럼 작동하는 도구", "electromagnet"],
+          ["전류", "電 번개 전 / 流 흐를 류", "전기가 흐르는 방향과 세기", "electric current"],
+          ["극", "極 다할 극", "자석의 N극과 S극을 의미하는 부분", "pole"],
+          ["코일", "", "전선을 둥글게 감아 만든 장치로, 전기를 흐르게 하여 자기장을 만듦", "coil"],
+          ["사포", "砂 모래 사 / 布 천 포", "거친 표면을 다듬거나 갈 때 사용하는 연마 도구", "sandpaper"],
+          ["에나멜선", "", "전선의 표면을 절연 처리를 한 가는 구리선", "enameled wire"],
+          ["전지", "電 번개 전 / 池 못 지", "전기를 저장하고 공급하는 장치", "battery"],
+          ["둥근머리 볼트", "", "머리 부분이 둥글게 생긴 나사를 가진 볼트", "round head bolt"],
+          ["크레인", "", "무거운 물체를 들어 올리는 기계", "crane"],
+          ["실험", "實 열매 실 / 驗 시험할 험", "과학적으로 변화를 확인하는 과정", "experiment"]
+        ],
+        passageHeading: "전자석의 극이 뒤바뀌는 마법!",
+        passage: [
+          "전자석은 전기를 이용해 자석처럼 작용하는 도구예요. 전자석은 코일(에나멜선)을 쇠막대에 감고 전기를 흐르게 하면 자석처럼 물체를 끌어당길 수 있어요.",
+          "그런데 전자석의 극(자석의 N극과 S극)은 전류의 방향에 따라 바뀌어요. 전지를 거꾸로 연결하면 전자석의 극도 반대로 바뀌고, 전류의 흐름도 반대 방향으로 변해요. 즉, 전지를 바꿔 끼우면 전자석이 끌어당기는 방향이 달라져요.",
+          "이 원리는 기차의 전동기, 공장에서 쓰는 크레인, 전기벨 등 여러 곳에서 사용돼요. 다음에 전자석을 만들어 실험할 기회가 있다면, 전류 방향을 바꾸면서 극이 어떻게 변하는지 관찰해 보세요!"
+        ],
+        question: "14. 전자석의 극을 바꾸는 방법으로 알맞은 것은?",
+        diagramType: "electromagnet_poles",
+        options: [
+          "① 전지 여러 개를 직렬로 연결한다.",
+          "② 전자석을 만들 때 에나멜선을 더 많이 감는다.",
+          "③ 전자석을 만들 때 에나멜선 끝부분을 사포로 더 많이 벗긴다.",
+          "④ 전자석을 만들 때 둥근머리 볼트 대신 나무젓가락을 사용한다.",
+          "⑤ 전지의 극을 반대로 하여 전선에 흐르는 전류의 방향을 반대로 바꾼다."
+        ],
+        answer: 5,
+        explanation: "전자석의 극(N극, S극)은 전지의 (+)극과 (-)극을 반대로 연결해 전류의 방향을 바꾸면 반대로 바뀝니다."
+      },
+      {
+        id: "2024-15", year: "2024학년도", num: 15, area: "물리",
+        title: "전기 회로와 전구 불 켜기",
+        vocab: [
+          ["전기", "電 번개 전 / 氣 기운 기", "에너지가 흐르며 불을 켜거나 기계를 작동시키는 힘", "electricity"],
+          ["회로", "回 돌아올 회 / 路 길 로", "전기가 흐르는 길", "circuit"],
+          ["전구", "電 번개 전 / 球 공 구", "빛을 내는 전기 장치", "light bulb"],
+          ["전지", "電 번개 전 / 池 못 지", "전기를 공급하는 장치", "battery"],
+          ["전선", "電 번개 전 / 線 줄 선", "전기를 전달하는 금속 줄", "wire"],
+          ["전류", "電 번개 전 / 流 흐를 류", "전기의 흐름", "electric current"],
+          ["극", "極 다할 극", "전지의 (+)극과 (-)극을 의미하는 부분", "pole"],
+          ["스위치", "", "전기를 켜거나 끄는 장치", "switch"],
+          ["유용", "有 있을 유 / 用 쓸 용", "쓸모가 있음", "useful"],
+          ["활용", "活 살 활 / 用 쓸 용", "효과적으로 이용함", "utilization"]
+        ],
+        passageHeading: "전구가 반짝! 불이 켜지는 비밀은?",
+        passage: [
+          "전구가 불이 켜지려면 전기가 원활하게 흐를 수 있는 전기 회로가 필요해요. 전기는 전지의 (+)극에서 나와 전선을 따라 흐른 후, 전구를 지나 다시 전지의 (-)극으로 돌아가야 해요.",
+          "하지만 만약 전선이 전지의 (-)극에만 연결된다면 전기가 흐를 수 없어요. 즉, 전류가 한쪽 방향으로만 흐르도록 연결해야 전구가 켜져요. 또한, 스위치가 연결되지 않거나, 전선이 끊어졌거나, 전지가 다 닳은 경우에도 전구는 켜지지 않아요.",
+          "이 원리는 우리 생활에서도 중요해요. 예를 들어, 집에서 전등이 켜지지 않는다면 전구나 스위치, 전선 연결 상태를 점검해 보세요. 전기의 흐름을 이해하면 실생활에서도 유용하게 활용할 수 있어요!"
+        ],
+        question: "15. 다음 전기 회로에서 전구에 불이 켜지지 않는 까닭으로 옳은 것은?",
+        diagramType: "single_circuit",
+        options: [
+          "① 전구가 고장 났기 때문이다.",
+          "② 전지가 오래되었기 때문이다.",
+          "③ 스위치를 연결하지 않았기 때문이다.",
+          "④ 전지를 전지 끼우개에 끼워서 연결했기 때문이다.",
+          "⑤ 전구에 연결된 전선을 모두 전지의 (-)극에만 연결했기 때문이다."
+        ],
+        answer: 5,
+        explanation: "전구에 불이 켜지려면 전지의 (+)극과 (-)극이 회로로 연결되어 전류가 흘러야 하며, 한쪽 극에만 연결되면 전류가 흐르지 않습니다."
+      },
+      {
+        id: "2024-16", year: "2024학년도", num: 16, area: "물리",
+        title: "전지와 전구의 연결(직렬·병렬)",
+        vocab: [
+          ["전지", "電 번개 전 / 池 못 지", "전기를 만들어 내는 장치", "battery"],
+          ["전구", "電 번개 전 / 球 공 구", "빛을 내는 전기 장치", "bulb"],
+          ["전선", "電 번개 전 / 線 줄 선", "전기가 흐를 수 있도록 도와주는 줄", "wire"],
+          ["직렬", "直 곧을 직 / 列 벌일 렬", "전구나 전지를 한 줄로 연결하는 방식", "series"],
+          ["병렬", "並 나란히 병 / 列 벌일 렬", "전구나 전지를 여러 갈래로 연결하는 방식", "parallel"],
+          ["회로", "回 돌아올 회 / 路 길 로", "전기가 흐르는 길", "circuit"],
+          ["극성", "極 다할 극 / 性 성품 성", "전지의 (+)극과 (-)극의 성질", "polarity"],
+          ["밝기", "", "빛의 세기나 강도를 나타내는 정도", "brightness"],
+          ["전류", "電 번개 전 / 流 흐를 류", "전기 에너지가 흐르는 것", "current"],
+          ["연결", "連 이을 연 / 結 맺을 결", "서로 이어 붙이는 것", "connection"]
+        ],
+        passageHeading: "전지와 전구는 어떻게 연결할까?",
+        passage: [
+          "전기를 사용하려면 전지와 전구를 올바르게 연결해야 해요. 전지는 전기를 만들어내고, 전선은 전기가 흐르게 도와주며, 전구는 전기를 받아 빛을 냅니다. 전지를 직렬로 연결하면 전구에 흐르는 전기가 많아져 불이 더 밝아지고, 병렬로 연결하면 전지는 오래 사용할 수 있어요.",
+          "전구도 직렬과 병렬로 연결할 수 있어요. 직렬 연결은 전구가 한 줄로 이어져 있어서 한 개가 꺼지면 나머지도 꺼지지만, 병렬 연결은 전구마다 따로 전기가 흐르기 때문에 하나가 꺼져도 다른 전구는 계속 켜져 있어요. 따라서 전기를 사용할 때 연결 방법을 잘 선택하는 것이 중요해요.",
+          "전지를 바르게 연결하지 않으면 전구가 켜지지 않아요. 전지를 연결할 때는 반드시 (+)극과 (-)극을 올바르게 연결해야 해요. 만약 같은 극끼리 연결하면 전기가 흐르지 않아서 전구가 켜지지 않아요. 그래서 전지를 사용할 때는 극성을 잘 확인하고 연결해야 한답니다."
+        ],
+        question: "16. 다음 전기 회로에 대한 설명으로 옳은 것은?",
+        diagramType: "parallel_bulb_circuit",
+        options: [
+          "① 전지를 병렬로 연결하였다.",
+          "② 전구를 직렬로 연결하였다.",
+          "③ 전지 두 개를 서로 같은 극끼리 연결하였다.",
+          "④ 한 전구의 불이 꺼져도 나머지 전구에는 불이 켜진다.",
+          "⑤ 전구 두 개를 한 줄로 연결했을 때보다 전구 불이 더 어둡다."
+        ],
+        answer: 4,
+        explanation: "병렬로 연결된 전구는 각 전구에 따로 전류가 흐르므로 한 전구의 불이 꺼져도 다른 전구는 계속 켜져 있습니다."
+      },
+      {
+        id: "2024-17", year: "2024학년도", num: 17, area: "지구과학",
+        title: "태양의 남중 고도",
+        vocab: [
+          ["태양", "太 클 태 / 陽 별 양", "지구에 빛과 열을 주는 큰 별", "sun"],
+          ["남중", "南 남쪽 남 / 中 가운데 중", "태양이 하루 중 가장 높이 떠 있는 상태", "solar noon"],
+          ["고도", "高 높을 고 / 度 법도 도", "하늘에서 특정 물체가 위치한 높이", "altitude"],
+          ["지평선", "地 땅 지 / 平 평평할 평 / 線 줄 선", "하늘과 땅이 맞닿아 보이는 선", "horizon"],
+          ["그림자", "", "빛을 가릴 때 생기는 어두운 부분", "shadow"],
+          ["계절", "季 계절 계 / 節 마디 절", "봄, 여름, 가을, 겨울과 같은 기후의 변화", "season"],
+          ["측정", "測 잴 측 / 定 정할 정", "길이, 무게, 온도 등을 재는 것", "measurement"],
+          ["각도", "角 뿔 각 / 度 법도 도", "두 직선이 이루는 크기", "angle"],
+          ["시간", "時 때 시 / 間 사이 간", "어떤 일이 일어나는 순간이나 길이", "time"],
+          ["변화", "變 변할 변 / 化 될 화", "어떤 것이 달라지는 것", "change"]
+        ],
+        passageHeading: "태양이 하늘에서 가장 높이 뜰 때는 언제일까?",
+        passage: [
+          "태양은 하루 동안 동쪽에서 떠서 서쪽으로 지는데, 낮 동안 태양이 하늘에서 가장 높이 뜨는 순간을 '남중'이라고 해요. 이때 태양과 지평선이 이루는 각도를 '남중 고도'라고 해요.",
+          "태양의 남중 고도는 하루 중 태양이 가장 높을 때 측정할 수 있어요. 남중 고도가 높을수록 그림자는 짧아지고, 낮을수록 그림자가 길어져요. 그리고 계절에 따라 남중 고도도 달라져요. 여름에는 태양이 높이 떠서 낮이 길고, 겨울에는 태양이 낮게 떠서 낮이 짧아요.",
+          "이 원리를 활용하면 태양의 위치를 통해 시간을 알 수 있고, 계절 변화도 이해할 수 있어요. 다음에 해가 가장 높이 떠 있을 때 그림자의 길이를 직접 측정해 보면 태양의 남중 고도를 더 쉽게 이해할 수 있을 거예요!"
+        ],
+        question: "17. 태양의 남중 고도에 대한 설명으로 옳은 것은?",
+        diagramType: "culmination_altitude",
+        options: [
+          "① 하루 중 기온이 가장 높을 때의 고도이다.",
+          "② 하루 중 태양 고도가 가장 높을 때의 고도이다.",
+          "③ 하루 중 그림자 길이가 가장 길 때의 고도이다.",
+          "④ 하루 중 태양이 정북쪽에 위치할 때의 고도이다.",
+          "⑤ 우리나라에서는 오후 2시 30분 무렵에 측정할 수 있다."
+        ],
+        answer: 2,
+        explanation: "태양이 정남쪽 하늘에서 가장 높이 떴을 때(남중)의 태양 고도를 태양의 남중 고도라고 합니다."
+      },
+      {
+        id: "2024-18", year: "2024학년도", num: 18, area: "지구과학",
+        title: "하루 동안의 태양 고도와 그림자 길이",
+        vocab: [
+          ["등교", "登 오를 등 / 校 학교 교", "학교에 감", "going to school"],
+          ["남중", "南 남쪽 남 / 中 가운데 중", "태양이 하루 중 가장 높이 뜨는 순간", "solar noon"],
+          ["고도", "高 높을 고 / 度 법도 도", "태양이 하늘에서 위치한 높이", "altitude"],
+          ["태양", "太 클 태 / 陽 별 양", "지구에 빛과 열을 주는 큰 별", "sun"],
+          ["길이", "", "물체나 공간이 얼마나 긴지를 나타내는 값", "length"],
+          ["변화", "變 변할 변 / 化 될 화", "어떤 것이 달라지는 것", "change"],
+          ["비교", "比 견줄 비 / 較 비교할 교", "둘 이상의 것을 견주어 차이를 살펴봄", "comparison"],
+          ["위치", "位 자리 위 / 置 둘 치", "어떤 것이 있는 자리", "position"],
+          ["시간", "時 때 시 / 間 사이 간", "어떤 일이 일어나는 순간이나 길이", "time"],
+          ["관계", "關 빗장 관 / 係 맬 계", "두 가지가 서로 연결되어 영향을 주는 것", "relation"]
+        ],
+        passageHeading: "태양이 달라지면 그림자도 달라질까?",
+        passage: [
+          "하루 동안 태양의 위치에 따라 그림자의 길이가 변해요. 아침과 저녁에는 태양이 낮게 떠 있어 그림자가 길고, 점심때 태양이 가장 높이 뜨면 그림자가 가장 짧아져요. 태양이 가장 높이 뜨는 순간을 '남중'이라고 해요.",
+          "이것은 태양 고도와 그림자 길이가 반대로 변하기 때문이에요. 태양 고도가 높아질수록 그림자가 짧아지고, 태양 고도가 낮아지면 그림자가 길어져요. 예를 들어 점심시간에는 태양이 높이 떠 있어 아침보다 그림자가 짧아져요.",
+          "이 원리를 활용하면 태양의 위치를 보고 시간을 가늠할 수도 있어요. 옛날 사람들은 그림자의 길이를 이용해 해시계를 만들었어요. 다음에 햇빛이 비칠 때 그림자의 길이를 비교하며 태양의 위치를 직접 확인해 보세요!"
+        ],
+        question: "18. 다음은 수호와 해민이가 나눈 대화의 일부이다. ㉠과 ㉡ 안에 들어갈 말을 옳게 짝 지은 것은?",
+        boxText: "· 수호: 점심 시간이 되니 아침에 등교할 때와 비교하여 그림자 길이가 ( ㉠ ).\n· 해민: 하루 동안 ( ㉡ )이/가 달라져서 그런 거야.",
+        diagramType: "shadow_vs_altitude",
+        options: [
+          "① 짧아졌어 - 기온",
+          "② 짧아졌어 - 태양 고도",
+          "③ 변함없어 - 태양 고도",
+          "④ 길어졌어 - 기온",
+          "⑤ 길어졌어 - 태양 고도"
+        ],
+        answer: 2,
+        explanation: "점심시간에는 아침보다 태양 고도가 높아지므로 그림자 길이가 짧아집니다."
+      },
+      {
+        id: "2024-19", year: "2024학년도", num: 19, area: "지구과학",
+        title: "계절별 태양의 남중 고도",
+        vocab: [
+          ["태양", "太 클 태 / 陽 별 양", "지구에 빛과 열을 주는 큰 별", "sun"],
+          ["남중", "南 남쪽 남 / 中 가운데 중", "태양이 하루 중 가장 높이 뜨는 순간", "solar noon"],
+          ["고도", "高 높을 고 / 度 법도 도", "태양이 하늘에서 위치한 높이", "altitude"],
+          ["계절", "季 계절 계 / 節 마디 절", "일 년을 나누는 봄, 여름, 가을, 겨울", "season"],
+          ["여름", "", "1년 중 가장 덥고 낮이 긴 계절", "summer"],
+          ["겨울", "", "1년 중 가장 춥고 낮이 짧은 계절", "winter"],
+          ["봄", "", "날씨가 따뜻해지고 꽃이 피는 계절", "spring"],
+          ["가을", "", "날씨가 선선해지고 낙엽이 지는 계절", "autumn"],
+          ["그림자", "", "빛을 가릴 때 생기는 어두운 부분", "shadow"],
+          ["변화", "變 변할 변 / 化 될 화", "어떤 것이 달라지는 것", "change"]
+        ],
+        passageHeading: "태양이 낮으면 겨울, 높으면 여름!",
+        passage: [
+          "우리는 사계절을 경험해요. 그런데 왜 계절마다 햇빛이 다르게 느껴질까요? 그 이유는 태양의 남중 고도(태양이 하루 중 가장 높이 떠오르는 각도)가 계절마다 다르기 때문이에요.",
+          "여름에는 태양이 높이 떠서 남중 고도가 크고, 햇빛이 땅에 수직으로 가깝게 내려와요. 그래서 낮이 길고 날씨가 더워요. 반대로 겨울에는 태양이 낮게 떠서 남중 고도가 작아요. 햇빛이 비스듬히 와서 땅이 덜 데워지고, 낮이 짧고 추워요. 봄과 가을은 여름과 겨울의 중간 정도예요.",
+          "태양의 남중 고도는 봄·가을에는 중간, 여름에는 가장 높고, 겨울에는 가장 낮아요. 그래서 여름과 겨울의 온도 차이가 크고, 계절이 변하는 거예요!"
+        ],
+        question: "19. 다음은 태양이 남중했을 때의 모습이다. ㉠, ㉡, ㉢의 계절을 옳게 짝 지은 것은? (㉠ 높음, ㉡ 중간, ㉢ 낮음)",
+        diagramType: "season_altitude_3",
+        options: [
+          "① 봄, 가을 - 여름 - 겨울",
+          "② 여름 - 봄, 가을 - 겨울",
+          "③ 겨울 - 봄, 가을 - 여름",
+          "④ 여름 - 겨울 - 봄, 가을",
+          "⑤ 겨울 - 여름 - 봄, 가을"
+        ],
+        answer: 2,
+        explanation: "남중 고도는 여름에 가장 높고, 봄·가을에 중간이며, 겨울에 가장 낮습니다."
+      },
+      {
+        id: "2024-20", year: "2024학년도", num: 20, area: "지구과학",
+        title: "지구의 기울어진 공전과 계절 변화",
+        vocab: [
+          ["지구", "地 땅 지 / 球 공 구", "우리가 사는 둥근 행성", "earth"],
+          ["태양", "太 클 태 / 陽 별 양", "지구에 빛과 열을 주는 큰 별", "sun"],
+          ["공전", "公 공평할 공 / 轉 구를 전", "지구가 태양을 도는 운동", "revolution"],
+          ["자전", "自 스스로 자 / 轉 구를 전", "지구가 스스로 도는 운동", "rotation"],
+          ["기울기", "", "한쪽이 높거나 낮게 기울어진 정도", "tilt"],
+          ["뉴질랜드", "", "오세아니아에 위치한 섬나라", "New Zealand"],
+          ["자전축", "自 스스로 자 / 轉 구를 전 / 軸 축 축", "지구가 스스로 도는 회전의 중심축", "axis of rotation"],
+          ["상대적", "相 서로 상 / 對 대할 대 / 的 과녁 적", "다른 것과 비교하여 관계를 이루는 것", "relative"],
+          ["반구", "半 반 반 / 球 공 구", "지구를 나눈 위쪽(북반구)과 아래쪽(남반구)", "hemisphere"],
+          ["남중 고도", "南 남쪽 남 / 中 가운데 중 / 高 높을 고 / 度 법도 도", "태양이 하루 중 가장 높이 뜨는 순간의 높이", "solar altitude"]
+        ],
+        passageHeading: "계절이 바뀌는 놀라운 이유!",
+        passage: [
+          "우리나라는 봄, 여름, 가을, 겨울 네 개의 계절이 있어요. 왜 계절이 변할까요? 그 이유는 지구가 태양 주위를 돌면서(공전하면서) 기울어진 채 움직이기 때문이에요.",
+          "지구는 약 23.5도 기울어진 상태로 태양을 돌고 있어요. 이 때문에 어떤 때는 북반구가 태양을 더 많이 향하고, 어떤 때는 남반구가 더 많이 향하게 돼요. 예를 들어, 북반구가 태양을 향할 때는 여름, 반대로 태양에서 멀어지면 겨울이 돼요. 반대로 남반구에서는 북반구와 계절이 정반대예요.",
+          "또한 태양이 뜨는 높이도 달라져요. 여름에는 태양이 높이 떠서 낮이 길고, 겨울에는 태양이 낮게 떠서 낮이 짧아요. 그래서 여름에는 더 덥고, 겨울에는 더 추워요. 지구가 기울어진 채 공전하기 때문에 계절이 생긴다는 것, 꼭 기억하세요!"
+        ],
+        question: "20. 다음은 태양과 지구의 모습을 나타낸 그림이다. 지구가 (가), (나) 위치에 있을 때에 대한 설명으로 옳은 것은? ((가) 북반구가 태양 쪽으로 기울어짐, (나) 북반구가 태양 반대쪽으로 기울어짐)",
+        diagramType: "earth_tilt_orbit",
+        options: [
+          "① 지구가 (가)에 있을 때 우리나라는 가을이다.",
+          "② 지구가 (나)에 있을 때 우리나라는 겨울이다.",
+          "③ 지구가 (가)에 있을 때 우리나라에서는 낮의 길이가 더 짧다.",
+          "④ 지구가 (나)에 있을 때 우리나라에서는 태양의 남중 고도가 더 높다.",
+          "⑤ 지구가 (가)에 있을 때 남반구에 있는 뉴질랜드와 우리나라의 계절은 같다."
+        ],
+        answer: 2,
+        explanation: "(나) 위치에서는 북반구가 태양 반대쪽으로 기울어져 우리나라는 겨울이 되고, 낮의 길이가 짧으며 남중 고도가 낮습니다."
+      },
+      {
+        id: "2024-21", year: "2024학년도", num: 21, area: "화학",
+        title: "초가 탈 때 관찰할 수 있는 현상",
+        vocab: [
+          ["연소", "燃 탈 연 / 燒 불사를 소", "물질이 산소와 반응해 타는 현상", "combustion"],
+          ["현상", "現 나타날 현 / 狀 형상 상", "어떤 일이 일어나거나 나타나는 것", "phenomenon"],
+          ["증발", "蒸 찔 증 / 發 필 발", "액체가 기체로 변하는 현상", "evaporation"],
+          ["기체", "氣 기운 기 / 體 몸 체", "공기처럼 눈에 보이지 않는 물질의 상태", "gas"],
+          ["열", "熱 더울 열", "뜨겁거나 따뜻한 정도", "heat"],
+          ["공기", "空 빌 공 / 氣 기운 기", "우리가 숨 쉬는 보이지 않는 기체", "air"],
+          ["탄산가스", "炭 숯 탄 / 酸 실 산", "탄소가 완전 연소를 할 때 생기는 무색 기체", "carbon dioxide"],
+          ["온도", "溫 따뜻할 온 / 度 법도 도", "차갑거나 뜨거운 정도를 나타내는 값", "temperature"],
+          ["심지", "", "초의 가운데 있는 실처럼 생긴 부분", "wick"],
+          ["변화", "變 변할 변 / 化 될 화", "모양이나 상태가 달라지는 것", "change"]
+        ],
+        passageHeading: "초를 태우면 어떤 변화가 생길까?",
+        passage: [
+          "초를 켜면 불꽃이 위로 길게 타올라요. 그런데 불꽃을 유심히 보면 밝은 부분과 어두운 부분이 있어요. 불꽃의 아래쪽은 상대적으로 어둡고, 위쪽은 더 밝게 빛나요. 현상은 초가 연소하는 과정과 관련이 있어요. 초가 타면서 생긴 기체가 위로 올라가면서 연소가 완전히 일어나고, 이때 밝은 빛을 내요. 반면, 불꽃 아래쪽은 연소가 덜 진행된 상태라서 상대적으로 어둡게 보여요.",
+          "손을 불꽃 가까이에 가져가면 점점 따뜻해져요. 불꽃에서 나오는 열이 공기를 통해 전달되기 때문이에요. 하지만 불꽃의 위치에 따라 온도가 모두 같지는 않아요. 불꽃의 바깥쪽보다 안쪽이 더 온도가 낮아요. 또, 심지의 윗부분은 검게 변하지만 아랫부분은 하얗게 남아 있어요. 이것은 불이 붙은 부분이 더 높은 온도로 타기 때문이에요."
+        ],
+        question: "21. 다음과 같이 초가 탈 때 관찰할 수 있는 현상으로 옳지 않은 것은?",
+        diagramType: "candle_flame",
+        options: [
+          "① 불꽃 모양은 위아래로 길쭉하다.",
+          "② 시간이 지날수록 초의 길이가 짧아진다.",
+          "③ 손을 가까이 하면 손이 점점 따뜻해진다.",
+          "④ 불꽃의 위치에 관계없이 밝기는 모두 같다.",
+          "⑤ 심지 윗부분은 검은색이고, 아랫부분은 하얀색이다."
+        ],
+        answer: 4,
+        explanation: "불꽃은 위치에 따라 밝기와 온도가 다릅니다. 윗부분이 더 밝고, 바깥쪽이 안쪽보다 온도가 높습니다."
+      },
+      {
+        id: "2024-22", year: "2024학년도", num: 22, area: "화학",
+        title: "초가 연소할 때 생기는 물질(염화 코발트 종이)",
+        vocab: [
+          ["연소", "燃 탈 연 / 燒 불사를 소", "물질이 산소와 반응해 타는 현상", "combustion"],
+          ["아크릴", "", "플라스틱의 한 종류로, 가볍고 잘 깨지지 않는 특징이 있음", "acrylic"],
+          ["기체", "氣 기운 기 / 體 몸 체", "공기처럼 눈에 보이지 않는 물질의 상태", "gas"],
+          ["수증기", "水 물 수 / 蒸 찔 증 / 氣 기운 기", "기체 상태의 물", "water vapor"],
+          ["산소", "酸 실 산 / 素 본디 소", "공기 중에 있으며 생물이 숨 쉬는 데 필요한 기체", "oxygen"],
+          ["염화 코발트", "", "수분과 반응하여 색이 변하는 화합물로 습도 측정 등에 사용됨", "cobalt chloride"],
+          ["파라핀", "", "촛불이나 방수 처리 등에 사용되는 기름 성분의 고체 물질", "paraffin"],
+          ["실험", "實 열매 실 / 驗 시험할 험", "어떤 원리를 알아보기 위해 직접 해보는 과정", "experiment"],
+          ["투명", "透 통할 투 / 明 밝을 명", "빛이 잘 통과해서 반대편이 보이는 상태", "transparent"],
+          ["주성분", "主 주인 주 / 成 이룰 성 / 分 나눌 분", "어떤 물질에서 가장 중요한 부분", "main component"]
+        ],
+        passageHeading: "초가 타고 난 뒤 뭐가 남을까?",
+        passage: [
+          "촛불을 켜면 공기 중에서 타면서 열과 빛을 내요. 이때 초 안에 있는 물질이 타면서 새로운 기체가 만들어져요. 이를 알아보기 위해 푸른색 염화 코발트 종이를 실험에 사용해요. 이 종이는 물이 닿으면 색이 변하는 특징이 있어요.",
+          "실험 방법은 간단해요. 초를 불태우면서 염화 코발트 종이를 투명한 통 안쪽에 붙여둬요. 시간이 지나면 푸른색이 붉은색으로 변하는데, 이는 초가 탈 때 물이 생긴다는 뜻이에요. 초의 주성분인 파라핀이 타면서 수증기가 생기고, 이 수증기가 염화 코발트 종이에 닿아 색을 바꾸는 거예요.",
+          "이 실험을 통해 초가 탈 때 눈에 보이지 않지만 물과 같은 새로운 물질이 만들어진다는 사실을 알 수 있어요! 이렇게 불이 탈 때 생기는 기체를 연구하면, 우리 주변에서 일어나는 연소 현상을 더 잘 이해할 수 있어요."
+        ],
+        question: "22. 초가 연소할 때에 생기는 물질을 알아보기 위해 다음과 같은 실험을 하였다. 염화 코발트 종이의 색깔 변화로 옳은 것은?",
+        boxText: "투명한 아크릴 통의 안쪽 벽면에 푸른색 염화 코발트 종이를 붙이고 촛불을 덮는다.",
+        diagramType: "cobalt_chloride_candle",
+        options: [
+          "① 푸른색 → 흰색",
+          "② 푸른색 → 푸른색",
+          "③ 푸른색 → 붉은색",
+          "④ 푸른색 → 노란색",
+          "⑤ 푸른색 → 검은색"
+        ],
+        answer: 3,
+        explanation: "초가 연소할 때 물(수증기)이 생성되며, 푸른색 염화 코발트 종이는 물을 만나면 붉은색으로 변합니다."
+      },
+      {
+        id: "2024-23", year: "2024학년도", num: 23, area: "화학",
+        title: "소화의 원리와 방법",
+        vocab: [
+          ["연소", "燃 탈 연 / 燒 불사를 소", "물질이 산소와 반응해 타는 현상", "combustion"],
+          ["소화", "消 사라질 소 / 火 불 화", "불을 끄는 과정", "extinguishing"],
+          ["공급", "供 이바지할 공 / 給 줄 급", "필요한 것을 제공함", "supply"],
+          ["산소", "酸 실 산 / 素 본디 소", "공기 중에 있으며 생물이 숨 쉬는 데 필요한 기체", "oxygen"],
+          ["열", "熱 더울 열", "물질이 타오르는 데 필요한 에너지", "heat"],
+          ["화재", "火 불 화 / 災 재앙 재", "불이 나서 생기는 사고", "fire"],
+          ["소화기", "消 사라질 소 / 火 불 화 / 器 그릇 기", "불을 끄는 도구", "fire extinguisher"],
+          ["온도", "溫 따뜻할 온 / 度 법도 도", "물질의 뜨겁거나 차가운 정도", "temperature"],
+          ["안전", "安 편안할 안 / 全 온전할 전", "위험하지 않고 편안한 상태", "safety"],
+          ["공기", "空 빌 공 / 氣 기운 기", "우리가 숨 쉬는 기체", "air"]
+        ],
+        passageHeading: "불은 어떻게 꺼질까?",
+        passage: [
+          "불이 붙으려면 탈 물질, 산소, 열이 필요해요. 이 세 가지 중 하나라도 없으면 불이 꺼져요. 이를 소화의 원리라고 해요.",
+          "불을 끄는 방법은 여러 가지가 있어요. 첫째, 산소 공급을 막는 방법이에요. 물이나 모래를 뿌려서 산소가 닿지 않게 하면 불이 꺼져요. 둘째, 온도를 낮추는 방법이에요. 불이 붙은 곳에 물을 뿌리면 온도가 내려가면서 불이 꺼져요. 셋째, 탈 물질을 제거하는 방법이에요. 나무나 종이 같은 탈 물질을 치우면 불이 번지지 않고 꺼져요.",
+          "소방관들은 이런 원리를 이용해 불을 끄고 있어요. 집에서 촛불을 끌 때도 후~ 하고 불어서 산소를 막거나, 촛농을 이용해 심지를 덮으면 쉽게 꺼진답니다. 소화 원리를 잘 알아두면 안전하게 불을 다룰 수 있어요."
+        ],
+        question: "23. 불을 끄기 위한 조건으로 옳은 것은?",
+        diagramType: "extinguishing_triangle",
+        options: [
+          "① 탈 물질을 공급한다.",
+          "② 산소 공급을 막는다.",
+          "③ 산소를 계속 공급한다.",
+          "④ 이산화 탄소 공급을 막는다.",
+          "⑤ 발화점 이상으로 온도를 높인다."
+        ],
+        answer: 2,
+        explanation: "연소의 3요소 중 산소 공급을 차단하거나 온도를 낮추거나 탈 물질을 없애면 불을 끌 수 있습니다."
+      },
+      {
+        id: "2024-24", year: "2024학년도", num: 24, area: "생명과학",
+        title: "뼈의 구조와 기능",
+        vocab: [
+          ["골격", "骨 뼈 골 / 格 격식 격", "뼈들이 연결되어 몸을 이루는 구조", "skeleton"],
+          ["두개골", "頭 머리 두 / 蓋 덮을 개 / 骨 뼈 골", "뇌를 보호하는 머리뼈", "skull"],
+          ["갈비뼈", "", "가슴 부위의 보호 역할을 하는 뼈", "rib"],
+          ["근육", "筋 힘줄 근 / 肉 고기 육", "몸을 움직이게 하는 조직", "muscle"],
+          ["관절", "關 관계할 관 / 節 마디 절", "뼈와 뼈가 연결되는 부분", "joint"],
+          ["골수", "骨 뼈 골 / 髓 골수 수", "뼛속에서 피를 만드는 조직", "bone marrow"],
+          ["적혈구", "赤 붉을 적 / 血 피 혈 / 球 공 구", "산소를 운반하는 혈액 속의 세포", "red blood cell"],
+          ["백혈구", "白 흰 백 / 血 피 혈 / 球 공 구", "병균과 싸우는 혈액 속의 세포", "white blood cell"],
+          ["칼슘", "", "뼈를 튼튼하게 하는 영양소", "calcium"],
+          ["비타민D", "", "뼈 건강에 중요한 영양소, 햇빛을 받으면 합성됨", "vitamin D"]
+        ],
+        passageHeading: "우리 몸을 지탱하는 단단한 뼈!",
+        passage: [
+          "우리 몸에는 약 206개의 뼈가 있어요. 이 뼈들은 단순히 몸을 지탱하는 역할만 하는 것이 아니라, 여러 가지 중요한 기능을 가지고 있어요.",
+          "첫째, 몸을 지지해요. 뼈가 없으면 몸을 똑바로 설 수 없어요. 둘째, 장기를 보호해요. 예를 들어, 두개골은 뇌를 보호하고, 갈비뼈는 심장과 폐를 보호해요. 셋째, 근육과 연결되어 몸을 움직이게 해요. 하지만 뼈 자체는 길이가 변하지 않아요. 우리 몸이 움직이는 것은 근육이 늘어나거나 줄어들기 때문이에요.",
+          "또한, 뼈는 몸에서 혈액을 만드는 역할도 해요. 뼈 속의 골수에서 적혈구와 백혈구 같은 혈액 세포가 만들어져요. 이렇게 중요한 뼈를 건강하게 유지하려면 칼슘과 비타민D가 풍부한 음식을 먹고, 규칙적으로 운동하는 것이 좋아요!"
+        ],
+        question: "24. 뼈에 대한 설명으로 옳지 않은 것은?",
+        diagramType: "bone_functions",
+        options: [
+          "① 운동 기관이다.",
+          "② 몸을 지지하는 역할을 한다.",
+          "③ 심장, 폐, 뇌 등을 보호한다.",
+          "④ 우리 몸의 형태를 만들어 준다.",
+          "⑤ 길이가 줄어들거나 늘어나면서 몸을 움직이게 한다."
+        ],
+        answer: 5,
+        explanation: "길이가 늘어나거나 줄어들면서 몸을 움직이게 하는 것은 근육이며, 뼈는 단단한 지지와 보호 역할을 합니다."
+      },
+      {
+        id: "2024-25", year: "2024학년도", num: 25, area: "생명과학",
+        title: "호흡 기관의 구조와 역할",
+        vocab: [
+          ["호흡", "呼 부를 호 / 吸 마실 흡", "공기를 들이마시고 내쉬는 과정", "breathing"],
+          ["기관", "氣 기운 기 / 管 대롱 관", "공기가 지나가는 길", "trachea"],
+          ["기관지", "氣 기운 기 / 管 대롱 관 / 枝 가지 지", "기관에서 폐로 공기를 보내는 관", "bronchus"],
+          ["폐", "肺 허파 폐", "몸에서 산소와 이산화탄소를 교환하는 기관", "lung"],
+          ["산소", "酸 실 산 / 素 본디 소", "공기 중에 있으며 생물이 숨 쉬는 데 필요한 기체", "oxygen"],
+          ["이산화탄소", "二 두 이 / 酸 실 산 / 化 될 화 / 炭 숯 탄 / 素 본디 소", "몸에서 내보내는 기체", "carbon dioxide"],
+          ["코", "", "공기가 처음 들어오는 곳", "nose"],
+          ["입", "", "음식과 공기가 들어가는 곳", "mouth"],
+          ["호흡 기관", "呼 부를 호 / 吸 마실 흡 / 器 그릇 기 / 官 기관 관", "숨을 쉬는 기관", "respiratory organ"],
+          ["폐포", "肺 허파 폐 / 泡 거품 포", "폐 속에서 산소와 이산화탄소를 교환하는 작은 주머니", "alveoli"]
+        ],
+        passageHeading: "우리가 숨을 쉴 수 있는 이유는?",
+        passage: [
+          "우리가 숨을 쉬는 것은 호흡 기관 덕분이에요. 공기는 코나 입을 통해 들어와서 기관을 지나 기관지로 이동한 뒤, 폐로 들어가요.",
+          "기관(ㄱ)은 공기가 지나가는 길이에요. 기관지는 기관에서 두 갈래로 나뉘어져 폐로 공기를 보내요. 기관지(ㄴ)는 작은 가지처럼 퍼져 있어요. 마지막으로 폐(ㄷ)에서는 산소를 받아들이고, 몸에서 필요 없는 이산화탄소를 내보내요. 마치 나뭇잎이 공기를 교환하는 것처럼, 우리 몸도 이렇게 산소를 받아들이고 내보낸답니다.",
+          "건강한 호흡을 위해서는 깨끗한 공기를 마시고, 깊게 숨 쉬는 습관을 가지는 것이 중요해요. 운동을 하면 폐가 더 튼튼해져서 숨 쉬기가 더욱 편해진답니다!"
+        ],
+        question: "25. 다음은 호흡 기관을 나타낸 그림이다. 호흡 기관의 이름을 옳게 짝 지은 것은? (ㄱ: 기관, ㄴ: 기관지, ㄷ: 폐)",
+        diagramType: "respiratory_system",
+        options: [
+          "① ㄱ - 코",
+          "② ㄴ - 기관지",
+          "③ ㄴ - 기관",
+          "④ ㄷ - 위",
+          "⑤ ㄷ - 폐"
+        ],
+        answer: 2,
+        explanation: "그림에서 ㄱ은 기관, ㄴ은 기관지, ㄷ은 폐입니다."
+      },
+      {
+        id: "2024-26", year: "2024학년도", num: 26, area: "생명과학",
+        title: "배설 기관",
+        vocab: [
+          ["배설", "排 밀어낼 배 / 泄 샐 설", "몸속 노폐물을 내보내는 것", "excretion"],
+          ["기관", "器 그릇 기 / 官 기관 관", "몸의 특정한 기능을 하는 부분", "organ"],
+          ["배설 기관", "排 밀어낼 배 / 泄 샐 설 / 器 그릇 기 / 官 기관 관", "몸에서 노폐물을 내보내는 기관", "excretory organ"],
+          ["콩팥", "", "피 속의 노폐물을 걸러 오줌을 만드는 기관", "kidney"],
+          ["방광", "膀 두루 방 / 胱 오줌통 광", "오줌을 저장하는 기관", "bladder"],
+          ["요관", "尿 오줌 요 / 管 대롱 관", "콩팥에서 방광으로 오줌이 이동하는 통로", "ureter"],
+          ["소화 기관", "消 사라질 소 / 化 될 화 / 器 그릇 기 / 官 기관 관", "음식물을 소화하는 기관", "digestive organ"],
+          ["심장", "心 마음 심 / 臟 오장 장", "피를 온몸에 보내는 기관", "heart"],
+          ["혈관", "血 피 혈 / 管 대롱 관", "피가 흐르는 통로", "blood vessel"],
+          ["노폐물", "老 늙을 노 / 廢 폐할 폐 / 物 물건 물", "몸에서 필요 없어 제거해야 하는 물질", "waste"]
+        ],
+        passageHeading: "우리 몸속 쓰레기는 어디로 갈까?",
+        passage: [
+          "우리 몸은 먹은 음식에서 필요한 영양분을 흡수하고, 남은 찌꺼기와 노폐물을 내보내야 건강을 유지할 수 있어요. 이때 중요한 역할을 하는 기관이 '배설 기관'이에요.",
+          "배설 기관에는 콩팥과 방광이 있어요. 콩팥(신장)은 피 속의 노폐물을 걸러내서 오줌을 만들어요. 만들어진 오줌은 요관을 따라 방광으로 이동한 후, 일정량이 차면 몸 밖으로 배출돼요.",
+          "반면, 위, 작은창자, 큰창자, 항문은 소화 기관이며, 간과 쓸개는 소화를 돕는 기관이에요. 또한 심장과 혈관은 혈액을 온몸에 보내는 순환 기관이에요. 즉, 콩팥과 방광이 배설 기관이고, 나머지는 다른 역할을 하는 기관들이랍니다!",
+          "깨끗한 물을 마시고 규칙적인 생활을 하면 배설 기관이 건강하게 유지될 수 있어요!"
+        ],
+        question: "26. 배설 기관끼리 옳게 짝 지은 것은?",
+        diagramType: "excretory_organs",
+        options: [
+          "① 간, 쓸개",
+          "② 위, 항문",
+          "③ 심장, 혈관",
+          "④ 콩팥, 방광",
+          "⑤ 큰창자, 작은창자"
+        ],
+        answer: 4,
+        explanation: "콩팥에서 오줌을 만들고 요관을 거쳐 방광에 저장했다가 몸 밖으로 내보내는 배설 기관은 콩팥과 방광입니다."
+      },
+      {
+        id: "2024-27", year: "2024학년도", num: 27, area: "생명과학",
+        title: "심장의 위치와 생김새",
+        vocab: [
+          ["심장", "心 마음 심 / 臟 오장 장", "혈액을 온몸으로 보내는 기관", "heart"],
+          ["혈액", "血 피 혈 / 液 진액", "몸속을 도는 피", "blood"],
+          ["혈관", "血 피 혈 / 管 대롱 관", "혈액이 흐르는 통로", "blood vessel"],
+          ["산소", "酸 실 산 / 素 본디 소", "공기 중에 있으며 생물이 숨 쉬는 데 필요한 기체", "oxygen"],
+          ["이산화탄소", "二 두 이 / 酸 실 산 / 化 될 화 / 炭 숯 탄 / 素 본디 소", "숨을 내쉴 때 나오는 기체", "carbon dioxide"],
+          ["펌프", "", "액체나 기체를 이동시키는 장치", "pump"],
+          ["영양분", "營 경영할 영 / 養 기를 양 / 分 나눌 분", "몸에 필요한 성분", "nutrient"],
+          ["가슴", "", "심장이 있는 몸의 앞부분", "chest"],
+          ["운동", "運 움직일 운 / 動 움직일 동", "몸을 움직이는 활동", "exercise"],
+          ["건강", "健 튼튼할 건 / 康 편안할 강", "아프지 않고 튼튼한 상태", "health"]
+        ],
+        passageHeading: "심장은 우리 몸속 슈퍼 펌프!",
+        passage: [
+          "우리 몸속에는 '심장'이라는 중요한 기관이 있어요. 심장은 우리 가슴의 가운데에서 약간 왼쪽에 위치하고 있어요. 크기는 자신의 주먹만 한 크기로, 한 손에 쏙 들어올 정도랍니다.",
+          "심장은 혈액을 온몸으로 보내는 펌프 역할을 해요. 우리가 숨을 쉬면 산소가 포함된 혈액이 심장을 통해 온몸으로 보내지고, 이산화탄소를 포함한 혈액은 다시 심장으로 돌아와요. 이렇게 심장은 하루도 쉬지 않고 뛰면서 우리 몸이 살아가는 데 필요한 산소와 영양분을 공급해요.",
+          "심장이 튼튼해야 몸도 건강해질 수 있어요! 규칙적인 운동을 하고, 기름진 음식을 적게 먹는 것이 심장을 건강하게 유지하는 방법이에요."
+        ],
+        question: "27. 심장의 위치와 생김새에 대한 설명으로 옳은 것은?",
+        diagramType: "heart_pump",
+        options: [
+          "① 주먹 모양이다.",
+          "② 온몸에 퍼져 있다.",
+          "③ 등허리 쪽에 있다.",
+          "④ 강낭콩 모양으로 두 개 있다.",
+          "⑤ 가늘고 긴 관이 복잡하게 얽힌 모양이다."
+        ],
+        answer: 1,
+        explanation: "심장은 가슴 중앙에서 약간 왼쪽에 위치하며 자신의 주먹만 한 크기의 펌프 기관입니다."
+      },
+      {
+        id: "2024-28", year: "2024학년도", num: 28, area: "생명과학",
+        title: "광합성을 하는 생물",
+        vocab: [
+          ["식물", "植 심을 식 / 物 물건 물", "스스로 양분을 만들어 자라는 생물", "plant"],
+          ["광합성", "光 빛 광 / 合 합할 합 / 成 이룰 성", "식물이 햇빛을 이용해 양분을 만드는 과정", "photosynthesis"],
+          ["에너지", "", "일을 하는 데 필요한 힘", "energy"],
+          ["엽록체", "葉 잎 엽 / 綠 푸를 록 / 體 몸 체", "광합성이 일어나는 식물의 세포 속 기관", "chloroplast"],
+          ["산소", "酸 실 산 / 素 본디 소", "공기 중에 있으며 생물이 숨 쉬는 데 필요한 기체", "oxygen"],
+          ["이산화탄소", "二 두 이 / 酸 실 산 / 化 될 화 / 炭 숯 탄 / 素 본디 소", "식물이 광합성할 때 사용하는 기체", "carbon dioxide"],
+          ["포도당", "葡 포도 포 / 萄 포도 도 / 糖 엿 당", "식물이 광합성을 통해 만드는 양분", "glucose"],
+          ["잎", "", "광합성이 일어나는 식물의 부분", "leaf"],
+          ["공기", "空 빌 공 / 氣 기운 기", "우리가 숨 쉬는 기체", "air"],
+          ["환경", "環 고리 환 / 境 지경 경", "우리가 사는 주변의 자연과 조건", "environment"]
+        ],
+        passageHeading: "식물은 햇빛을 어떻게 먹을까?",
+        passage: [
+          "우리 주변에는 나무, 꽃, 풀 같은 식물이 많아요. 그런데 식물은 우리처럼 밥을 먹지 않아도 잘 자라요. 그 이유는 햇빛을 이용해 스스로 양분을 만들기 때문이에요. 이 과정을 '광합성'이라고 해요.",
+          "광합성은 식물이 햇빛을 받으면 잎 속의 ‘엽록체'라는 작은 공장에서 일어나요. 이산화탄소와 물을 이용해 포도당이라는 양분을 만들고, 이 과정에서 산소도 나와요. 이렇게 만든 포도당은 식물이 자라는 데 필요한 에너지가 돼요. 그리고 우리가 숨 쉬는 산소도 식물이 광합성을 하면서 만들어지는 거예요!",
+          "그래서 숲이 많은 곳에서는 공기가 맑고 깨끗해요. 나무를 심고 보호하는 것이 우리가 숨 쉬는 공기를 깨끗하게 만드는 좋은 방법이에요."
+        ],
+        question: "28. 햇빛을 받아 광합성을 하여 살아가는 데 필요한 에너지를 얻는 생물끼리 옳게 짝 지은 것은?",
+        diagramType: "photosynthesis_organisms",
+        options: [
+          "① 뱀, 벼",
+          "② 뱀, 토끼",
+          "③ 뱀, 감나무",
+          "④ 벼, 감나무",
+          "⑤ 토끼, 감나무"
+        ],
+        answer: 4,
+        explanation: "벼와 감나무는 녹색 식물로서 엽록체에서 빛에너지를 이용해 광합성을 하며, 뱀과 토끼는 동물입니다."
+      },
+      {
+        id: "2024-29", year: "2024학년도", num: 29, area: "물리",
+        title: "우리 몸에서의 에너지 전환",
+        vocab: [
+          ["에너지", "", "일을 하는 데 필요한 힘", "energy"],
+          ["화학 에너지", "化 될 화 / 學 배울 학", "물질 속에 저장된 에너지", "chemical energy"],
+          ["운동 에너지", "運 옮길 운 / 動 움직일 동", "물체가 움직일 때 가지는 에너지", "kinetic energy"],
+          ["전환", "轉 구를 전 / 換 바꿀 환", "한 가지에서 다른 것으로 바뀌는 것", "conversion"],
+          ["음식", "飲 마실 음 / 食 밥 식", "먹는 것과 마시는 것", "food"],
+          ["열에너지", "熱 더울 열", "물체가 뜨거울 때 가지는 에너지", "thermal energy"],
+          ["분해", "分 나눌 분 / 解 풀 해", "물질을 잘게 나누는 과정", "decomposition"],
+          ["활동", "活 살 활 / 動 움직일 동", "몸을 움직여 하는 행동", "activity"],
+          ["저장", "貯 쌓을 저 / 藏 감출 장", "모아 두고 사용하는 것", "storage"],
+          ["축구", "蹴 찰 축 / 球 공 구", "발로 공을 차는 운동", "soccer"]
+        ],
+        passageHeading: "우리가 힘을 내서 움직이는 비밀은?",
+        passage: [
+          "우리는 밥을 먹고 활동할 수 있어요. 밥 속에는 에너지가 들어 있는데, 우리 몸은 이 에너지를 사용해서 움직이고 운동할 수 있어요. 이처럼 음식을 먹어서 얻은 에너지가 몸을 움직이는 에너지로 변하는 과정을 '에너지 전환'이라고 해요.",
+          "예를 들어, 민석이가 점심을 먹고 축구를 할 때, 밥 속의 화학 에너지가 몸속에서 운동 에너지로 바뀌어요. 밥 속의 화학 에너지는 몸속에서 분해되어 우리가 움직이는 힘이 되고, 축구공을 찰 때 사용돼요. 이 과정에서 일부 에너지는 몸을 따뜻하게 하는 열에너지로도 바뀌어요.",
+          "이처럼 화학 에너지는 운동 에너지뿐만 아니라 여러 가지 다른 형태의 에너지로 변할 수 있어요. 그래서 우리는 먹은 음식 덕분에 달리고, 뛰고, 공부도 할 수 있는 거예요!"
+        ],
+        question: "29. 다음은 민석이가 점심을 먹고 축구를 할 때 나타나는 에너지 전환 과정이다. (가) 안에 들어갈 에너지 형태로 옳은 것은?",
+        boxText: "민석이의 화학 에너지 → 민석이의 ( ㉠ )",
+        diagramType: "energy_conversion_soccer",
+        options: [
+          "① 빛에너지",
+          "② 열에너지",
+          "③ 운동 에너지",
+          "④ 위치 에너지",
+          "⑤ 전기 에너지"
+        ],
+        answer: 3,
+        explanation: "음식물 속 화학 에너지가 몸을 움직이는 활동에 쓰일 때 운동 에너지로 전환됩니다."
+      },
+      {
+        id: "2024-30", year: "2024학년도", num: 30, area: "물리",
+        title: "에너지 효율과 절약 방법",
+        vocab: [
+          ["에너지", "", "일을 하는 데 필요한 힘", "energy"],
+          ["효율", "效 본받을 효 / 率 비율 율", "들인 노력이나 자원에 비해 얻는 효과", "efficiency"],
+          ["단열", "斷 끊을 단 / 熱 더울 열", "열이 쉽게 전달되지 않도록 막는 것", "insulation"],
+          ["창문", "窓 창 창 / 門 문 문", "빛과 공기를 들이기 위해 만든 문", "window"],
+          ["난방", "暖 따뜻할 난 / 房 방 방", "실내를 따뜻하게 하는 것", "heating"],
+          ["LED", "", "빛을 내는 전자 부품", "LED (light-emitting diode)"],
+          ["태양열", "太 클 태 / 陽 해 양 / 熱 더울 열", "태양에서 나오는 열 에너지", "solar heat"],
+          ["발전기", "發 필 발 / 電 번개 전 / 機 틀 기", "전기를 만드는 장치", "generator"],
+          ["절약", "節 마디 절 / 約 맺을 약", "불필요한 낭비를 줄이는 것", "saving"],
+          ["환경", "環 고리 환 / 境 지경 경", "우리가 살아가는 자연과 주변 조건", "environment"]
+        ],
+        passageHeading: "에너지를 알뜰하게 쓰는 방법!",
+        passage: [
+          "우리는 일상생활에서 많은 에너지를 사용해요. 하지만 에너지를 낭비하면 환경에도 안 좋고 전기 요금도 많이 나와요. 그래서 에너지를 효율적으로 사용하는 방법을 알고 실천하는 것이 중요해요.",
+          "학교에서 에너지를 아끼는 방법 중 하나는 창문을 단창이 아닌 '이중창'으로 바꾸는 것이에요. 단창은 외부의 찬 공기가 쉽게 들어오고, 실내의 따뜻한 공기가 빠져나가기 쉬워서 겨울에는 난방 에너지가 더 많이 필요해요. 반면, 이중창은 공기층이 있어서 단열 효과가 좋아요. 이외에도 LED 조명을 사용하고, 태양열 발전기를 설치하면 에너지를 절약할 수 있어요.",
+          "우리가 작은 습관을 바꾸면 학교뿐만 아니라 집에서도 에너지를 아끼고 환경을 보호할 수 있어요. 창문을 꼭 닫고, 전기를 절약하는 습관을 들이면 더 효율적으로 에너지를 사용할 수 있어요!"
+        ],
+        question: "30. 어느 학교의 에너지 이용 실태이다. 다음 중 개선해야 할 것은?",
+        diagramType: "energy_saving_school",
+        options: [
+          "① 창문이 단창으로 되어 있다.",
+          "② 교실 벽에 단열재를 사용하였다.",
+          "③ 옥상에 태양열 발전기를 설치하였다.",
+          "④ 발광 다이오드[LED]등이 설치되어 있다.",
+          "⑤ 에너지 절약 표시가 붙어 있는 제품을 사용했다."
+        ],
+        answer: 1,
+        explanation: "단창은 열 손실이 커서 난방 에너지가 많이 소모되므로 단열 효과가 좋은 이중창으로 개선하는 것이 좋습니다."
+      }
+    ];
+
+    const UNITS_2023 = [{"id":"2023-01","year":"2023학년도","num":1,"area":"지구과학","title":"달은 하루 동안 어디로 움직일까","vocab":[["달","-","밤하늘에 보이는 둥근 천체","moon"],["위치","位 자리 위 置 둘 치","어떤 곳에 자리 잡고 있음","position"],["변화","變 바꿀 변 化 될 화","모양이나 성질이 달라짐","change"],["관측","觀 볼 관 測 잴 측","자연 현상을 주의 깊게 살펴보는 것","observation"],["기록","記 기록할 기 錄 기록할 록","어떤 사실이나 정보를 적어 남기는 것","record"],["장소","場 마당 장 所 바 소","어떤 일이 이루어지는 곳","place"],["회전","回 돌아올 회 轉 구를 전","중심을 기준으로 빙글빙글 돎","rotation"],["지구","地 땅 지 球 공 구","우리가 살고 있는 행성","Earth"],["관찰","觀 볼 관 察 살필 찰","주의 깊게 살펴봄","observation"],["천체","天 하늘 천 體 몸 체","우주에 있는 물체","celestial body"]],"passageHeading":"달은 하루 동안 어디로 움직일까?","passage":["밤하늘을 보면 달이 가만히 있는 것처럼 보이지만, 사실 하루 동안 위치가 변해요. 달은 동쪽에서 떠서 남쪽 하늘을 지나 서쪽으로 지는 것처럼 보입니다. 이것은 해가 움직이는 것처럼 보이는 이유와 같아요.","지구는 서쪽에서 동쪽으로 회전하고 있어요. 그래서 우리는 달이 동쪽에서 떠서 남쪽을 지나 서쪽으로 움직이는 것처럼 보이지만, 실제로는 지구가 반대 방향으로 돌고 있기 때문이에요. 예를 들어, 밤에 달을 처음 봤을 때 동쪽 하늘에 있었다면, 시간이 지나면 점점 남쪽으로 이동하고, 결국 서쪽 하늘로 가게 돼요.","이런 달의 움직임을 잘 이해하면 밤하늘을 더 재미있게 관찰할 수 있어요. 오늘 밤, 달이 어떻게 움직이는지 직접 관찰해 보세요!"],"question":"2023학년도 과학 1번 기출문제 (PDF 원문)","options":[],"answer":null,"explanation":"제공된 PDF에는 정답표와 해설이 별도로 수록되어 있지 않아, 문제 원문만 표시합니다."},{"id":"2023-02","year":"2023학년도","num":2,"area":"지구과학","title":"낮과 밤이 바뀌는 이유는","vocab":[["회전","回 돌 회 轉 구를 전","중심을 기준으로 빙글빙글 도는 것","rotation"],["번갈아","-","하나씩 차례로 교대하며 하는 것","alternately"],["태양","太 클 태 陽 볕 양","태양계 중심에 있는 밝은 천체","sun"],["빛","-","물체를 밝게 비추는 에너지","light"],["자전","自 스스로 자 轉 구를 전","지구가 스스로 도는 운동","rotation"],["지구","地 땅 지 球 공 구","사람이 사는 행성","Earth"],["반대편","反 돌이킬 반 對 대할 대 偏 치우칠 편","서로 마주 보는 방향","opposite side"],["현상","現 나타날 현 象 코끼리 상","자연에서 일어나는 일","phenomenon"],["경험","經 지날 경 驗 시험할 험","직접 겪거나 느끼는 것","experience"],["천체","天 하늘 천 體 몸 체","우주에 있는 물체","celestial body"]],"passageHeading":"낮과 밤이 바뀌는 이유는?","passage":["우리가 낮과 밤을 경험하는 이유는 지구가 스스로 빙글빙글 돌고 있기 때문이에요. 이처럼 지구가 도는 것을 자전이라고 해요. 태양 빛을 직접 받는 쪽은 낮이 되고, 반대편에 있는 쪽은 태양 빛이 닿지 않아 밤이 돼요.","지구는 하루에 한 바퀴를 도니까, 낮과 밤은 하루에 한 번씩 바뀌어요. 만약 지구가 자전하지 않는다면, 한쪽은 계속 낮이고 다른 쪽은 계속 밤이 되겠죠. 하지만 지구는 쉬지 않고 돌기 때문에 우리가 낮과 밤을 번갈아 경험할 수 있어요.","어떤 사람들은 \"밤은 태양이 달에 가려져서 생긴다\"고 생각할 수도 있어요. 하지만 낮과 밤은 태양과 달이 아니라, 지구의 회전 때문에 생기는 현상이에요. 이제 밤하늘을 볼 때 지구가 돌고 있다는 사실을 떠올려 보세요!"],"question":"2023학년도 과학 2번 기출문제 (PDF 원문)","options":[],"answer":null,"explanation":"제공된 PDF에는 정답표와 해설이 별도로 수록되어 있지 않아, 문제 원문만 표시합니다."},{"id":"2023-03","year":"2023학년도","num":3,"area":"지구과학","title":"별자리는 왜 계절마다 다를까","vocab":[["별자리","-","여러 개의 별이 모여 만든 모양","constellation"],["공전","公 함께 공 轉 구를 전","지구가 태양 주위를 도는 운동","revolution"],["자전","自 스스로 자 轉 구를 전","지구가 스스로 도는 운동","rotation"],["계절","季 계절 계 節 마디 절","일정한 주기로 반복되는 날씨 변화","season"],["태양","太 클 태 陽 볕 양","태양계 중심에 있는 별","sun"],["지구의","地 땅 지 球 공 구 儀 거동 의","지구와 관련된 것","globe"],["방향","方 모 방 向 향할 향","어떤 쪽을 가리키는 위치","direction"],["반대편","反 돌이킬 반 對 대할 대 偏 치우칠 편","서로 마주 보는 방향","opposite side"],["천체","天 하늘 천 體 몸 체","우주에 있는 물체","celestial body"],["은하수","銀 은 은 河 물 하 水 물 수","수많은 별이 모여 흐르는 듯한 모습","Milky Way"]],"passageHeading":"별자리는 왜 계절마다 다를까?","passage":["밤하늘을 바라보면 계절마다 보이는 별자리가 다르게 보여요. 이것은 지구가 태양을 중심으로 한 바퀴 돌면서(공전) 우리가 보는 하늘의 방향이 변하기 때문이에요.","예를 들어, 여름 밤에는 전갈자리와 백조자리를 볼 수 있지만, 겨울 밤에는 오리온자리와 큰개자리가 보이는 것처럼요. 지구가 공전하면서 태양의 반대편 밤하늘에 보이는 별들이 달라지기 때문이에요.","문제 속에서 우리나라가 (다) 위치에 있을 때는 밤이에요. 밤에는 태양과 반대편에 있는 별자리가 가장 잘 보이는데, (다) 위치에서 반대편에 있는 별자리가 바로 (㉢)이에요. 따라서 (㉢)에 해당하는 별자리가 한밤중에 가장 잘 보이게 돼요!"],"question":"2023학년도 과학 3번 기출문제 (PDF 원문)","options":[],"answer":null,"explanation":"제공된 PDF에는 정답표와 해설이 별도로 수록되어 있지 않아, 문제 원문만 표시합니다."},{"id":"2023-04","year":"2023학년도","num":4,"area":"지구과학","title":"보름달이 초승달로 바뀌는 이유는","vocab":[["달","-","지구 주위를 도는 천체","moon"],["보름달","-","둥근 모양의 달","full moon"],["초승달","初 처음 초 昇 오를 승","처음 뜨는 가는 달 crescent","moon"],["하현달","下 아래 하 弦 활 현","절반이 보이는 달 last","quarter moon"],["상현달","上 위 상 弦 활 현","절반이 보이는 달 first","quarter moon"],["공전","公 함께 공 轉 구를 전","달이 지구 주위를 도는 운동","revolution"],["태양","太 클 태 陽 볕 양","스스로 빛을 내는 별","sun"],["반달","半 반 반","절반만 보이는 달","half-moon"],["그믐달","-","거의 보이지 않는 달","new moon"],["주기","週 돌 주 期 기약할 기","일정한 간격으로 반복되는 현상","cycle"]],"passageHeading":"보름달이 초승달로 바뀌는 이유는?","passage":["밤하늘을 보면 달의 모양이 매일 조금씩 변하는 것을 알 수 있어요. 어떤 날은 초승달, 어떤 날은 보름달, 또 어떤 날은 반달처럼 보여요. 이것은 달이 지구 주위를 한 바퀴 도는 동안(공전), 태양 빛을 받는 부분이 달라지기 때문이에요.","달은 약 30일을 주기로 다시 같은 모양으로 돌아와요. 문제에서 보이는 달이 보름달(공 모양)이라면, 약 30일 후에도 다시 보름달을 볼 수 있어요. 즉, 오늘 밤 보름달을 봤다면 한 달 후에도 같은 모양의 달을 볼 수 있답니다.","달의 모양 변화는 초승달 → 상현달 → 보름달 → 하현달 → 그믐달 순서로 반복돼요. 이 과정이 반복되면서 우리는 밤마다 다른 모양의 달을 볼 수 있는 거예요."],"question":"2023학년도 과학 4번 기출문제 (PDF 원문)","options":[],"answer":null,"explanation":"제공된 PDF에는 정답표와 해설이 별도로 수록되어 있지 않아, 문제 원문만 표시합니다."},{"id":"2023-05","year":"2023학년도","num":5,"area":"화학","title":"산소는 우리 몸에서 무슨 일을 할까","vocab":[["산소","酸 실 산 素 본디 소","공기 중에 있으며 생물이 숨 쉬는 데 필요한 기체","oxygen"],["공기","空 빌 공 氣 기운 기","우리 주변을 둘러싼 기체","air"],["호흡","呼 부를 호 吸 마실 흡","숨을 들이마시고 내쉬는 것","breathing"],["산소 마스크","-","산소를 공급해 주는 마스크","oxygen mask"],["압축","壓 누를 압 縮 줄일 축","부피를 줄여 밀도를 높이는 것","compression"],["소화기","消 사라질 소 火 불 화 器 그릇 기","불을 끄는 기구 fire","extinguisher"],["차단","遮 가릴 차 斷 끊을 단","흐름이나 통로를 막거나 끊음","block"],["스쿠버 다이빙","-","공기통을 메고 물속을 탐험하는 활동","scuba diving"],["기체","氣 기운 기 體 몸 체","눈에 보이지 않는 공기의 형태","gas"],["호흡기","呼 부를 호 吸 마실 흡 器 그릇 기","숨을 쉬는 기관 respiratory","system"]],"passageHeading":"산소는 우리 몸에서 무슨 일을 할까?","passage":["우리 주변에는 보이지 않지만 꼭 필요한 기체가 있어요. 바로 산소(O₂)예요. 산소는 우리가 숨을 쉬는 데 꼭 필요한 기체로, 사람뿐만 아니라 동물들도 산소를 이용해 살아가요. 병원에서 환자가 호흡이 어려울 때 산소 마스크를 쓰는 것도 이 때문이에요.","산소는 공기 중에 자연스럽게 있지만, 더 많은 산소가 필요할 때는 산소가 담긴 공기통이나 산소 캔을 사용하기도 해요. 특히, 산소가 부족한 높은 산이나 깊은 바다에서 산소통이 필요해요. 스쿠버 다이버들은 바닷속에서 숨 쉬기 위해 산소통을 등에 메고 다녀요.","또한, 산소는 불이 타는 데도 중요한 역할을 해요. 불이 타려면 산소가 꼭 필요하기 때문에, 불을 끄려면 산소 공급을 차단해야 해요. 소화기(불끄는 기구)는 산소를 막아 불을 끄는 원리를 이용한 것이랍니다."],"question":"2023학년도 과학 5번 기출문제 (PDF 원문)","options":[],"answer":null,"explanation":"제공된 PDF에는 정답표와 해설이 별도로 수록되어 있지 않아, 문제 원문만 표시합니다."},{"id":"2023-06","year":"2023학년도","num":6,"area":"화학","title":"이산화 탄소를 찾는 마법의 물 석회수","vocab":[["이산화탄소","二 둘 이 酸 실 산 化 될 화 炭 숯 탄 素 본디 소","우리 숨과 연소에서 carbon 나오는 기체","dioxide"],["석회수","石 돌 석 灰 재 회 水 물 수","이산화 탄소를 확인하는 액체","limewater"],["기체","氣 기운 기 體 몸 체","공기처럼 보이지 않는 물질","gas"],["연소","燃 탈 연 燒 불사를 소","불이 타는 현상","combustion"],["투명","透 통할 투 明 밝을 명","빛이 지나갈 수 있을 정도로 맑은 것","transparent"],["화석연료","化 변화할 화 石 돌 석 燃 탈 연 料 재료 료","오래된 생물이 땅속에서 변하여 만들어진 연료","fossil fuel"],["식초","食 먹을 식 醋 초","신맛이 나는 액체로 음식에 사용됨","vinegar"],["향불","-","향이 타면서 나는 불","incense fire"],["집기병","什 세간 집 器 그릇 기 병 병 瓶","실험할 때 사용하는 둥근 유리병","gas jar"],["발생","發 필 발 生 날 생","어떤 것이 생겨나는 것","generation"]],"passageHeading":"이산화 탄소를 찾는 마법의 물 석회수","passage":["우리 주변에는 눈에 보이지 않는 기체들이 있어요. 그중 이산화 탄소(CO₂)는 우리가 숨을 내쉴 때 나오는 기체이며, 탄산음료 속에도 들어 있어요. 하지만 이산화 탄소는 색깔도 없고 냄새도 없어서 그냥 보면 알아차리기 어려워요.","그래서 과학자들은 이산화 탄소를 확인하는 방법을 찾아냈어요. 석회수라는 특별한 물질이 있는데, 여기에 이산화 탄소를 넣으면 석회수가 뿌옇게 변해요. 그래서 실험할 때 석회수를 사용하면 이산화 탄소가 있는지 쉽게 알 수 있어요.","이 원리를 이용해 화석연료를 태울 때 나오는 이산화 탄소를 측정하거나, 숨을 내쉴 때 얼마나 나오는지 알아볼 수 있어요. 우리 몸속에서 나오는 기체를 실험해 보는 것도 재미있겠죠?"],"question":"2023학년도 과학 6번 기출문제 (PDF 원문)","options":[],"answer":null,"explanation":"제공된 PDF에는 정답표와 해설이 별도로 수록되어 있지 않아, 문제 원문만 표시합니다."},{"id":"2023-07","year":"2023학년도","num":7,"area":"화학","title":"기체도 온도가 달라지면 변할까","vocab":[["기체","氣 기운 기 體 몸 체","공기처럼 눈에 보이지 않는 물질","gas"],["플라스크","-","실험에서 액체를 담거나 가열할 때 쓰는 병","flask"],["비커","-","실험에서 액체를 담거나 섞는 데 사용하는 용기","beaker"],["공기압","空 빌 공 氣 기운 기 壓 누를 압","공기가 물체에 가하는 압력","air pressure"],["온도","溫 따뜻할 온 度 법도 도","물질의 차갑거나 뜨거운 정도","temperature"],["압력","壓 누를 압 力 힘 력","물체가 표면을 누르는 힘","pressure"],["부피","不 아닐 부 皮 가죽 피","물체가 차지하는 공간의 크기","volume"],["팽창","膨 부풀 팽 脹 부풀 창","부피가 커지는 현상","expansion"],["수축","收 거둘 수 縮 줄일 축","부피가 작아지는 현상","contraction"],["확장","擴 넓힐 확 張 베풀 장","범위를 넓히는 것","expansion"]],"passageHeading":"기체도 온도가 달라지면 변할까?","passage":["기체는 우리가 눈으로 볼 수 없지만, 온도에 따라 부피가 변하는 성질이 있어요. 온도가 높아지면 기체의 부피는 커지고, 온도가 낮아지면 부피가 작아져요.","이것을 실험으로 확인할 수 있어요. 병 입구에 고무 풍선을 끼운 후, 따뜻한 물과 찬물에 넣어보면 어떤 변화가 일어날까요? 따뜻한 물에 넣으면 공기가 팽창해서 풍선이 부풀고, 찬물에 넣으면 공기가 줄어들어 풍선이 작아져요.","이 원리는 우리 생활에서도 볼 수 있어요. 여름에는 타이어 속 공기가 팽창해서 공기압이 높아지고, 겨울에는 줄어들어 공기압이 낮아지는 것과 같아요. 이런 기체의 성질을 이해하면 타이어 공기압을 조절하거나 날씨에 따라 공기를 다르게 활용할 수 있어요!"],"question":"2023학년도 과학 7번 기출문제 (PDF 원문)","options":[],"answer":null,"explanation":"제공된 PDF에는 정답표와 해설이 별도로 수록되어 있지 않아, 문제 원문만 표시합니다."},{"id":"2023-08","year":"2023학년도","num":8,"area":"생명과학","title":"뿌리는 어떻게 식물을 지탱할까","vocab":[["뿌리","-","식물을 땅에 고정하고 물과 영양분을 흡수하는 기관","root"],["흡수","吸 마실 흡 收 거둘 수","물이나 기체 등을 빨아들임","absorption"],["지지","支 버틸 지 持 가질 지","무언가를 받쳐서 유지함","support"],["양분","養 기를 양 分 나눌 분","생물이 자라는 데 필요한 영양소","nutrient"],["저장","貯 쌓을 저 藏 감출 장","물건이나 양분을 모아 둠","storage"],["뿌리털","-","뿌리에 붙어 있는 가느다란 털 같은 구조","root hair"],["수염뿌리","-","잔뿌리가 여러 개로 퍼져 있는 뿌리","fibrous root"],["곧은뿌리","-","하나의 굵은 뿌리에서 작은 뿌리들이 뻗어나간 뿌리","taproot"],["영양","營 경영할 영 養 기를 양","생물이 살아가는 데 필요한 물질","nutrition"],["기관","器 그릇 기 官 벼슬 관","생물체 내에서 특정한 기능을 하는 부분","organ"]],"passageHeading":"뿌리는 어떻게 식물을 지탱할까?","passage":["뿌리는 식물이 건강하게 자라는 데 꼭 필요한 역할을 해요. 뿌리는 땅속에서 물과 영양분을 흡수하고, 식물을 단단히 고정해 쓰러지지 않도록 지지해요. 또한, 고구마나 무처럼 양분을 저장하는 뿌리도 있어요.","뿌리의 모양은 식물마다 다를 수 있어요. 수염뿌리는 잔뿌리가 여러 갈래로 나뉘어 있고, 곧은뿌리는 하나의 굵은 뿌리에서 작은 뿌리들이 뻗어 나가요. 그런데 뿌리털은 수염뿌리뿐만 아니라 곧은뿌리에서도 볼 수 있어요. 뿌리털은 뿌리에서 아주 가늘고 작은 부분으로, 흙 속에서 물과 영양분을 더 잘 흡수할 수 있도록 도와준답니다.","이처럼 식물의 뿌리는 단순히 땅속에 있는 부분이 아니라, 식물이 잘 자라도록 돕는 중요한 기관이에요!"],"question":"2023학년도 과학 8번 기출문제 (PDF 원문)","options":[],"answer":null,"explanation":"제공된 PDF에는 정답표와 해설이 별도로 수록되어 있지 않아, 문제 원문만 표시합니다."},{"id":"2023-09","year":"2023학년도","num":9,"area":"생명과학","title":"햇빛을 받은 잎과 안 받은 잎의 차이는","vocab":[["광합성","光 빛 광 合 합할 합 成 이룰 성","식물이 빛을 이용해 photosynthesis 영양분을 만드는 과정",""],["녹말","-","식물이 광합성을 통해 만든 에너지원","starch"],["용액","溶 녹을 용 液 액체 액","액체에 녹아 있는 물질","solution"],["엽록소","葉 잎 엽 綠 푸를 록 素 요소 소","식물의 잎에 들어 있는 초록색 물질","chlorophyll"],["광원","光 빛 광 源 근원 원","빛을 내는 물체","light source"],["실험","實 실제 실 驗 시험할 험","어떤 것을 확인하거나 연구하기 위한 과정","experiment"],["변화","變 변할 변 化 될 화","어떤 상태에서 다른 상태로 바뀌는 것","change"],["색깔","-","물체가 빛을 반사하여 보이는 느낌","color"],["영양분","營 경영할 영 養 기를 양 分 나눌 분","생물이 성장하는 데 필요한 물질","nutrients"],["광조건","光 빛 광 條 가지 조 件 물건 건","빛의 양이나 종류가 light 미치는 환경 조건","condition"]],"passageHeading":"햇빛을 받은 잎과 안 받은 잎의 차이는?","passage":["식물은 광합성을 통해 스스로 영양분을 만들어요. 광합성이란 햇빛을 이용해 물과 이산화탄소를 결합하여 녹말 같은 영양분을 만드는 과정이에요.","이번 실험에서는 빛을 받은 잎과 빛을 받지 않은 잎을 비교했어요. 햇빛을 받은 모종(가)의 잎에서는 광합성이 활발히 일어나 녹말이 만들어져요. 반면, 어둠상자 속에서 자란 모종(나)의 잎에서는 빛이 없어 광합성이 일어나지 않았어요. 아이오딘-아이오딘화 칼륨 용액은 녹말과 반응하면 청람색으로 변하기 때문에, 빛을 받은 잎(가)은 청람색으로 변하지만, 빛을 받지 않은 잎(나)은 변화가 없어요.","이 실험을 통해 식물은 빛이 있어야 광합성을 하고, 영양분을 만들 수 있다는 사실을 알 수 있어요!"],"question":"2023학년도 과학 9번 기출문제 (PDF 원문)","options":[],"answer":null,"explanation":"제공된 PDF에는 정답표와 해설이 별도로 수록되어 있지 않아, 문제 원문만 표시합니다."},{"id":"2023-10","year":"2023학년도","num":10,"area":"생명과학","title":"꽃가루는 어떻게 여행을 떠날까","vocab":[["꽃가루받이","-","수술에서 나온 꽃가루가 암술머리에 붙는 과정","pollination"],["꽃가루","-","식물의 씨를 만드는 데 필요한 가루","pollen"],["수술","雄 수컷 수 꽃술 술 蕊","꽃가루를 만드는 꽃의 기관","stamen"],["암술","雌 암컷 암 꽃술 술 蕊","꽃가루를 받아 씨를 만드는 꽃의 기관","pistil"],["곤충","昆 벌레 곤 蟲 벌레 충","날개와 다리를 가진 작은 동물","insect"],["바람","-","공기가 움직이는 현상","wind"],["이동","移 옮길 이 動 움직일 동","한 곳에서 다른 곳으로 움직이는 것","movement"],["수생식물","水 물 수 生 날 생 植 심을 식 物 물건 물","물에서 자라는 식물","aquatic plant"],["자연","自 스스로 자 然 그러할 연","사람이 만든 것이 아닌 자연 그대로의 환경","nature"],["번식","繁 번성할 번 殖 불릴 식","생물이 새끼나 씨를 만들어 퍼지는 과정","reproduction"]],"passageHeading":"꽃가루는 어떻게 여행을 떠날까?","passage":["식물이 씨를 맺기 위해서는 꽃가루받이가 필요해요. 꽃가루받이란, 꽃의 수술에서 나온 꽃가루가 암술머리에 붙는 과정이에요. 하지만 식물은 스스로 움직이지 못하기 때문에, 여러 가지 방법으로 꽃가루를 이동시켜요.","꽃가루받이는 곤충, 바람, 물, 새와 같은 자연의 힘을 이용해 이루어져요. 예를 들어 벌이나 나비 같은 곤충이 꽃에서 꿀을 먹을 때, 몸에 묻은 꽃가루가 다른 꽃의 암술머리에 옮겨질 수 있어요. 또, 민들레 같은 식물은 바람을 이용해 꽃가루를 멀리 날려 보내요. 수생식물의 경우 물에 꽃가루를 띄워 꽃가루받이를 해요. 하지만 동물이 꽃가루를 먹어서 옮기는 일은 없어요.","이처럼 식물은 다양한 방법으로 꽃가루를 이동시켜 씨를 만들고, 새로운 생명을 키워요!"],"question":"2023학년도 과학 10번 기출문제 (PDF 원문)","options":[],"answer":null,"explanation":"제공된 PDF에는 정답표와 해설이 별도로 수록되어 있지 않아, 문제 원문만 표시합니다."},{"id":"2023-11","year":"2023학년도","num":11,"area":"생명과학","title":"식물의 몸은 어떻게 작동할까","vocab":[["광합성","光 빛 광 合 합할 합 成 이룰 성","햇빛을 이용해 양분을 photosynthesis 만드는 과정",""],["기공","氣 기운 기 孔 구멍 공","잎의 표면에 있는 작은 구멍으로, 공기와 수분을 교환하는 역할을 함","stomata"],["작동","作 지을 작 動 움직일 동","기계나 장치 등이 기능을 하며 움직이는 것","operation"],["지탱","支 지탱할 지 버틸 탱 撐","무언가를 버티거나 유지하는 것","support"],["협력","協 화합할 협 力 힘 력","함께 힘을 합쳐 일을 하는 것","cooperation"],["양분","養 기를 양 分 나눌 분","생물이 살아가는 데 필요한 영양 성분","nutrient"],["영양분","營 경영할 영 養 기를 양 分 나눌 분","생명 활동을 유지하는 데 필요한 성분","nutrient"],["씨","-","새로운 식물이 자라날 수 있도록 하는 작은 구조","seed"],["흡수","吸 마실 흡 收 거둘 수","액체나 기체를 빨아들이는 것","absorption"],["통로","通 통할 통 路 길 로","물질이 지나가는 길","passage"]],"passageHeading":"식물의 몸은 어떻게 작동할까?","passage":["식물은 우리처럼 움직이지 않지만, 각 부분마다 중요한 역할을 해요.","잎은 햇빛을 이용해 광합성을 하고, 양분을 만들어요. 우리가 밥을 먹어 에너지를 얻듯이, 식물도 광합성을 통해 필요한 영양분을 만들고 저장해요.","뿌리는 땅속에서 물과 영양분을 흡수하고, 식물이 쓰러지지 않도록 지탱하는 역할을 해요. 뿌리가 깊고 튼튼할수록 식물도 건강하게 자랄 수 있어요.","줄기는 뿌리에서 흡수한 물과 영양분을 잎과 다른 부분으로 보내는 통로 역할을 해요. 마치 빨대처럼 물을 빨아올려서 식물이 건강하게 자랄 수 있도록 도와줘요.","열매는 씨를 보호하고 퍼뜨리는 역할을 해요. 새가 열매를 먹으면 씨가 멀리 퍼질 수 있어요.","식물의 모든 부분은 서로 돕고 협력하면서 자라요!"],"question":"2023학년도 과학 11번 기출문제 (PDF 원문)","options":[],"answer":null,"explanation":"제공된 PDF에는 정답표와 해설이 별도로 수록되어 있지 않아, 문제 원문만 표시합니다."},{"id":"2023-12","year":"2023학년도","num":12,"area":"물리","title":"물속 동전이 커져 보이는 이유","vocab":[["성질","性 성질 성 質 바탕 질","물질이나 사물이 가지고 있는 특징","property"],["직진","直 곧을 직 進 나아갈 진","곧게 나아가는 것 straight","motion"],["확대","擴 넓힐 확 大 클 대","더 크게 보이거나 넓어지는 것","magnification"],["흡수","吸 마실 흡 收 거둘 수","액체나 기체 등을 빨아들이는 것","absorption"],["굴절","屈 굽을 굴 折 꺾을 절","빛이 물질을 지나며 방향이 바뀌는 현상","refraction"],["반사","反 돌이킬 반 射 쏠 사","빛이 표면에 부딪혀 되돌아가는 것","reflection"],["관찰","觀 볼 관 察 살필 찰","어떤 현상을 자세히 살펴보는 것","observation"],["에너지","-","일을 하게 하는 힘","energy"],["렌즈","-","빛을 모으거나 퍼뜨리는 유리 조각","lens"],["경계","境 지경 경 界 지경 계","두 개의 다른 물질이 만나는 곳","boundary"]],"passageHeading":"물속 동전이 커져 보이는 이유!","passage":["컵 속에 동전을 넣고 옆에서 보면 동전이 잘 보이지 않아요. 하지만 컵에 물을 부으면 갑자기 동전이 보이는 것처럼 느껴져요. 이 신기한 현상은 ‘빛의 굴절’ 때문이에요!","빛이 공기에서 물로 들어갈 때 방향이 꺾이는 것을 ‘굴절’이라고 해요. 우리가 물에 손을 넣으면 손이 휘어져 보이거나, 수영장에서 물속의 다리가 짧아 보이는 것도 같은 이유예요.","컵에 물을 붓기 전에는 동전에서 반사된 빛이 우리 눈에 들어오지 않아서 보이지 않아요. 하지만 물을 부으면 빛이 물과 공기의 경계에서 휘어지면서 우리 눈으로 들어오게 돼요. 그래서 동전이 보이는 것처럼 느껴지는 거예요.","다음에 컵에 물을 부을 때, 빛이 휘어지는 모습을 직접 관찰해 보세요!"],"question":"2023학년도 과학 12번 기출문제 (PDF 원문)","options":[],"answer":null,"explanation":"제공된 PDF에는 정답표와 해설이 별도로 수록되어 있지 않아, 문제 원문만 표시합니다."},{"id":"2023-13","year":"2023학년도","num":13,"area":"물리","title":"볼록 렌즈를 통과한 빛은 어디로 갈까","vocab":[["레이저","-","빛을 한 방향으로 강하게 모아 쏘는 장치","laser"],["지시기","指 가리킬 지 示 보일 시 器 그릇 기","특정한 방향이나 대상을 가리키는 도구","pointer"],["볼록 렌즈","-","가운데가 두껍고 가장자리가 얇은 렌즈","convex lens"],["초점","焦 불탈 초 點 점 점","빛이 한곳으로 모이는 점","focal point"],["굴절","屈 굽을 굴 折 꺾을 절","빛이 물질을 지나며 방향이 바뀌는 현상","refraction"],["확대","擴 넓힐 확 大 클 대","더 크게 보이게 하는 것","magnification"],["반사","反 돌이킬 반 射 쏠 사","빛이 표면에 부딪혀 되돌아가는 것","reflection"],["투명","透 통할 투 明 밝을 명","빛이 잘 통과하는 성질","transparent"],["확대경","擴 넓힐 확 大 클 대 鏡 거울 경","작은 것을 크게 magnifying 보이게 하는 도구","glass"],["초점 거리","焦 불탈 초 點 점 점 距 상거할 거 離 떠날 리(이)","초점이 생기는 거리","focal length"]],"passageHeading":"볼록 렌즈를 통과한 빛은 어디로 갈까?","passage":["돋보기처럼 가운데가 두꺼운 렌즈를 ‘볼록 렌즈’라고 해요. 볼록 렌즈는 들어온 빛을 한곳으로 모아주는 특징이 있어요.","빛이 볼록 렌즈를 지나갈 때, 가운데 부분을 통과하는 빛은 그대로 나아가지만, 가장자리를 통과하는 빛은 꺾여서 가운데로 모이게 돼요. 이것을 ‘빛의 굴절’이라고 불러요.","볼록 렌즈를 통과한 빛이 한곳에 모이는 점을 ‘초점’이라고 해요. 우리가 돋보기로 햇빛을 모으면 작은 점이 생기고, 종이를 태울 수도 있는 이유가 바로 이 원리예요!","집에 돋보기가 있다면 바닥에 햇빛을 모아보세요. 빛이 한곳으로 모이는 점(초점)을 직접 볼 수 있어요!"],"question":"2023학년도 과학 13번 기출문제 (PDF 원문)","options":[],"answer":null,"explanation":"제공된 PDF에는 정답표와 해설이 별도로 수록되어 있지 않아, 문제 원문만 표시합니다."},{"id":"2023-14","year":"2023학년도","num":14,"area":"물리","title":"간이 사진기로 보면 어떻게 다를까","vocab":[["간이","簡 단순할 간 易 쉬울 이","간단하고 쉽게 만든 것","simple"],["사진기","寫 베낄 사 眞 참 진 機 기계 기","사진을 찍는 기계","camera"],["실제","實 열매 실 際 가 제","거짓이 아닌 사실 그대로의 상태","reality"],["상하좌우","上 위 상 下 아래 하 左 왼쪽 좌 右 오른쪽 우","위, 아래, 왼쪽, up, 오른쪽을 모두 포함하는 방향","down, left, right"],["대칭","對 마주할 대 稱 일컬을 칭","한쪽을 반으로 접었을 때 같은 모양이 되는 것","symmetry"],["방향","方 모 방 向 향할 향","물체가 가리키거나 움직이는 쪽","direction"],["직진","直 곧을 직 進 나아갈 진","곧게 나아가는 것 straight","movement"],["구멍","-","속이 뚫린 작은 공간","hole"],["모양","模 본뜰 모 樣 모양 양","사물의 생김새","shape"],["원리","原 근본 원 理 이치 리","어떤 현상이 일어나는 이유나 법칙","principle"]],"passageHeading":"간이 사진기로 보면 어떻게 다를까?","passage":["간이 사진기는 작은 구멍을 통해 빛이 들어오도록 만든 장치예요. 이 구멍을 통과한 빛은 한 점에서 모이게 되는데, 이 과정에서 물체의 모습이 상하좌우가 뒤집혀서 보이게 돼요. 예를 들어, 우리가 오른손을 들고 있으면 간이 사진기로 본 모습에서는 왼손을 든 것처럼 보이는 것이죠. 이는 빛이 한 방향으로 곧게 나아가는 성질과, 작은 구멍을 통과할 때 진행 방향이 뒤집히는 원리 때문이에요.","하지만 모든 모양이 다르게 보이는 것은 아니에요. 예를 들어, 원이나 정사각형처럼 대칭적인 모양은 상하좌우가 바뀌어도 원래 모습과 차이가 없어요. 반면, 삼각형처럼 방향이 뚜렷한 모양은 상하좌우가 바뀌었을 때 실제와 다르게 보일 수 있어요. 이것은 빛의 직진성과 작은 구멍을 통과할 때의 변화로 인해 발생하는 현상이랍니다. 간이 사진기를 직접 만들어 보면, 이 원리를 더욱 쉽게 이해할 수 있어요."],"question":"2023학년도 과학 14번 기출문제 (PDF 원문)","options":[],"answer":null,"explanation":"제공된 PDF에는 정답표와 해설이 별도로 수록되어 있지 않아, 문제 원문만 표시합니다."},{"id":"2023-15","year":"2023학년도","num":15,"area":"물리","title":"볼록 렌즈로 만든 신기한 기구들","vocab":[["현미경","顯 나타낼 현 微 작을 미 鏡 거울 경","작은 물체를 확대해서 보는 기구","microscope"],["망원경","望 바랄 망 遠 멀 원 鏡 거울 경","멀리 있는 물체를 확대해서 보는 기구","telescope"],["사진기","寫 베낄 사 眞 참 진 機 기계 기","빛을 이용해 사진을 찍는 기계","camera"],["프리즘","-","빛을 여러 색깔로 나누는 삼각 기둥 모양의 유리","prism"],["돋보기","-","작은 물체를 크게 보이도록 하는 렌즈나 magnifying 기구","glass"],["확대","擴 넓힐 확 大 클 대","크기를 크게 하는 것","magnification"],["초점","焦 불탈 초 點 점 점","빛이 모이는 한 점","focus"],["교정","矯 바로잡을 교 正 바를 정","틀리거나 잘못된 것을 바로잡음","correction"],["원시","遠 멀 원 視 볼 시","가까운 것은 잘 보이지 않고 먼 곳이 farsightedness 잘 보이는 눈의 상태",""],["시력","視 볼 시 力 힘 력","눈으로 사물을 보는 힘","vision"]],"passageHeading":"볼록 렌즈로 만든 신기한 기구들!","passage":["볼록 렌즈는 가운데가 두껍고 가장자리가 얇은 렌즈로, 빛을 한 곳으로 모으는 특징이 있어요. 이 성질을 이용하면 작은 물체를 확대해서 보거나, 먼 곳의 물체를 더 크게 볼 수 있어요. 예를 들어, 현미경은 작은 물체를 자세히 관찰할 때 사용하고, 망원경은 먼 곳의 별이나 산을 크게 보이도록 해요. 또, 카메라의 렌즈도 볼록 렌즈로 만들어져 빛을 모아 사진을 찍을 수 있어요.","하지만 프리즘은 볼록 렌즈와 다르게 빛을 모으지 않고, 빛을 여러 가지 색깔로 나누는 역할을 해요. 투명한 삼각형 모양의 프리즘을 통과한 햇빛은 무지개처럼 다양한 색으로 퍼지게 돼요. 이와 달리 돋보기안경은 가까운 것이 잘 보이지 않는 사람(원시)이 또렷하게 볼 수 있도록 도와주는 역할을 해요. 즉, 볼록 렌즈를 사용하는 기구는 빛을 모아 상을 확대하거나, 선명하게 보이도록 하는 기능을 가지고 있어요."],"question":"2023학년도 과학 15번 기출문제 (PDF 원문)","options":[],"answer":null,"explanation":"제공된 PDF에는 정답표와 해설이 별도로 수록되어 있지 않아, 문제 원문만 표시합니다."},{"id":"2023-16","year":"2023학년도","num":16,"area":"물리","title":"전구가 켜지는 데 필요한 것은","vocab":[["전기 회로","電 번개 전 氣 기운 기 回 돌아올 회 路 길 로","전기가 흐를 수 있도록 연결된 길","electric circuit"],["전구","電 번개 전 球 공 구","전기로 빛을 내는 장치","light bulb"],["전지","電 번개 전 池 못 지","전기를 공급하는 장치","battery"],["전선","電 번개 전 線 선 선","전기가 흐르는 금속선","electric wire"],["도체","導 인도할 도 體 몸 체","전기가 잘 흐르는 물질","conductor"],["부도체","不 아닐 부 導 인도할 도 體 몸 체","전기가 잘 흐르지 않는 물질","insulator"],["극","極 다할 극","전지의 양 끝 부분","pole"],["(+)극","-","전지에서 전기가 positive 나오는 부분","terminal"],["(-)극","-","전지가 전기를 negative 받아들이는 부분","terminal"],["전류","電 번개 전 流 흐를 류","전기의 흐름 electric","current"]],"passageHeading":"전구가 켜지는 데 필요한 것은?","passage":["전구가 불이 켜지려면 전기 회로가 올바르게 연결되어야 해요. 전기 회로란 전기가 흐를 수 있도록 연결된 길을 말해요. 회로에는 전기를 공급하는 전지, 전기가 흐르는 전선, 그리고 전기로 빛을 내는 전구가 필요해요.","전구에 불이 켜지려면 전선이 끊기지 않고 전지가 가진 전기가 전구까지 잘 전달되어야 해요. 즉, 전지의 (+)극과 (-)극이 각각 전구의 서로 다른 부분과 연결되어야 해요. 만약 전선이 끊어져 있거나, 전선이 한쪽 극에만 연결되어 있으면 전기가 흐르지 않아 전구에 불이 켜지지 않아요. 또한, 전기를 통하지 않는 물질(부도체)로 연결하면 전기가 흐를 수 없어요.","따라서 전구가 켜지려면 전지가 올바르게 연결되고, 도체인 전선이 끊어지지 않고 이어져야 해요. 이런 조건을 만족하는 회로에서는 전기가 원활히 흐르고, 전구가 빛을 내게 돼요."],"question":"2023학년도 과학 16번 기출문제 (PDF 원문)","options":[],"answer":null,"explanation":"제공된 PDF에는 정답표와 해설이 별도로 수록되어 있지 않아, 문제 원문만 표시합니다."},{"id":"2023-17","year":"2023학년도","num":17,"area":"물리","title":"전구를 여러 개 연결하면 어떻게 될까","vocab":[["직렬연결","直 곧을 직 列 벌일 렬(열) 連 잇닿을 련(연) 結 맺을 결","전구를 한 줄로 series 연결하는 방법","connection"],["병렬연결","나란히 병 並 列 벌일 렬(열) 連 잇닿을 련(연) 結 맺을 결","전구를 여러 갈래로 parallel 나누어 연결하는 방법","connection"],["전구","電 번개 전 球 공 구","전기로 빛을 내는 장치","light bulb"],["회로","回 돌아올 회 路 길 로","전기가 흐르는 길","circuit"],["전류","電 번개 전 流 흐를 류","전기의 흐름 electric","current"],["전압","電 번개 전 壓 누를 압","전기를 흐르게 하는 힘","voltage"],["도체","導 인도할 도 體 몸 체","전기가 잘 흐르는 물질","conductor"],["부도체","不 아닐 부 導 인도할 도 體 몸 체","전기가 잘 흐르지 않는 물질","insulator"],["전기","電 번개 전 氣 기운 기","전자의 이동으로 발생하는 에너지","electricity"],["극","極 다할 극","전지의 양 끝 부분","pole"]],"passageHeading":"전구를 여러 개 연결하면 어떻게 될까?","passage":["전구를 전기 회로에 연결하는 방법에는 직렬연결과 병렬연결이 있어요.","직렬연결은 전구 두 개 이상을 한 줄로 연결하는 방법이에요. 이 경우, 전기가 한 방향으로 흐르고, 전구 중 하나가 꺼지면 나머지 전구도 함께 꺼져요. 또한, 전구가 많아질수록 전기가 나눠 흐르기 때문에 각 전구의 밝기가 어두워져요.","병렬연결은 전구 두 개 이상을 여러 갈래로 나누어 연결하는 방법이에요. 병렬연결에서는 한 전구가 꺼져도 나머지 전구는 계속 불이 켜져 있어요. 또한, 각 전구에 같은 전압이 걸리기 때문에 병렬연결한 전구가 직렬연결한 전구보다 더 밝아요.","따라서 전구를 연결할 때 어떤 방식으로 연결하느냐에 따라 전구의 밝기와 작동 방식이 달라져요."],"question":"2023학년도 과학 17번 기출문제 (PDF 원문)","options":[],"answer":null,"explanation":"제공된 PDF에는 정답표와 해설이 별도로 수록되어 있지 않아, 문제 원문만 표시합니다."},{"id":"2023-18","year":"2023학년도","num":18,"area":"물리","title":"전자석은 어떻게 자석이 될까","vocab":[["전자석","電 번개 전 磁 자석 자 石 돌 석","전류가 흐를 때 자석처럼 작용하는 electromagnet 물체",""],["전류","電 번개 전 流 흐를 류","전기의 흐름 electric","current"],["극","極 다할 극","자석에서 자기력이 강한 부분","pole"],["나침반","羅 벌일 나 針 바늘 침 盤 소반 반","방향을 알려주는 기구","compass"],["자기장","磁 자석 자 氣 기운 기 場 마당 장","자석 주위에 형성되는 magnetic 힘의 영역","field"],["철심","鐵 쇠 철 心 마음 심","전자석의 중심에 들어가는 쇠막대","iron core"],["전선","電 번개 전 線 줄 선","전기가 흐르는 도선","electric wire"],["자석","磁 자석 자 石 돌 석","철을 끌어당기는 성질을 가진 물체","magnet"],["도체","導 인도할 도 體 몸 체","전기가 잘 흐르는 물질","conductor"],["절연체","絶 끊을 절 緣 인연 연 體 몸 체","전기가 잘 흐르지 않는 물질","insulator"]],"passageHeading":"전자석은 어떻게 자석이 될까?","passage":["전자석은 전류가 흐를 때 자석처럼 작용하는 자석이에요. 전자석은 철심에 전선을 감고 전류를 흘려보내면 만들어져요. 전류가 흐르면 자기장이 생기면서 전자석의 양 끝이 자석의 극처럼 작용해요.나침반 바늘은 항상 N극을 북쪽으로 가리켜요. 따라서 전자석의 한쪽 끝에서 나침반 바늘의 N극이 끌려간다면, 그곳은 S극이에요. 반대로, 나침반 바늘의 S극이 끌려가면, 그곳은 N극이에요. 또한, 전류의 방향을 바꾸면 전자석의 극도 바뀌어요. 즉, 전지의 (+)극과 (-)극을 바꾸면 전자석의 S극과 N극이 뒤바뀌게 돼요.이 성질을 이용하면, 전자석을 원하는 방향으로 조절할 수 있어요. 전자석은 크레인에서 철을 들어 올리거나, 전기벨, 기차의 브레이크, 도어록 등 다양한 곳에서 활용돼요."],"question":"2023학년도 과학 18번 기출문제 (PDF 원문)","options":[],"answer":null,"explanation":"제공된 PDF에는 정답표와 해설이 별도로 수록되어 있지 않아, 문제 원문만 표시합니다."},{"id":"2023-19","year":"2023학년도","num":19,"area":"지구과학","title":"태양의 위치가 변하면 어떤 일이 일어날까","vocab":[["태양","太 클 태 陽 볕 양","지구가 도는 중심이 되는 별","sun"],["고도","高 높을 고 度 법도 도","태양이 지표면과 이루는 각도","altitude"],["남중","南 남녘 남 中 가운데 중","태양이 하루 중 가장 높은 위치에 도달하는 현상","culmination"],["남중 고도","南 남녘 남 中 가운데 중 高 높을 고 度 법도 도","태양이 남중할 때의 solar 태양 고도","culmination altitude"],["지표면","地 땅 지 表 겉 표 面 낯 면","지구의 표면 ground","surface"],["계절","季 계절 계 節 마디 절","봄, 여름, 가을, 겨울로 나뉘는 기후 변화 주기","season"],["도달","到 이를 도 達 통할 달","목적한 곳이나 목표에 이르는 것","reach"],["선선한","-","시원하고 기분 좋은 상태","cool"],["원리","原 근본 원 理 다스릴 리","사물이나 현상이 이루어지는 근본 법칙","principle"],["각도","角 뿔 각 度 법도 도","두 직선이 이루는 기울기 차이","angle"]],"passageHeading":"태양의 위치가 변하면 어떤 일이 일어날까?","passage":["태양은 하루 동안 동쪽에서 떠올라 남쪽 하늘을 지나 서쪽으로 지는 모습을 보여요. 이때 태양이 지표면과 이루는 각도를 태양 고도라고 해요. 태양이 높이 떠오르면 태양 고도가 커지고, 태양이 낮게 떠 있으면 태양 고도가 작아져요.","태양은 하루 동안 계속 움직이지만, 하루 중 가장 높은 위치에 도달하는 순간이 있어요. 이때 태양이 정남쪽 하늘에서 가장 높이 떠 있는 위치를 남중이라고 하고, 그 순간의 태양 고도를 남중 고도라고 해요. 태양의 남중 고도는 계절에 따라 달라지며, 여름에는 높고 겨울에는 낮아요.","태양 고도는 우리가 받는 햇빛의 양과도 관련이 있어요. 태양 고도가 높을수록 햇빛이 강하게 내리쬐어 날씨가 덥고, 태양 고도가 낮을수록 햇빛이 약해져 날씨가 선선해요. 이런 원리로 인해 여름에는 낮이 길고 덥고, 겨울에는 낮이 짧고 추운 거예요."],"question":"2023학년도 과학 19번 기출문제 (PDF 원문)","options":[],"answer":null,"explanation":"제공된 PDF에는 정답표와 해설이 별도로 수록되어 있지 않아, 문제 원문만 표시합니다."},{"id":"2023-20","year":"2023학년도","num":20,"area":"지구과학","title":"계절마다 낮의 길이가 변하는 이유","vocab":[["위치","置 자리 위 置 둘 치","어떤 곳에 자리 잡고 있는 상태","position"],["변화","變 변할 변 化 될 화","모습이나 상태가 달라지는 것","change"],["비교","比 견줄 비 較 비교할 교","둘 이상의 대상을 견주어 살펴보는 것","comparison"],["해당","該 마땅할 해 當 마땅할 당","어떤 것에 관계되거나 알맞게 적용됨","applicable"],["계절","季 계절 계 節 마디 절","봄, 여름, 가을, 겨울로 나뉘는 기후 변화 주기","season"],["태양","太 클 태 陽 볕 양","지구가 도는 중심이 되는 별","sun"],["고도","高 높을 고 度 법도 도","태양이 지표면과 이루는 각도","altitude"],["남중","南 남녘 남 中 가운데 중","태양이 하루 중 가장 높은 위치에 도달하는 현상","culmination"],["남중 고도","南 남녘 남 中 가운데 중 高 높을 고 度 법도 도","태양이 남중할 때의 solar 태양 고도","culmination altitude"],["낮","-","해가 떠 있는 동안의 시간","daytime"]],"passageHeading":"계절마다 낮의 길이가 변하는 이유!","passage":["태양의 남중 고도는 계절에 따라 달라지고, 이에 따라 낮의 길이도 변해요. 태양이 하늘에서 가장 높이 뜨는 여름에는 남중 고도가 가장 높고, 낮의 길이도 가장 길어요. 반대로, 태양이 낮게 뜨는 겨울에는 남중 고도가 가장 낮고, 낮의 길이도 가장 짧아요.","그림에서 ㉠, ㉡, ㉢은 각각 겨울, 봄과 가을, 여름의 태양 위치를 나타내요. 겨울(㉠)에는 태양이 낮게 떠서 낮의 길이가 짧고, 여름(㉢)에는 태양이 높이 떠서 낮의 길이가 길어요. 봄과 가을(㉡)은 그 중간에 해당하여, 여름보다는 짧지만 겨울보다는 낮이 길어요. 즉, 낮의 길이는 ㉠ < ㉡ < ㉢ 순서로 길어져요. 이런 변화를 통해 계절의 차이가 생기는 거예요."],"question":"2023학년도 과학 20번 기출문제 (PDF 원문)","options":[],"answer":null,"explanation":"제공된 PDF에는 정답표와 해설이 별도로 수록되어 있지 않아, 문제 원문만 표시합니다."},{"id":"2023-21","year":"2023학년도","num":21,"area":"지구과학","title":"계절이 바뀌면 기온도 변하는 이유는","vocab":[["기온","氣 기운 기 溫 따뜻할 온","공기의 온도","temperature"],["까닭","-","일이 일어나는 원인이나 이유","reason"],["지구 온난화 暖 따뜻할 난 化 될 화","地 땅 지 球 공 구 溫 따뜻할 온","지구의 평균 기온이 global 상승하는 현상","warming"],["온도","溫 따뜻할 온 度 법도 도","물질의 차갑거나 따뜻한 정도","temperature"],["거리","距 떨어질 거 離 떠날 리","두 지점 사이의 간격","distance"],["세기","-","힘이나 영향력이 미치는 정도","intensity"],["남중","南 남녘 남 中 가운데 중","태양이 하루 중 가장 높은 위치에 도달하는 현상","culmination"],["남중 고도","南 남녘 남 中 가운데 중 高 높을 고 度 법도 도","태양이 남중할 때의 solar 태양 고도","culmination altitude"],["태양빛","太 클 태 陽 볕 양 光 빛 광","태양에서 나오는 빛 에너지","sunlight"],["에너지","-","물체가 일을 할 수 있는 힘","energy"]],"passageHeading":"계절이 바뀌면 기온도 변하는 이유는?","passage":["계절마다 기온이 달라지는 이유는 태양의 남중 고도가 달라지기 때문이에요. 남중 고도란 태양이 하루 중 가장 높이 떠 있는 위치를 말하는데, 이 높이가 계절에 따라 변하면서 기온도 달라져요.","여름에는 태양의 남중 고도가 높아 태양빛이 땅에 거의 곧게 내리쬐어요. 이렇게 되면 같은 면적에 더 많은 태양 에너지가 집중적으로 들어오기 때문에 기온이 올라가요. 반면, 겨울에는 태양의 남중 고도가 낮아서 태양빛이 비스듬하게 들어오고, 같은 면적에 퍼지는 태양 에너지가 줄어들어 기온이 낮아져요.","이렇게 태양의 남중 고도가 높을수록 태양빛이 강하게 땅을 데우고, 기온이 올라가며, 낮의 길이도 길어져요. 반대로 태양의 남중 고도가 낮으면 태양빛이 약해지고, 기온이 내려가며, 낮의 길이도 짧아져요. 이 원리로 인해 계절마다 기온 차이가 생기는 거예요."],"question":"2023학년도 과학 21번 기출문제 (PDF 원문)","options":[],"answer":null,"explanation":"제공된 PDF에는 정답표와 해설이 별도로 수록되어 있지 않아, 문제 원문만 표시합니다."},{"id":"2023-22","year":"2023학년도","num":22,"area":"화학","title":"불이 붙으려면 무엇이 필요할까","vocab":[["연소","燃 불탈 연 燒 불사를 소","물질이 산소와 빠르게 반응하며 빛과 열을 내는 현상","combustion"],["온도","溫 따뜻할 온 度 법도 도","차갑거나 따뜻한 정도 combustible","material"],["산소","酸 실 산 素 본디 소","공기 중에 있는 기체로, 불이 타는 데 필요함","oxygen"],["발화점","發 필 발 火 불 화 點 점 점","물질이 불이 붙을 수 있는 최소 온도","ignition point"],["온도","溫 따뜻할 온 度 법도 도","물체나 공기의 차갑거나 따뜻한 정도","temperature"],["화재","火 불 화 災 재앙 재","불이 나서 생기는 사고","fire"],["미만","未 아닐 미 滿 찰 만","일정한 기준에 아직 미치지 못함","less than"],["조건","條 가지 조 件 사건 건","어떤 일을 하기 위해 필요한 상태나 기준","condition"],["예방","豫 미리 예 防 막을 방","어떤 일이 생기지 않도록 미리 준비하는 것","prevention"],["소화","消 꺼질 소 火 불 화","불을 끄는 것","extinguishing"]],"passageHeading":"불이 붙으려면 무엇이 필요할까?","passage":["불이 붙으려면 세 가지 조건이 필요해요. 첫 번째는 탈 물질이에요. 나무, 종이, 기름 같은 물질은 잘 타기 때문에 연소가 일어날 수 있어요. 두 번째는 산소예요. 불이 붙으려면 공기 중에 있는 산소가 필요해요. 촛불을 유리컵으로 덮으면 산소가 부족해져서 불이 꺼지는 이유가 바로 이것이에요. 세 번째는 발화점 이상의 온도예요. 물질마다 불이 붙는 온도가 다르지만, 그 온도를 넘지 않으면 불이 붙지 않아요.","학교에서 사용하는 책상과 의자는 나무로 만들어져 있어서 불에 탈 수 있는 탈 물질이에요. 만약 교실에서 불이 난다면, 이 나무들이 타면서 불이 커질 수 있어요. 그래서 화재 예방이 중요하고, 불이 붙을 만한 물건을 조심해야 해요. 연소는 이 세 가지 조건이 모두 갖춰졌을 때 일어나기 때문에, 이 중 하나라도 없으면 불이 붙지 않아요."],"question":"2023학년도 과학 22번 기출문제 (PDF 원문)","options":[],"answer":null,"explanation":"제공된 PDF에는 정답표와 해설이 별도로 수록되어 있지 않아, 문제 원문만 표시합니다."},{"id":"2023-23","year":"2023학년도","num":23,"area":"화학","title":"불이 타기 위해 꼭 필요한 기체는","vocab":[["비커","-","실험에서 액체를 담거나 섞을 때 사용하는 용기","beaker"],["측정","測 헤아릴 측 定 정할 정","크기나 양을 재는 것","measurement"],["관련","關 관계할 관 聯 잇닿을 련","서로 연관이 있음","relation"],["연소","燃 불탈 연 燒 불사를 소","물질이 산소와 빠르게 반응하며 빛과 열을 내는 현상","combustion"],["산소","酸 실 산 素 본디 소","공기 중에 있는 기체로, 불이 타는 데 필요함","oxygen"],["연료","燃 불탈 연 料 재료 료","불에 타서 에너지를 내는 물질","fuel"],["산화","酸 실 산 化 될 화","산소와 결합하는 과정","oxidation"],["비율","比 견줄 비 率 비율 률(율)","전체에서 특정 부분이 차지하는 정도","ratio"],["불꽃","-","불이 탈 때 생기는 빛과 열","flame"],["공기","空 빌 공 氣 기운 기","우리가 숨 쉬는 투명한 기체","air"]],"passageHeading":"불이 타기 위해 꼭 필요한 기체는?","passage":["초가 탈 때 공기 중의 산소가 점점 줄어드는 이유는 연소에 산소가 꼭 필요하기 때문이에요. 초가 불꽃을 내며 타는 과정에서 공기 중의 산소와 반응해 열과 빛을 내면서 연소가 일어나요. 이때 산소가 계속 사용되므로 초가 타고 난 후의 공기에서는 산소의 비율이 줄어들게 돼요.","이 실험에서는 초가 타기 전 공기 중의 산소 비율이 약 21%였지만, 초가 타고 난 후에는 17%로 줄어들었어요. 이것은 연소 과정에서 초가 산소를 사용했기 때문이에요. 만약 산소가 충분하지 않다면 초는 제대로 타지 못하고 꺼지게 돼요. 따라서 불이 잘 타기 위해서는 산소가 꼭 필요하며, 연소 과정에서 산소가 줄어든다는 사실을 알 수 있어요."],"question":"2023학년도 과학 23번 기출문제 (PDF 원문)","options":[],"answer":null,"explanation":"제공된 PDF에는 정답표와 해설이 별도로 수록되어 있지 않아, 문제 원문만 표시합니다."},{"id":"2023-24","year":"2023학년도","num":24,"area":"화학","title":"불을 끄는 가장 좋은 방법은","vocab":[["연료","燃 불탈 연 料 헤아릴 료","에너지를 내기 위해 태우는 물질","fuel"],["분무기","噴 뿜을 분 霧 안개 무 器 그릇 기","액체를 작은 입자로 뿌리는 기구","sprayer"],["조절","調 고를 조 節 마디 절","알맞게 조정하여 맞추는 것","adjustment"],["공급","供 이바지할 공 給 줄 급","필요한 것을 제공하는 것","supply"],["소화","消 사라질 소 火 불 화","불을 끄는 과정","extinguishing"],["연소","燃 불탈 연 燒 불사를 소","산소와 반응하여 빛과 열을 내며 타는 현상","combustion"],["산소","酸 실 산 素 본디 소","물질이 탈 때 필요한 기체","oxygen"],["차단","遮 가릴 차 斷 끊을 단","흐름이나 통로를 막아 끊음","blockage"],["발화점","發 필 발 火 불 화 點 점 점","물질이 불이 붙을 수 있는 최소 온도","ignition point"],["온도","溫 따뜻할 온 度 법도 도","물질의 따뜻하거나 차가운 정도","temperature"]],"passageHeading":"불을 끄는 가장 좋은 방법은?","passage":["불이 타기 위해서는 탈 물질, 산소, 그리고 발화점 이상의 온도가 필요해요. 그래서 불을 끄려면 이 세 가지 조건 중 하나를 없애야 해요. 예를 들어, 촛불을 물수건으로 덮으면 산소가 차단되어 연소가 멈춰요. 또한, 촛불 위에 물을 뿌리면 온도가 낮아져 불이 꺼져요.","모래나 흙을 덮는 방법도 있어요. 모래나 흙은 공기를 차단하여 산소가 공급되지 못하게 막아요. 가스레인지 불을 끌 때 연료 조절 장치를 잠그는 것도 같은 원리예요. 불이 타려면 계속 연료가 공급되어야 하는데, 연료가 차단되면 불이 꺼져요.","이처럼 우리는 일상에서 다양한 방법으로 불을 끄고 있어요. 불이 날 때 당황하지 말고, 어떤 조건을 없애야 할지 생각하면서 빠르게 대응하는 것이 중요해요."],"question":"2023학년도 과학 24번 기출문제 (PDF 원문)","options":[],"answer":null,"explanation":"제공된 PDF에는 정답표와 해설이 별도로 수록되어 있지 않아, 문제 원문만 표시합니다."},{"id":"2023-25","year":"2023학년도","num":25,"area":"생명과학","title":"우리가 먹은 음식은 어디로 갈까","vocab":[["소화","消 화할 소 化 될 화","음식물을 몸에서 흡수할 수 있도록 분해하는 과정","digestion"],["식도","食 밥 식 道 길 도","입과 위를 연결하는 길","esophagus"],["위","胃 밥통 위","음식물을 저장하고 소화하는 기관","stomach"],["작은창자","-","영양분을 흡수하는 small 기관","intestine"],["큰창자","-","물을 흡수하고 large 찌꺼기를 모으는 기관","intestine"],["항문","肛 항문 항 門 문 문","몸속의 찌꺼기가 나오는 곳","anus"],["영양분","營 경영할 영 養 기를 양 分 나눌 분","몸에 필요한 좋은 성분","nutrients"],["소화 효소","消 화할 소 化 될 화 酵 삭힐 효 素 본디 소","음식물을 잘게 digestive 분해하는 물질","enzyme"],["흡수","吸 마실 흡 收 거둘 수","몸속에서 필요한 성분을 받아들이는 것","absorption"],["배설","排 밀칠 배 泄 샐 설","몸에 남은 찌꺼기를 밖으로 내보내는 것","excretion"]],"passageHeading":"우리가 먹은 음식은 어디로 갈까?","passage":["우리가 먹은 음식은 입에서 씹고 침과 섞인 후, 삼켜져 식도를 따라 내려가요. 식도는 근육이 수축하면서 음식을 위로 보내요. 위에서는 위액이 나와 음식물을 분해하고 부드럽게 만들어요.","위에서 소화된 음식물은 작은창자로 이동해요. 작은창자는 소화 효소를 이용해 영양소를 더 잘게 분해하고, 몸에 필요한 영양분을 흡수해요. 이후 남은 찌꺼기는 큰창자로 가요. 큰창자는 수분을 흡수하고 찌꺼기를 단단하게 만들어요. 마지막으로 찌꺼기는 항문을 통해 몸 밖으로 나가요.","이처럼 음식은 입 → 식도 → 위 → 작은창자 → 큰창자 → 항문의 순서로 이동하며 우리 몸에서 필요한 영양소를 흡수한 뒤, 남은 찌꺼기를 배출해요."],"question":"2023학년도 과학 25번 기출문제 (PDF 원문)","options":[],"answer":null,"explanation":"제공된 PDF에는 정답표와 해설이 별도로 수록되어 있지 않아, 문제 원문만 표시합니다."},{"id":"2023-26","year":"2023학년도","num":26,"area":"생명과학","title":"피는 우리 몸속에서 어떻게 흐를까","vocab":[["순환","循 돌 순 環 고리 환","피가 몸속을 돌아 심장으로 다시 오는 과정","circulation"],["혈액","血 피 혈 液 진 액","몸속을 흐르는 붉은 액체","blood"],["심장","心 마음 심 臟 오장 장","피를 내보내고 받아들이는 기관","heart"],["혈관","血 피 혈 管 그릇 관","피가 지나가는 길","blood vessel"],["산소","酸 실 산 素 본디 소","몸이 에너지를 만들 때 필요한 기체","oxygen"],["이산화탄소","二 두 이 酸 실 산 化 될 화 炭 숯 탄 素 본디 소","몸에서 에너지를 만든 carbon 후 나오는 기체","dioxide"],["폐순환","肺 허파 폐 循 돌 순 環 고리 환","피가 폐를 거쳐 산소를 얻고 돌아오는 과정","pulmonary circulation"],["온몸순환","循 돌 순 環 고리 환","피가 온몸을 돌면서 산소와 영양분을 systemic 전달하는 과정","circulation"],["노폐물","老 늙을 노 廢 폐할 폐 物 물건 물","몸에서 필요 없어진 물질","waste"],["영양분","營 경영할 영 養 기를 양 分 나눌 분","몸이 성장하고 활동하는 데 필요한 성분","nutrients"]],"passageHeading":"피는 우리 몸속에서 어떻게 흐를까?","passage":["우리 몸에서는 피가 끊임없이 움직이며 몸 구석구석을 돌고 있어요. 이 과정을 순환이라고 해요. 피는 심장에서 시작해서 혈관을 따라 이동하며 몸의 여러 기관에 산소와 영양분을 공급해요. 그런 다음, 몸속에서 사용된 산소를 내보내고 이산화탄소와 노폐물을 받아 다시 심장으로 돌아와요. 이 과정이 계속 반복되면서 우리 몸이 건강하게 유지될 수 있어요.","순환에는 두 가지 중요한 경로가 있어요. 하나는 폐순환으로, 심장에서 나온 피가 폐로 가서 산소를 받아온 후 다시 심장으로 돌아오는 길이에요. 다른 하나는 온몸순환으로, 심장에서 나온 피가 온몸을 돌면서 산소와 영양분을 전달하고 다시 심장으로 돌아오는 길이에요. 이렇게 혈액이 순환하면서 몸의 모든 기관이 제 역할을 할 수 있도록 도와줘요.","이렇게 순환은 우리 몸을 건강하게 유지하는 데 꼭 필요한 과정이에요."],"question":"2023학년도 과학 26번 기출문제 (PDF 원문)","options":[],"answer":null,"explanation":"제공된 PDF에는 정답표와 해설이 별도로 수록되어 있지 않아, 문제 원문만 표시합니다."},{"id":"2023-27","year":"2023학년도","num":27,"area":"생명과학","title":"우리 몸속 콩팥은 무슨 일을 할까","vocab":[["콩팥","-","피를 깨끗하게 걸러내는 기관","kidney"],["혈액","血 피 혈 液 진 액","몸속을 흐르는 붉은 액체","blood"],["노폐물","老 늙을 노 廢 폐할 폐 物 물건 물","몸에서 필요 없어진 물질","waste"],["배설","排 밀어낼 배 泄 샐 설","몸속의 노폐물을 밖으로 내보내는 과정","excretion"],["혈액투석","血 피 혈 液 진 액 透 꿰뚫을 투 析 쪼갤 석","콩팥이 나쁜 사람에게 피를 깨끗하게 하는 치료법","dialysis"],["신장","腎 콩팥 신 臟 오장 장","콩팥을 가리키는 또 다른 말","kidney"],["요도","尿 오줌 요 道 길 도","몸에서 오줌이 나오는 길","urethra"],["요관","尿 오줌 요 管 그릇 관","콩팥과 방광을 연결하는 관","ureter"],["방광","膀 부풀 방 胱 오줌통 광","오줌을 저장하는 기관","bladder"],["여과","濾 거를 여 過 지날 과","불순물을 걸러내는 과정","filtration"]],"passageHeading":"우리 몸속 콩팥은 무슨 일을 할까?","passage":["우리 몸에는 핏속의 불필요한 물질을 걸러내는 중요한 기관이 있어요. 그것이 바로 콩팥이에요. 콩팥은 우리 몸에서 노폐물을 걸러내고 깨끗한 혈액을 유지하는 역할을 해요. 핏속에는 우리가 먹은 음식에서 나온 영양소뿐만 아니라 몸에서 필요 없어진 물질도 섞여 있어요. 이런 노폐물들이 쌓이면 몸에 해로울 수 있기 때문에, 콩팥이 필터처럼 작용해서 필요 없는 물질을 걸러내고 오줌으로 배출해요.","콩팥이 제 기능을 하지 못하면 몸에 노폐물이 쌓여서 건강에 큰 문제가 생길 수 있어요. 그래서 콩팥이 제대로 작동하지 않는 사람들은 혈액투석이라는 특별한 치료를 받아야 해요. 이는 몸속의 더러운 피를 기계로 걸러 깨끗한 피로 다시 돌려보내는 과정이에요. 건강한 콩팥을 유지하려면 물을 충분히 마시고 짜거나 자극적인 음식을 적게 먹는 것이 좋아요."],"question":"2023학년도 과학 27번 기출문제 (PDF 원문)","options":[],"answer":null,"explanation":"제공된 PDF에는 정답표와 해설이 별도로 수록되어 있지 않아, 문제 원문만 표시합니다."},{"id":"2023-28","year":"2023학년도","num":28,"area":"생명과학","title":"우리 몸은 어떻게 빠르게 반응할까","vocab":[["자극","刺 찌를 자 激 격할 극","외부에서 오는 변화","stimulus"],["반응","反 돌이킬 반 應 응할 응","자극에 따라 몸이 움직이는 것","response"],["감각 기관","感 느낄 감 覺 깨달을 각 器 그릇 기 官 벼슬 관","몸에서 감각을 느끼는 sensory 기관","organ"],["신경","神 귀신 신 經 지날 경","정보를 전달하는 몸속의 길","nerve"],["중추 神 귀신 신 經 지날 경 신경계","中 가운데 중 樞 지도리 추 系 이을 계","뇌와 척수로 이루어진 central 신경계","nervous system"],["운동 기관","運 옮길 운 動 움직일 동 器 그릇 기 官 벼슬 관","몸을 움직이게 하는 기관","motor organ"],["명령","命 목숨 명 令 하여금 령","행동을 지시하는 것","command"],["감각","感 느낄 감 覺 깨달을 각","보고, 듣고, 느끼는 것","sensation"],["반사","反 돌이킬 반 射 쏠 사","무의식적으로 빠르게 움직이는 반응","reflex"],["중추","中 가운데 중 樞 지도리 추","중심이 되는 부분","center"]],"passageHeading":"우리 몸은 어떻게 빠르게 반응할까?","passage":["우리는 주변에서 일어나는 변화를 감각 기관을 통해 알아차릴 수 있어요. 예를 들어, 공이 갑자기 날아오면 눈이 이를 보고 뇌로 정보를 보내요. 그러면 뇌는 공을 피해야 한다고 판단하고, 이 명령을 신경을 통해 근육으로 전달해 몸을 움직이게 해요. 이렇게 감각 기관에서 받은 정보를 뇌가 판단하고, 운동 기관이 반응하는 과정을 자극과 반응이라고 해요.이 과정은 감각 기관이 정보를 받아들이는 것으로 시작돼요. 눈이 공을 보면 시각 정보가 신경을 통해 뇌로 전달돼요. 뇌는 이 정보를 분석하고 몸을 움직여야 한다는 결정을 내려요. 그리고 신경을 통해 팔과 다리 근육으로 명령을 보내 몸을 움직이게 해요.","뇌는 감각 기관에서 받은 정보를 분석하고, 적절한 행동을 결정하는 중요한 역할을 해요."],"question":"2023학년도 과학 28번 기출문제 (PDF 원문)","options":[],"answer":null,"explanation":"제공된 PDF에는 정답표와 해설이 별도로 수록되어 있지 않아, 문제 원문만 표시합니다."},{"id":"2023-29","year":"2023학년도","num":29,"area":"물리","title":"우리는 왜 에너지가 필요할까","vocab":[["에너지","-","일을 할 수 있는 힘","energy"],["전기","電 번개 전 氣 기운 기","전자를 이용해 만든 에너지","electricity"],["기름","-","연료로 사용하는 액체","oil"],["난방","暖 따뜻할 난 房 방 방","실내를 따뜻하게 하는 일","heating"],["냉장고","冷 찰 냉 藏 감출 장 庫 곳집 고","음식을 차갑게 보관하는 기구","refrigerator"],["충전","充 채울 충 電 번개 전","전기를 저장하는 과정","charging"],["연료","燃 탈 연 料 재료 료","에너지를 만들기 위한 물질","fuel"],["절약","節 마디 절 約 맺을 약","낭비하지 않고 아껴 씀","saving"],["환경","環 고리 환 境 지경 경","사람이 살아가는 주변 자연과 사회","environment"],["발전소","發 필 발 電 번개 전 所 바 소","전기를 만드는 시설","power plant"]],"passageHeading":"우리는 왜 에너지가 필요할까?","passage":["우리가 생활하는 데는 에너지가 꼭 필요해요. 밤에는 전등을 켜서 밝게 생활하고, 겨울에는 난방기구를 사용해 따뜻하게 지낼 수 있어요. 또 자동차는 기름을 태워 움직이고, 냉장고는 전기로 음식을 신선하게 보관해요. 이처럼 전기와 기름은 우리의 일상에서 중요한 역할을 해요.","하지만 전기나 기름이 없다면 많은 불편이 생겨요. 전등이 켜지지 않으면 어두운 곳에서 생활해야 하고, 스마트폰도 충전할 수 없어요. 자동차가 멈추면 걸어서 이동해야 하고, 겨울에는 난방을 할 수 없어 추위에 떨게 돼요. 그래서 우리는 전기와 기름 같은 에너지를 절약하고, 꼭 필요한 곳에 사용하는 습관을 기르는 것이 중요해요."],"question":"2023학년도 과학 29번 기출문제 (PDF 원문)","options":[],"answer":null,"explanation":"제공된 PDF에는 정답표와 해설이 별도로 수록되어 있지 않아, 문제 원문만 표시합니다."},{"id":"2023-30","year":"2023학년도","num":30,"area":"물리","title":"태양의 에너지는 우리에게 어떻게 올까","vocab":[["에너지","-","일을 할 수 있는 힘","energy"],["태양","太 클 태 陽 볕 양","우리에게 빛과 열을 주는 별","sun"],["광합성","光 빛 광 合 합할 합 成 이룰 성","식물이 빛을 이용해 photosynthesis 양분을 만드는 과정",""],["발전소","發 필 발 電 번개 전 所 바 소","전기를 생산하는 시설","power plant"],["화학에너지","化 될 화 學 배울 학","화학 반응을 통해 chemical 발생하는 에너지","energy"],["태양 전지","太 클 태 陽 볕 양 電 번개 전 池 못 지","태양빛을 전기로 바꾸는 장치","solar cell"],["전기","電 번개 전 氣 기운 기","전자의 흐름을 이용한 에너지","electricity"],["수력발전","水 물 수 力 힘 력 發 필 발 電 번개 전","물의 힘으로 전기를 hydroelectric 만드는 발전 방식","power"],["운동에너지","運 옮길 운 動 움직일 동","움직이는 물체가 가진 에너지","kinetic energy"],["화석연료","化 될 화 石 돌 석 燃 탈 연 料 재료 료","오랜 세월 동안 변하여 만들어진 연료","fossil fuel"]],"passageHeading":"태양의 에너지는 우리에게 어떻게 올까?","passage":["우리 생활에서 사용하는 에너지는 대부분 태양에서 시작돼요. 태양의 빛에너지는 식물이 광합성을 하여 화학 에너지로 저장하고, 우리는 이러한 식물을 먹거나 석탄, 석유 같은 화석 연료를 태워 에너지를 얻어요. 또 태양의 열로 인해 물이 증발하여 구름이 만들어지고, 비가 내려 높은 곳에 물이 모이게 돼요. 이 물이 아래로 흐르면서 수력발전소에서 전기에너지로 바뀌어 우리 생활에 사용돼요.","태양 전지는 태양 빛을 바로 전기에너지로 바꿔 전기를 만들어요. 반면, 수력발전소는 물이 떨어지는 힘을 이용해 전기를 얻어요. 이처럼 태양에서 온 에너지는 다양한 방식으로 변환되어 우리가 전기, 열, 운동 에너지로 활용할 수 있어요. 태양이 없다면 우리 생활에 필요한 대부분의 에너지를 얻기 어려워요."],"question":"2023학년도 과학 30번 기출문제 (PDF 원문)","options":[],"answer":null,"explanation":"제공된 PDF에는 정답표와 해설이 별도로 수록되어 있지 않아, 문제 원문만 표시합니다."}];
+    const UNITS = [...UNITS_2024, ...UNITS_2023];
+
+    const STORAGE_KEY = "science_2024_app_state_v1";
+
+    let state = {
+      unitIndex: 0,
+      step: 1, // 1: 단어 학습, 2: 단어 퀴즈, 3: 개념 설명, 4: 기출 문제
+      vocabView: "card", // "card" | "table"
+      cardIndex: 0,
+      quizMode: "mc", // "mc" | "type"
+      quizIndex: 0,
+      quizAnswered: false,
+      quizSelected: null,
+      quizTyped: "",
+      quizCorrectFlag: false,
+      examSelected: null,
+      learned: {}, // { "2024-01::자전": true }
+      wrongWords: [], // [{ unitId, unitTitle, word, hanja, meaning, english }]
+      topOpen: false
+    };
+
+    function loadState() {
+      try {
+        const raw = localStorage.getItem(STORAGE_KEY);
+        if (raw) {
+          const parsed = JSON.parse(raw);
+          state = {
+            ...state,
+            learned: parsed.learned || {},
+            wrongWords: Array.isArray(parsed.wrongWords) ? parsed.wrongWords : [],
+            unitIndex: typeof parsed.unitIndex === "number" ? parsed.unitIndex : 0
+          };
+          if (state.unitIndex < 0 || state.unitIndex >= UNITS.length) state.unitIndex = 0;
+        }
+      } catch (e) {}
+    }
+
+    function saveState() {
+      try {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify({
+          learned: state.learned,
+          wrongWords: state.wrongWords,
+          unitIndex: state.unitIndex
+        }));
+      } catch (e) {}
+    }
+
+    function toggleTopDrawer() {
+      state.topOpen = !state.topOpen;
+      const drawer = document.getElementById("topDrawer");
+      const icon = document.getElementById("topToggleIcon");
+      const text = document.getElementById("topToggleText");
+      if (state.topOpen) {
+        drawer.classList.add("open");
+        icon.textContent = "▲";
+        text.textContent = "단원 · 진도 메뉴 닫기";
+      } else {
+        drawer.classList.remove("open");
+        icon.textContent = "▼";
+        text.textContent = "단원 · 진도 메뉴 열기";
+      }
+    }
+
+    function applyFilters() {
+      const year = document.getElementById("yearFilter").value;
+      const area = document.getElementById("areaFilter").value;
+      const q = document.getElementById("searchInput").value.trim().toLowerCase();
+      const select = document.getElementById("unitSelect");
+
+      const matched = UNITS.filter((u, idx) => {
+        const yearOk = year === "전체" || u.year === year;
+        const areaOk = area === "전체" || u.area === area;
+        if (!yearOk || !areaOk) return false;
+        if (!q) return true;
+        const inTitle = u.title.toLowerCase().includes(q) || String(u.num).includes(q);
+        const inVocab = u.vocab.some(v =>
+          v[0].toLowerCase().includes(q) ||
+          v[2].toLowerCase().includes(q) ||
+          v[3].toLowerCase().includes(q)
+        );
+        return inTitle || inVocab;
+      });
+
+      select.innerHTML = "";
+      if (matched.length === 0) {
+        const opt = document.createElement("option");
+        opt.value = "";
+        opt.textContent = "검색 결과가 없습니다";
+        select.appendChild(opt);
+        return;
+      }
+
+      matched.forEach(u => {
+        const idx = UNITS.findIndex(item => item.id === u.id);
+        const opt = document.createElement("option");
+        opt.value = String(idx);
+        opt.textContent = `[${u.area}] ${u.num}번 - ${u.title}`;
+        if (idx === state.unitIndex) opt.selected = true;
+        select.appendChild(opt);
+      });
+    }
+
+    function selectUnitById(idxStr) {
+      const idx = parseInt(idxStr, 10);
+      if (!isNaN(idx) && UNITS[idx]) {
+        state.unitIndex = idx;
+        resetUnitSubStates();
+        saveState();
+        renderAll();
+      }
+    }
+
+    function moveUnit(delta) {
+      const next = state.unitIndex + delta;
+      if (next >= 0 && next < UNITS.length) {
+        state.unitIndex = next;
+        resetUnitSubStates();
+        saveState();
+        applyFilters();
+        renderAll();
+        window.scrollTo({ top: 0, behavior: "smooth" });
+      }
+    }
+
+    function resetUnitSubStates() {
+      state.cardIndex = 0;
+      state.quizIndex = 0;
+      state.quizAnswered = false;
+      state.quizSelected = null;
+      state.quizTyped = "";
+      state.quizCorrectFlag = false;
+      state.examSelected = null;
+    }
+
+    function setStep(stepNum) {
+      state.step = stepNum;
+      if (stepNum === 2) {
+        state.quizIndex = 0;
+        state.quizAnswered = false;
+        state.quizSelected = null;
+        state.quizTyped = "";
+        state.quizCorrectFlag = false;
+      }
+      renderAll();
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    }
+
+    function prevStage() {
+      if (state.step > 1) {
+        setStep(state.step - 1);
+      }
+    }
+
+    function nextStage() {
+      if (state.step < 4) {
+        setStep(state.step + 1);
+      } else {
+        if (state.unitIndex < UNITS.length - 1) {
+          state.unitIndex += 1;
+          state.step = 1;
+          resetUnitSubStates();
+          saveState();
+          applyFilters();
+          renderAll();
+          window.scrollTo({ top: 0, behavior: "smooth" });
+        }
+      }
+    }
+
+    function getLearnedKey(unitId, word) {
+      return `${unitId}::${word}`;
+    }
+
+    function toggleLearned(unitId, word) {
+      const key = getLearnedKey(unitId, word);
+      if (state.learned[key]) {
+        delete state.learned[key];
+      } else {
+        state.learned[key] = true;
+      }
+      saveState();
+      renderAll();
+    }
+
+    function addWrongWord(unit, v) {
+      const exists = state.wrongWords.some(w => w.unitId === unit.id && w.word === v[0]);
+      if (!exists) {
+        state.wrongWords.unshift({
+          unitId: unit.id,
+          unitTitle: `${unit.num}번 · ${unit.title}`,
+          word: v[0],
+          hanja: v[1],
+          meaning: v[2],
+          english: v[3]
+        });
+        saveState();
+      }
+    }
+
+    function removeWrongWord(unitId, word) {
+      state.wrongWords = state.wrongWords.filter(w => !(w.unitId === unitId && w.word === word));
+      saveState();
+      renderWrongModal();
+      updateBadges();
+    }
+
+    function resetAllProgress() {
+      if (!confirm("단어 익힘 기록과 오답노트를 모두 초기화할까요?")) return;
+      state.learned = {};
+      state.wrongWords = [];
+      resetUnitSubStates();
+      saveState();
+      renderAll();
+    }
+
+    function speakText(text, lang = "ko-KR") {
+      if (!("speechSynthesis" in window)) return;
+      window.speechSynthesis.cancel();
+      const utter = new SpeechSynthesisUtterance(text);
+      utter.lang = lang;
+      utter.rate = lang.startsWith("en") ? 0.92 : 1.0;
+      window.speechSynthesis.speak(utter);
+    }
+
+    function updateBadges() {
+      const unit = UNITS[state.unitIndex];
+      let unitLearned = 0;
+      unit.vocab.forEach(v => {
+        if (state.learned[getLearnedKey(unit.id, v[0])]) unitLearned++;
+      });
+
+      let totalLearned = 0;
+      let totalWords = 0;
+      UNITS.forEach(u => {
+        totalWords += u.vocab.length;
+        u.vocab.forEach(v => {
+          if (state.learned[getLearnedKey(u.id, v[0])]) totalLearned++;
+        });
+      });
+
+      const pct = totalWords > 0 ? Math.round((totalLearned / totalWords) * 100) : 0;
+      document.getElementById("totalProgressText").textContent = `${pct}% (${totalLearned}/${totalWords})`;
+      document.getElementById("totalProgressFill").style.width = `${pct}%`;
+      document.getElementById("unitLearnedBadge").textContent = `단어 익힘 ${unitLearned} / ${unit.vocab.length}`;
+      document.getElementById("wrongCountBadge").textContent = String(state.wrongWords.length);
+    }
+
+    function renderBottomBar() {
+      const prevBtn = document.getElementById("btnPrevStage");
+      const nextBtn = document.getElementById("btnNextStage");
+      const indText = document.getElementById("stageIndicatorText");
+
+      indText.textContent = `${state.step} / 4 단계`;
+      prevBtn.disabled = state.step === 1;
+
+      nextBtn.classList.remove("unit-complete");
+      if (state.step === 1) {
+        nextBtn.innerHTML = `다음: 단어<br />퀴즈 &gt;`;
+      } else if (state.step === 2) {
+        nextBtn.innerHTML = `다음: 개념<br />설명 &gt;`;
+      } else if (state.step === 3) {
+        nextBtn.innerHTML = `다음: 기출<br />문제 &gt;`;
+      } else {
+        if (state.unitIndex < UNITS.length - 1) {
+          nextBtn.classList.add("unit-complete");
+          nextBtn.innerHTML = `다음 단원<br />(${state.unitIndex + 2}번) &gt;`;
+        } else {
+          nextBtn.textContent = "전체 학습 완료!";
+        }
+      }
+    }
+
+    function renderUnitHeader() {
+      const unit = UNITS[state.unitIndex];
+      document.getElementById("unitYearPill").textContent = unit.year;
+      document.getElementById("unitAreaPill").textContent = unit.area;
+      document.getElementById("unitPositionText").textContent = `${state.unitIndex + 1} / ${UNITS.length} 단원`;
+      document.getElementById("unitTitleText").textContent = `${unit.num}번 · ${unit.title}`;
+      document.getElementById("btnPrevUnit").disabled = state.unitIndex === 0;
+      document.getElementById("btnNextUnit").disabled = state.unitIndex === UNITS.length - 1;
+
+      document.querySelectorAll(".step-tab").forEach(tab => {
+        const s = parseInt(tab.dataset.step, 10);
+        tab.classList.toggle("active", s === state.step);
+      });
+    }
+
+    /* 1단계 렌더링: 단어카드(뒤집기 없이 처음부터 전부 표시) & 단어표 전체 */
+    function renderStep1(panel, unit) {
+      const toolbar = `
+        <div class="mode-toolbar">
+          <div class="mode-hint"><strong>1단계 단어 학습</strong> · 원문 단어표 기준 (${unit.vocab.length}개)</div>
+          <div class="seg-group">
+            <button type="button" class="seg-btn ${state.vocabView === "card" ? "active" : ""}" onclick="setVocabView('card')">카드 학습</button>
+            <button type="button" class="seg-btn ${state.vocabView === "table" ? "active" : ""}" onclick="setVocabView('table')">단어표 전체</button>
+          </div>
+        </div>
+      `;
+
+      if (state.vocabView === "card") {
+        const idx = Math.min(state.cardIndex, unit.vocab.length - 1);
+        state.cardIndex = idx;
+        const v = unit.vocab[idx];
+        const [word, hanja, meaning, english] = v;
+        const isLearned = !!state.learned[getLearnedKey(unit.id, word)];
+
+        panel.innerHTML = toolbar + `
+          <div class="flashcard-counter">${idx + 1} / ${unit.vocab.length} 단어</div>
+          <div class="vocab-card-full ${isLearned ? "learned" : ""}">
+            <div class="vc-top">
+              <h3 class="vc-word">${escapeHtml(word)}</h3>
+            </div>
+
+            <div class="vc-hanja-box">
+              <span class="vc-hanja-label">한자</span>
+              <span>${hanja ? escapeHtml(hanja) : "(한자 표기 없음)"}</span>
+            </div>
+
+            <div class="vc-meaning">뜻: ${escapeHtml(meaning)}</div>
+
+            <div class="vc-english-row">
+              <span class="vc-english">영어: ${escapeHtml(english)}</span>
+              <button type="button" class="btn-tts" onclick="speakText('${escapeAttr(english)}', 'en-US')">🔊 영어 듣기</button>
+            </div>
+
+            <div class="vc-actions">
+              <button type="button" class="btn-learn ${isLearned ? "is-learned" : ""}" onclick="toggleLearned('${unit.id}', '${escapeAttr(word)}')">
+                ${isLearned ? "✓ 익힘 완료됨" : "익힘 완료 체크"}
+              </button>
+            </div>
+          </div>
+
+          <div class="card-nav-row">
+            <button type="button" class="btn-nav-card" onclick="moveCard(-1)" ${idx === 0 ? "disabled" : ""}>← 이전 단어</button>
+            <button type="button" class="btn-nav-card" onclick="moveCard(1)" ${idx === unit.vocab.length - 1 ? "disabled" : ""}>다음 단어 →</button>
+          </div>
+        `;
+      } else {
+        const rowsHtml = unit.vocab.map((v, i) => {
+          const [word, hanja, meaning, english] = v;
+          const isLearned = !!state.learned[getLearnedKey(unit.id, word)];
+          return `
+            <article class="vocab-word-card ${isLearned ? "learned-row" : ""}">
+              <div class="vocab-word-head">
+                <span class="vocab-word-title">${i + 1}. ${escapeHtml(word)}</span>
+                ${hanja ? `<span class="vocab-word-hanja">${escapeHtml(hanja)}</span>` : ""}
+              </div>
+              <div class="vocab-word-meaning">${escapeHtml(meaning)}</div>
+              <div class="vocab-word-english">${escapeHtml(english)}
+                <button type="button" class="btn-tts" style="padding:3px 8px;font-size:0.72rem;margin-left:4px;" onclick="speakText('${escapeAttr(english)}', 'en-US')">🔊</button>
+              </div>
+              <div class="vocab-word-actions">
+                <button type="button" class="btn-learn ${isLearned ? "is-learned" : ""}" style="padding:6px 10px;font-size:0.8rem;" onclick="toggleLearned('${unit.id}', '${escapeAttr(word)}')">
+                  ${isLearned ? "✓ 익힘 완료" : "익힘 체크"}
+                </button>
+              </div>
+            </article>
+          `;
+        }).join("");
+
+        panel.innerHTML = toolbar + `<div class="vocab-table-wrap">${rowsHtml}</div>`;
+      }
+    }
+
+    function setVocabView(view) {
+      state.vocabView = view;
+      renderAll();
+    }
+
+    function moveCard(delta) {
+      const unit = UNITS[state.unitIndex];
+      const next = state.cardIndex + delta;
+      if (next >= 0 && next < unit.vocab.length) {
+        state.cardIndex = next;
+        renderAll();
+      }
+    }
+
+    /* 2단계 렌더링: 뜻과 영어를 보여주며 단어 맞히기 (풀이 화면에는 한자 힌트 없음) */
+    function getQuizChoices(unit, targetIdx) {
+      const targetWord = unit.vocab[targetIdx][0];
+      const pool = unit.vocab.map(v => v[0]).filter(w => w !== targetWord);
+      const seed = (unit.num * 31 + targetIdx * 17) % Math.max(1, pool.length);
+      const distractors = [];
+      for (let i = 0; i < Math.min(3, pool.length); i++) {
+        distractors.push(pool[(seed + i * 2) % pool.length]);
+      }
+      const choices = [targetWord, ...distractors];
+      const rot = (unit.num + targetIdx) % choices.length;
+      return [...choices.slice(rot), ...choices.slice(0, rot)];
+    }
+
+    function renderStep2(panel, unit) {
+      const qIdx = Math.min(state.quizIndex, unit.vocab.length - 1);
+      state.quizIndex = qIdx;
+      const v = unit.vocab[qIdx];
+      const [word, hanja, meaning, english] = v;
+
+      const toolbar = `
+        <div class="mode-toolbar">
+          <div class="mode-hint"><strong>2단계 단어 퀴즈</strong> · 뜻과 영어를 보고 4지선다에서 정답을 고르세요</div>
+        </div>
+      `;
+
+      const choices = getQuizChoices(unit, qIdx);
+      const answerArea = `<div class="choice-grid">` + choices.map(ch => {
+        let cls = "choice-btn";
+        if (state.quizAnswered) {
+          if (ch === word) cls += " correct";
+          else if (ch === state.quizSelected && !state.quizCorrectFlag) cls += " wrong";
+        }
+        return `<button type="button" class="${cls}" ${state.quizAnswered ? "disabled" : ""} onclick="submitMcQuiz('${escapeAttr(ch)}')">${escapeHtml(ch)}</button>`;
+      }).join("") + `</div>`;
+
+      let feedbackHtml = "";
+      if (state.quizAnswered) {
+        const nextBtnLabel = qIdx < unit.vocab.length - 1 ? "다음 단어 퀴즈 →" : "퀴즈 완료 · 개념 설명으로 →";
+        feedbackHtml = `
+          <div class="feedback-box ${state.quizCorrectFlag ? "ok" : "no"}">
+            <strong>${state.quizCorrectFlag ? "정답입니다!" : "아쉬워요! 오답노트에 저장되었습니다."}</strong><br />
+            정답 단어: <strong>${escapeHtml(word)}</strong> (${escapeHtml(english)})<br />
+            ${hanja ? `한자: ${escapeHtml(hanja)}<br />` : ""}
+            뜻: ${escapeHtml(meaning)}
+          </div>
+          <div class="quiz-next-wrap">
+            <button type="button" class="btn-primary" onclick="advanceWordQuiz()">${nextBtnLabel}</button>
+          </div>
+        `;
+      }
+
+      panel.innerHTML = toolbar + `
+        <div class="quiz-progress">문항 ${qIdx + 1} / ${unit.vocab.length}</div>
+        <div class="quiz-prompt-box">
+          <span class="quiz-tag">뜻 · 영어 힌트</span>
+          <p class="quiz-meaning">${escapeHtml(meaning)}</p>
+          <span class="quiz-eng">영어: ${escapeHtml(english)}</span>
+        </div>
+        ${answerArea}
+        ${feedbackHtml}
+      `;
+    }
+
+    function setQuizMode(mode) {
+      state.quizMode = mode;
+      state.quizAnswered = false;
+      state.quizSelected = null;
+      state.quizTyped = "";
+      state.quizCorrectFlag = false;
+      renderAll();
+    }
+
+    function submitMcQuiz(choice) {
+      if (state.quizAnswered) return;
+      const unit = UNITS[state.unitIndex];
+      const v = unit.vocab[state.quizIndex];
+      state.quizAnswered = true;
+      state.quizSelected = choice;
+      state.quizCorrectFlag = (choice === v[0]);
+      if (!state.quizCorrectFlag) {
+        addWrongWord(unit, v);
+        renderAll();
+      } else {
+        advanceWordQuiz();
+      }
+    }
+
+    function submitTypeQuiz() {
+      if (state.quizAnswered) return;
+      const input = document.getElementById("quizTypeInput");
+      const val = (input ? input.value : "").trim().replace(/\s+/g, "");
+      if (!val) return;
+      const unit = UNITS[state.unitIndex];
+      const v = unit.vocab[state.quizIndex];
+      const target = v[0].replace(/\s+/g, "");
+      state.quizAnswered = true;
+      state.quizTyped = input ? input.value : val;
+      state.quizCorrectFlag = (val === target);
+      if (!state.quizCorrectFlag) {
+        addWrongWord(unit, v);
+        renderAll();
+      } else {
+        advanceWordQuiz();
+      }
+    }
+
+    function advanceWordQuiz() {
+      const unit = UNITS[state.unitIndex];
+      if (state.quizIndex < unit.vocab.length - 1) {
+        state.quizIndex += 1;
+        state.quizAnswered = false;
+        state.quizSelected = null;
+        state.quizTyped = "";
+        state.quizCorrectFlag = false;
+        renderAll();
+      } else {
+        setStep(3);
+      }
+    }
+
+    /* 3단계 렌더링: 원문 개념 설명 + 단어 하이라이트 & 팝업 */
+    function highlightTextWithVocab(text, vocabList) {
+      const sorted = [...vocabList].sort((a, b) => b[0].length - a[0].length);
+      const words = sorted.map(v => v[0]).filter(Boolean);
+      if (words.length === 0) return escapeHtml(text);
+
+      const escapedWords = words.map(w => escapeRegex(w));
+      const regex = new RegExp(`(${escapedWords.join("|")})`, "g");
+
+      let result = "";
+      let lastIndex = 0;
+      let match;
+      while ((match = regex.exec(text)) !== null) {
+        if (match.index > lastIndex) {
+          result += escapeHtml(text.slice(lastIndex, match.index));
+        }
+        const matchedWord = match[0];
+        result += `<span class="word-hl" onclick="openWordPopup('${escapeAttr(matchedWord)}')">${escapeHtml(matchedWord)}</span>`;
+        lastIndex = match.index + matchedWord.length;
+      }
+      if (lastIndex < text.length) {
+        result += escapeHtml(text.slice(lastIndex));
+      }
+      return result;
+    }
+
+    function openWordPopup(word) {
+      const unit = UNITS[state.unitIndex];
+      const found = unit.vocab.find(v => v[0] === word);
+      if (!found) return;
+      const [w, hanja, meaning, english] = found;
+      const isLearned = !!state.learned[getLearnedKey(unit.id, w)];
+
+      document.getElementById("wmWord").textContent = w;
+      document.getElementById("wmBody").innerHTML = `
+        <p style="margin:0 0 8px;"><strong>한자:</strong> ${hanja ? escapeHtml(hanja) : "(한자 표기 없음)"}</p>
+        <p style="margin:0 0 8px;"><strong>뜻:</strong> ${escapeHtml(meaning)}</p>
+        <p style="margin:0 0 14px;"><strong>영어:</strong> <span style="color:var(--blue);font-weight:800;">${escapeHtml(english)}</span></p>
+        <div style="display:flex;gap:8px;flex-wrap:wrap;">
+          <button type="button" class="btn-tts" onclick="speakText('${escapeAttr(english)}', 'en-US')">🔊 영어 듣기</button>
+          <button type="button" class="btn-learn ${isLearned ? "is-learned" : ""}" onclick="toggleLearned('${unit.id}', '${escapeAttr(w)}'); openWordPopup('${escapeAttr(w)}');">
+            ${isLearned ? "✓ 익힘 완료" : "익힘 완료 체크"}
+          </button>
+        </div>
+      `;
+      document.getElementById("wordModal").classList.add("open");
+    }
+
+    function renderStep3(panel, unit) {
+      const parasHtml = unit.passage.map(p => {
+        return `<p class="passage-para">${highlightTextWithVocab(p, unit.vocab)}</p>`;
+      }).join("");
+
+      panel.innerHTML = `
+        <div class="mode-toolbar">
+          <div class="mode-hint"><strong>3단계 개념 설명</strong> · 노란 단어를 누르면 뜻·한자·영어가 떠요</div>
+        </div>
+        <h3 class="passage-heading">${escapeHtml(unit.passageHeading)}</h3>
+        ${parasHtml}
+        <div class="passage-tip">💡 설명 글 속 노란색 단어를 탭해 뜻을 확인한 뒤, 아래에서 4단계 기출 문제로 넘어가 보세요.</div>
+      `;
+    }
+
+    /* 4단계 렌더링: 기출 선택 후 정답/오답을 즉시 확인 */
+    function renderStep4(panel, unit) {
+      const exam = EXAM_DATA[unit.id];
+      if (!exam) {
+        panel.innerHTML = `<div class="mode-toolbar"><div class="mode-hint"><strong>4단계 기출 문제</strong></div></div><p>이 문항의 문제 자료를 찾을 수 없습니다.</p>`;
+        return;
+      }
+      const answer = ANSWER_KEY[unit.id];
+      const selected = state.examSelected;
+      const options = exam.options.length ? exam.options : ['그림 선택지 ①','그림 선택지 ②','그림 선택지 ③','그림 선택지 ④','그림 선택지 ⑤'];
+      const optionsHtml = `<div class="exam-opt-list">${options.map((option, i) => {
+        const n = i + 1;
+        const cls = selected === n ? (n === answer ? 'correct' : 'wrong') : (selected !== null && n === answer ? 'correct' : '');
+        return `<button type="button" class="exam-opt-btn ${cls}" ${selected !== null ? 'disabled' : `onclick="submitExam(${n})"`}><span class="exam-opt-number">${['①','②','③','④','⑤'][i] || ''}</span> ${escapeHtml(option)}</button>`;
+      }).join('')}</div>`;
+      const noteHtml = exam.note ? `<p class="exam-source-note">※ ${escapeHtml(exam.note)}</p>` : '';
+      let feedback = '';
+      if (selected !== null) {
+        const correctText = options[answer - 1] || `그림 선택지 ${['①','②','③','④','⑤'][answer - 1]}`;
+        feedback = `<div class="explanation-card" style="${selected === answer ? 'background:#ecfdf5;border-color:#86efac;color:#065f46' : 'background:#fef2f2;border-color:#fecaca;color:#991b1b'}"><strong>${selected === answer ? '정답이에요! 🎉' : '아쉽지만 오답이에요.'}</strong><p style="margin:6px 0 0">정답: ${['①','②','③','④','⑤'][answer - 1]} ${escapeHtml(correctText)}</p><p style="margin:6px 0 0">${escapeHtml(exam.explanation || '과학 개념을 바탕으로 검토한 답안입니다. 문제에 포함된 그림 선택지는 원본 PDF와 함께 확인해 주세요.')}</p></div>`;
+      }
+      panel.innerHTML = `
+        <div class="mode-toolbar"><div class="mode-hint"><strong>4단계 실제 기출 문제</strong> · ${escapeHtml(unit.year)} 과학 ${unit.num}번</div></div>
+        <article class="exam-text-card">
+          <h3 class="exam-q-title">${escapeHtml(unit.year)} 중1 기초학력 진단검사 과학 ${unit.num}번</h3>
+          <p class="exam-question-text">${escapeHtml(exam.question)}</p>
+          ${optionsHtml}${noteHtml}${feedback}
+          <p class="exam-source-note">선택지를 누르면 정답·오답을 바로 확인할 수 있어요. 정답은 PDF에 인쇄된 공식 정답표가 아니라 문제의 과학 개념과 자료를 검토해 만든 학습용 답안입니다.</p>
+        </article>`;
+    }
+
+    function submitExam(num) {
+      if (state.examSelected !== null) return;
+      state.examSelected = num;
+      renderAll();
+    }
+
+    function renderDiagramSvg(type) {
+      const svgs = {
+        rotation_revolution: `
+          <svg viewBox="0 0 420 140" width="100%" style="max-width:420px;height:auto;">
+            <ellipse cx="235" cy="72" rx="145" ry="42" fill="none" stroke="#94a3b8" stroke-width="2" stroke-dasharray="6 4"/>
+            <circle cx="235" cy="72" r="24" fill="#f59e0b"/>
+            <text x="235" y="77" text-anchor="middle" fill="#fff" font-size="13" font-weight="800">태양</text>
+            <circle cx="95" cy="72" r="18" fill="#2563eb"/>
+            <text x="95" y="77" text-anchor="middle" fill="#fff" font-size="11" font-weight="800">지구</text>
+            <line x1="95" y1="42" x2="95" y2="102" stroke="#0f172a" stroke-width="2"/>
+            <path d="M 78 55 A 22 10 0 0 1 112 55" fill="none" stroke="#0f172a" stroke-width="2"/>
+            <text x="95" y="28" text-anchor="middle" fill="#0f172a" font-size="11" font-weight="700">자전축 · 서→동</text>
+          </svg>`,
+        seasonal_constellations: `
+          <svg viewBox="0 0 420 130" width="100%" style="max-width:420px;height:auto;">
+            <rect x="14" y="22" width="126" height="84" rx="12" fill="#fffbeb" stroke="#f59e0b" stroke-width="2"/>
+            <text x="77" y="54" text-anchor="middle" fill="#92400e" font-size="13" font-weight="800">여름 별자리</text>
+            <text x="77" y="74" text-anchor="middle" fill="#92400e" font-size="11">(거문고자리)</text>
+            <text x="77" y="92" text-anchor="middle" fill="#b45309" font-size="10">겨울엔 태양 방향</text>
+            <circle cx="205" cy="64" r="24" fill="#f59e0b"/>
+            <text x="205" y="69" text-anchor="middle" fill="#fff" font-size="13" font-weight="800">태양</text>
+            <circle cx="268" cy="64" r="14" fill="#2563eb"/>
+            <text x="268" y="94" text-anchor="middle" fill="#1e3a8a" font-size="11" font-weight="800">겨울 지구</text>
+            <rect x="295" y="22" width="112" height="84" rx="12" fill="#eff6ff" stroke="#2563eb" stroke-width="2"/>
+            <text x="351" y="54" text-anchor="middle" fill="#1d4ed8" font-size="13" font-weight="800">겨울 밤하늘</text>
+            <text x="351" y="74" text-anchor="middle" fill="#1e40af" font-size="11">(오리온자리)</text>
+            <text x="351" y="92" text-anchor="middle" fill="#1d4ed8" font-size="10">태양 반대쪽 관측</text>
+          </svg>`,
+        moon_phases: `
+          <svg viewBox="0 0 420 120" width="100%" style="max-width:420px;height:auto;">
+            <circle cx="52" cy="54" r="22" fill="#1e293b"/>
+            <path d="M 52 32 A 22 22 0 0 1 52 76 A 12 22 0 0 0 52 32 Z" fill="#facc15"/>
+            <text x="52" y="96" text-anchor="middle" fill="#334155" font-size="11" font-weight="700">초승달</text>
+            <circle cx="132" cy="54" r="22" fill="#1e293b"/>
+            <path d="M 132 32 A 22 22 0 0 1 132 76 Z" fill="#facc15"/>
+            <text x="132" y="96" text-anchor="middle" fill="#334155" font-size="11" font-weight="700">상현달</text>
+            <circle cx="212" cy="54" r="22" fill="#facc15" stroke="#eab308" stroke-width="2"/>
+            <text x="212" y="96" text-anchor="middle" fill="#334155" font-size="11" font-weight="700">보름달</text>
+            <circle cx="292" cy="54" r="22" fill="#1e293b"/>
+            <path d="M 292 32 A 22 22 0 0 0 292 76 Z" fill="#facc15"/>
+            <text x="292" y="96" text-anchor="middle" fill="#334155" font-size="11" font-weight="700">하현달</text>
+            <circle cx="370" cy="54" r="22" fill="#1e293b"/>
+            <path d="M 370 32 A 22 22 0 0 0 370 76 A 12 22 0 0 1 370 32 Z" fill="#facc15"/>
+            <text x="370" y="96" text-anchor="middle" fill="#334155" font-size="11" font-weight="700">그믐달</text>
+          </svg>`,
+        oxygen_apparatus: `
+          <svg viewBox="0 0 420 140" width="100%" style="max-width:420px;height:auto;">
+            <rect x="92" y="18" width="16" height="42" rx="4" fill="#bae6fd" stroke="#0284c7" stroke-width="2"/>
+            <polygon points="75,62 125,62 142,122 58,122" fill="#e0f2fe" stroke="#0284c7" stroke-width="2"/>
+            <text x="100" y="108" text-anchor="middle" fill="#0369a1" font-size="10" font-weight="800">물+이산화망가니즈</text>
+            <path d="M 134 82 L 195 82 L 195 112 L 265 112" fill="none" stroke="#0f172a" stroke-width="2.5"/>
+            <rect x="240" y="64" width="135" height="62" rx="8" fill="#bae6fd" stroke="#0284c7" stroke-width="2"/>
+            <circle cx="272" cy="104" r="4" fill="#fff" stroke="#0284c7"/>
+            <circle cx="282" cy="94" r="5" fill="#fff" stroke="#0284c7"/>
+            <text x="322" y="92" text-anchor="middle" fill="#0c4a6e" font-size="11" font-weight="800">산소 거품</text>
+          </svg>`,
+        co2_soda: `
+          <svg viewBox="0 0 420 130" width="100%" style="max-width:420px;height:auto;">
+            <rect x="115" y="16" width="44" height="84" rx="10" fill="#dcfce7" stroke="#16a34a" stroke-width="2"/>
+            <text x="137" y="64" text-anchor="middle" fill="#15803d" font-size="11" font-weight="800">탄산</text>
+            <path d="M 159 44 Q 200 44 205 72" fill="none" stroke="#22c55e" stroke-width="4"/>
+            <rect x="180" y="64" width="52" height="54" rx="6" fill="#f0fdf4" stroke="#334155" stroke-width="2"/>
+            <circle cx="198" cy="84" r="3" fill="#0ea5e9"/><circle cx="212" cy="78" r="4" fill="#0ea5e9"/><circle cx="206" cy="98" r="3" fill="#0ea5e9"/>
+            <rect x="268" y="54" width="76" height="64" rx="6" fill="#f8fafc" stroke="#334155" stroke-width="2"/>
+            <text x="306" y="92" text-anchor="middle" fill="#334155" font-size="11" font-weight="800">석회수 → 뿌옇게</text>
+          </svg>`,
+        gas_volume_dropper: `
+          <svg viewBox="0 0 420 135" width="100%" style="max-width:420px;height:auto;">
+            <rect x="165" y="54" width="90" height="68" rx="8" fill="#fee2e2" stroke="#dc2626" stroke-width="2"/>
+            <text x="210" y="96" text-anchor="middle" fill="#b91c1c" font-size="12" font-weight="800">뜨거운 물</text>
+            <rect x="205" y="16" width="10" height="68" rx="4" fill="#fff" stroke="#0f172a" stroke-width="2"/>
+            <circle cx="210" cy="40" r="5" fill="#2563eb"/>
+            <path d="M 232 54 L 232 28" stroke="#dc2626" stroke-width="2.5" marker-end="url(#arr)"/>
+            <text x="285" y="42" fill="#dc2626" font-size="11" font-weight="800">물방울 위로 이동</text>
+          </svg>`,
+        plant_animal_cell: `
+          <svg viewBox="0 0 420 130" width="100%" style="max-width:420px;height:auto;">
+            <rect x="35" y="20" width="150" height="90" rx="14" fill="#ecfdf5" stroke="#059669" stroke-width="4"/>
+            <circle cx="110" cy="65" r="16" fill="#c4b5fd"/>
+            <circle cx="66" cy="46" r="7" fill="#16a34a"/><circle cx="154" cy="84" r="7" fill="#16a34a"/>
+            <text x="110" y="124" text-anchor="middle" fill="#065f46" font-size="11" font-weight="800">식물 세포(세포벽·엽록체)</text>
+            <ellipse cx="305" cy="65" rx="75" ry="44" fill="#eff6ff" stroke="#2563eb" stroke-width="2.5"/>
+            <circle cx="305" cy="65" r="16" fill="#c4b5fd"/>
+            <text x="305" y="124" text-anchor="middle" fill="#1e40af" font-size="11" font-weight="800">동물 세포(세포막·핵)</text>
+          </svg>`,
+        root_hair: `
+          <svg viewBox="0 0 420 130" width="100%" style="max-width:420px;height:auto;">
+            <rect x="196" y="14" width="28" height="96" rx="10" fill="#fcd34d" stroke="#b45309" stroke-width="2"/>
+            <path d="M196 34 L152 24 M196 50 L146 50 M196 66 L154 78 M196 84 L160 100 M224 34 L268 24 M224 50 L274 50 M224 66 L266 78 M224 84 L260 100" stroke="#78350f" stroke-width="2"/>
+            <text x="210" y="124" text-anchor="middle" fill="#78350f" font-size="11" font-weight="800">뿌리와 가느다란 뿌리털 (물·양분 흡수)</text>
+          </svg>`,
+        transpiration_leaf: `
+          <svg viewBox="0 0 420 125" width="100%" style="max-width:420px;height:auto;">
+            <ellipse cx="165" cy="62" rx="85" ry="36" fill="#bbf7d0" stroke="#15803d" stroke-width="2"/>
+            <line x1="80" y1="62" x2="250" y2="62" stroke="#15803d" stroke-width="2"/>
+            <ellipse cx="165" cy="74" rx="10" ry="5" fill="#065f46"/>
+            <path d="M 165 68 Q 165 30 185 16" fill="none" stroke="#0284c7" stroke-width="2.5" stroke-dasharray="4 3"/>
+            <text x="295" y="54" fill="#0369a1" font-size="12" font-weight="800">기공 → 수증기 배출</text>
+            <text x="295" y="74" fill="#334155" font-size="11">잎 온도 조절 · 물 상승</text>
+          </svg>`,
+        flower_structure: `
+          <svg viewBox="0 0 420 130" width="100%" style="max-width:420px;height:auto;">
+            <line x1="210" y1="26" x2="210" y2="96" stroke="#16a34a" stroke-width="5"/>
+            <ellipse cx="165" cy="54" rx="12" ry="6" transform="rotate(-25 165 54)" fill="#f59e0b"/>
+            <ellipse cx="255" cy="54" rx="12" ry="6" transform="rotate(25 255 54)" fill="#f59e0b"/>
+            <path d="M 110 85 Q 160 40 210 85 Q 260 40 310 85" fill="none" stroke="#ec4899" stroke-width="3"/>
+            <path d="M 165 92 Q 210 112 255 92" fill="none" stroke="#15803d" stroke-width="4"/>
+            <text x="210" y="122" text-anchor="middle" fill="#334155" font-size="11" font-weight="800">암술 · 수술(꽃가루) · 꽃잎 · 꽃받침</text>
+          </svg>`,
+        laser_tank_refraction: `
+          <svg viewBox="0 0 420 130" width="100%" style="max-width:420px;height:auto;">
+            <rect x="90" y="56" width="240" height="56" fill="#bae6fd" stroke="#0284c7" stroke-width="2"/>
+            <line x1="210" y1="14" x2="210" y2="118" stroke="#64748b" stroke-width="1.5" stroke-dasharray="4 4"/>
+            <line x1="135" y1="18" x2="210" y2="56" stroke="#ef4444" stroke-width="3"/>
+            <line x1="210" y1="56" x2="235" y2="108" stroke="#ef4444" stroke-width="3"/>
+            <text x="338" y="46" fill="#475569" font-size="11" font-weight="700">공기</text>
+            <text x="338" y="90" fill="#0369a1" font-size="11" font-weight="800">물 (꺾임)</text>
+          </svg>`,
+        water_refraction_examples: `
+          <svg viewBox="0 0 420 120" width="100%" style="max-width:420px;height:auto;">
+            <rect x="65" y="48" width="290" height="52" fill="#dbeafe" stroke="#2563eb" stroke-width="2"/>
+            <line x1="150" y1="24" x2="195" y2="88" stroke="#ef4444" stroke-width="4"/>
+            <ellipse cx="285" cy="76" rx="22" ry="10" fill="#f97316"/>
+            <text x="210" y="114" text-anchor="middle" fill="#1e3a8a" font-size="11" font-weight="800">빛의 굴절: 꺾임 · 얕아 보임 · 위치 차이</text>
+          </svg>`,
+        convex_vs_flat_glass: `
+          <svg viewBox="0 0 420 125" width="100%" style="max-width:420px;height:auto;">
+            <ellipse cx="120" cy="62" rx="12" ry="38" fill="#e0f2fe" stroke="#0284c7" stroke-width="2.5"/>
+            <line x1="50" y1="36" x2="120" y2="36" stroke="#ef4444" stroke-width="2"/>
+            <line x1="50" y1="62" x2="120" y2="62" stroke="#ef4444" stroke-width="2"/>
+            <line x1="50" y1="88" x2="120" y2="88" stroke="#ef4444" stroke-width="2"/>
+            <line x1="120" y1="36" x2="190" y2="62" stroke="#ef4444" stroke-width="2"/>
+            <line x1="120" y1="62" x2="190" y2="62" stroke="#ef4444" stroke-width="2"/>
+            <line x1="120" y1="88" x2="190" y2="62" stroke="#ef4444" stroke-width="2"/>
+            <rect x="285" y="24" width="10" height="76" fill="#e2e8f0" stroke="#475569" stroke-width="2"/>
+            <line x1="240" y1="42" x2="355" y2="42" stroke="#f59e0b" stroke-width="2"/>
+            <line x1="240" y1="82" x2="355" y2="82" stroke="#f59e0b" stroke-width="2"/>
+            <text x="120" y="116" text-anchor="middle" fill="#0369a1" font-size="11" font-weight="800">볼록 렌즈(모음)</text>
+            <text x="295" y="116" text-anchor="middle" fill="#475569" font-size="11" font-weight="800">평면 유리(직진)</text>
+          </svg>`,
+        electromagnet_poles: `
+          <svg viewBox="0 0 420 120" width="100%" style="max-width:420px;height:auto;">
+            <rect x="110" y="42" width="200" height="26" rx="4" fill="#94a3b8" stroke="#334155" stroke-width="2"/>
+            <path d="M135 38 L135 72 M160 38 L160 72 M185 38 L185 72 M210 38 L210 72 M235 38 L235 72 M260 38 L260 72 M285 38 L285 72" stroke="#b45309" stroke-width="3"/>
+            <text x="102" y="60" text-anchor="end" fill="#dc2626" font-size="14" font-weight="900">N</text>
+            <text x="318" y="60" text-anchor="start" fill="#2563eb" font-size="14" font-weight="900">S</text>
+            <text x="210" y="102" text-anchor="middle" fill="#334155" font-size="11" font-weight="800">전류 방향을 바꾸면 N극·S극이 반대로 바뀜</text>
+          </svg>`,
+        single_circuit: `
+          <svg viewBox="0 0 420 125" width="100%" style="max-width:420px;height:auto;">
+            <circle cx="210" cy="30" r="14" fill="#fef08a" stroke="#eab308" stroke-width="2"/>
+            <text x="210" y="34" text-anchor="middle" fill="#854d0e" font-size="10" font-weight="800">전구</text>
+            <rect x="175" y="84" width="70" height="24" rx="4" fill="#e2e8f0" stroke="#334155" stroke-width="2"/>
+            <text x="186" y="100" fill="#dc2626" font-size="12" font-weight="900">+</text>
+            <text x="230" y="100" fill="#2563eb" font-size="12" font-weight="900">-</text>
+            <path d="M 196 30 L 115 30 L 115 96 L 175 96 M 224 30 L 305 30 L 305 96 L 245 96" fill="none" stroke="#334155" stroke-width="2.5"/>
+          </svg>`,
+        parallel_bulb_circuit: `
+          <svg viewBox="0 0 420 130" width="100%" style="max-width:420px;height:auto;">
+            <circle cx="210" cy="28" r="12" fill="#fef08a" stroke="#eab308" stroke-width="2"/>
+            <circle cx="210" cy="64" r="12" fill="#fef08a" stroke="#eab308" stroke-width="2"/>
+            <rect x="175" y="92" width="70" height="22" rx="4" fill="#e2e8f0" stroke="#334155" stroke-width="2"/>
+            <path d="M 120 28 L 300 28 M 120 64 L 300 64 M 120 28 L 120 103 L 175 103 M 300 28 L 300 103 L 245 103" fill="none" stroke="#334155" stroke-width="2.2"/>
+            <text x="348" y="50" text-anchor="middle" fill="#0369a1" font-size="11" font-weight="800">병렬 연결</text>
+          </svg>`,
+        culmination_altitude: `
+          <svg viewBox="0 0 420 125" width="100%" style="max-width:420px;height:auto;">
+            <line x1="40" y1="98" x2="380" y2="98" stroke="#334155" stroke-width="3"/>
+            <path d="M 70 98 Q 210 10 350 98" fill="none" stroke="#f59e0b" stroke-width="2" stroke-dasharray="5 4"/>
+            <circle cx="210" cy="30" r="12" fill="#f59e0b"/>
+            <line x1="120" y1="98" x2="210" y2="30" stroke="#ea580c" stroke-width="2"/>
+            <text x="210" y="116" text-anchor="middle" fill="#334155" font-size="11" font-weight="800">남중: 태양이 정남쪽에서 가장 높이 뜬 순간</text>
+          </svg>`,
+        shadow_vs_altitude: `
+          <svg viewBox="0 0 420 120" width="100%" style="max-width:420px;height:auto;">
+            <line x1="30" y1="94" x2="390" y2="94" stroke="#334155" stroke-width="2.5"/>
+            <line x1="115" y1="54" x2="115" y2="94" stroke="#0f172a" stroke-width="3"/>
+            <line x1="115" y1="94" x2="185" y2="94" stroke="#64748b" stroke-width="4"/>
+            <text x="130" y="42" fill="#b45309" font-size="11" font-weight="800">아침(낮은 고도 → 긴 그림자)</text>
+            <line x1="300" y1="54" x2="300" y2="94" stroke="#0f172a" stroke-width="3"/>
+            <line x1="300" y1="94" x2="318" y2="94" stroke="#64748b" stroke-width="4"/>
+            <text x="300" y="28" text-anchor="middle" fill="#0369a1" font-size="11" font-weight="800">점심(높은 고도 → 짧은 그림자)</text>
+          </svg>`,
+        season_altitude_3: `
+          <svg viewBox="0 0 420 120" width="100%" style="max-width:420px;height:auto;">
+            <line x1="40" y1="96" x2="380" y2="96" stroke="#334155" stroke-width="2.5"/>
+            <path d="M 80 96 Q 210 18 340 96" fill="none" stroke="#dc2626" stroke-width="2"/>
+            <path d="M 80 96 Q 210 46 340 96" fill="none" stroke="#16a34a" stroke-width="2"/>
+            <path d="M 80 96 Q 210 74 340 96" fill="none" stroke="#2563eb" stroke-width="2"/>
+            <text x="210" y="16" text-anchor="middle" fill="#dc2626" font-size="11" font-weight="800">㉠ 여름(높음)</text>
+            <text x="210" y="44" text-anchor="middle" fill="#15803d" font-size="11" font-weight="800">㉡ 봄·가을(중간)</text>
+            <text x="210" y="72" text-anchor="middle" fill="#1d4ed8" font-size="11" font-weight="800">㉢ 겨울(낮음)</text>
+          </svg>`,
+        earth_tilt_orbit: `
+          <svg viewBox="0 0 420 125" width="100%" style="max-width:420px;height:auto;">
+            <circle cx="210" cy="62" r="22" fill="#f59e0b"/>
+            <text x="210" y="67" text-anchor="middle" fill="#fff" font-size="12" font-weight="800">태양</text>
+            <circle cx="85" cy="62" r="18" fill="#3b82f6"/>
+            <line x1="72" y1="38" x2="98" y2="86" stroke="#0f172a" stroke-width="2"/>
+            <text x="85" y="102" text-anchor="middle" fill="#1e3a8a" font-size="11" font-weight="800">(가) 북반구 여름</text>
+            <circle cx="335" cy="62" r="18" fill="#3b82f6"/>
+            <line x1="322" y1="38" x2="348" y2="86" stroke="#0f172a" stroke-width="2"/>
+            <text x="335" y="102" text-anchor="middle" fill="#1e3a8a" font-size="11" font-weight="800">(나) 북반구 겨울</text>
+          </svg>`,
+        candle_flame: `
+          <svg viewBox="0 0 420 125" width="100%" style="max-width:420px;height:auto;">
+            <rect x="192" y="64" width="36" height="46" rx="4" fill="#fffbeb" stroke="#cbd5e1" stroke-width="2"/>
+            <line x1="210" y1="54" x2="210" y2="64" stroke="#1e293b" stroke-width="3"/>
+            <path d="M 210 14 Q 226 36 210 54 Q 194 36 210 14 Z" fill="#f97316"/>
+            <text x="295" y="42" fill="#c2410c" font-size="11" font-weight="800">불꽃: 위가 더 밝고 뜨거움</text>
+            <text x="295" y="66" fill="#334155" font-size="11">심지 윗부분은 검게 변함</text>
+          </svg>`,
+        cobalt_chloride_candle: `
+          <svg viewBox="0 0 420 120" width="100%" style="max-width:420px;height:auto;">
+            <rect x="155" y="20" width="110" height="84" rx="8" fill="#f8fafc" stroke="#64748b" stroke-width="2"/>
+            <rect x="165" y="34" width="18" height="36" fill="#2563eb"/>
+            <rect x="198" y="66" width="24" height="34" fill="#fde68a" stroke="#d97706"/>
+            <path d="M 210 48 Q 218 58 210 66 Q 202 58 210 48 Z" fill="#ef4444"/>
+            <text x="330" y="54" text-anchor="middle" fill="#1d4ed8" font-size="11" font-weight="800">염화 코발트 종이</text>
+            <text x="330" y="74" text-anchor="middle" fill="#dc2626" font-size="11" font-weight="800">푸른색 → 붉은색</text>
+          </svg>`,
+        extinguishing_triangle: `
+          <svg viewBox="0 0 420 120" width="100%" style="max-width:420px;height:auto;">
+            <polygon points="210,16 115,98 305,98" fill="#fef2f2" stroke="#dc2626" stroke-width="2.5"/>
+            <text x="210" y="54" text-anchor="middle" fill="#991b1b" font-size="12" font-weight="800">연소의 3요소</text>
+            <text x="135" y="90" text-anchor="middle" fill="#b91c1c" font-size="11" font-weight="700">탈 물질</text>
+            <text x="210" y="90" text-anchor="middle" fill="#b91c1c" font-size="11" font-weight="700">산소</text>
+            <text x="285" y="90" text-anchor="middle" fill="#b91c1c" font-size="11" font-weight="700">발화점 이상 온도</text>
+          </svg>`,
+        bone_functions: `
+          <svg viewBox="0 0 420 115" width="100%" style="max-width:420px;height:auto;">
+            <rect x="25" y="24" width="115" height="66" rx="10" fill="#f8fafc" stroke="#475569" stroke-width="2"/>
+            <text x="82" y="52" text-anchor="middle" fill="#0f172a" font-size="12" font-weight="800">몸 지지 · 형태</text>
+            <text x="82" y="72" text-anchor="middle" fill="#475569" font-size="11">장기 보호(뇌·심장·폐)</text>
+            <rect x="152" y="24" width="115" height="66" rx="10" fill="#fef2f2" stroke="#dc2626" stroke-width="2"/>
+            <text x="209" y="52" text-anchor="middle" fill="#991b1b" font-size="12" font-weight="800">골수 혈액 생성</text>
+            <text x="209" y="72" text-anchor="middle" fill="#b91c1c" font-size="11">적혈구 · 백혈구</text>
+            <rect x="279" y="24" width="116" height="66" rx="10" fill="#ecfdf5" stroke="#059669" stroke-width="2"/>
+            <text x="337" y="52" text-anchor="middle" fill="#065f46" font-size="12" font-weight="800">근육과 연결</text>
+            <text x="337" y="72" text-anchor="middle" fill="#047857" font-size="11">뼈 자체는 길이 불변</text>
+          </svg>`,
+        respiratory_system: `
+          <svg viewBox="0 0 420 125" width="100%" style="max-width:420px;height:auto;">
+            <rect x="202" y="16" width="16" height="44" rx="4" fill="#cbd5e1" stroke="#334155" stroke-width="2"/>
+            <path d="M 210 60 L 165 78 M 210 60 L 255 78" stroke="#334155" stroke-width="3"/>
+            <ellipse cx="152" cy="86" rx="34" ry="26" fill="#fecdd3" stroke="#e11d48" stroke-width="2"/>
+            <ellipse cx="268" cy="86" rx="34" ry="26" fill="#fecdd3" stroke="#e11d48" stroke-width="2"/>
+            <text x="235" y="38" fill="#0f172a" font-size="11" font-weight="800">ㄱ: 기관</text>
+            <text x="152" y="88" text-anchor="middle" fill="#9f1239" font-size="11" font-weight="800">ㄴ: 기관지·폐</text>
+            <text x="268" y="88" text-anchor="middle" fill="#9f1239" font-size="11" font-weight="800">ㄷ: 폐</text>
+          </svg>`,
+        excretory_organs: `
+          <svg viewBox="0 0 420 120" width="100%" style="max-width:420px;height:auto;">
+            <ellipse cx="155" cy="44" rx="22" ry="14" fill="#fca5a5" stroke="#b91c1c" stroke-width="2"/>
+            <ellipse cx="265" cy="44" rx="22" ry="14" fill="#fca5a5" stroke="#b91c1c" stroke-width="2"/>
+            <path d="M 155 58 L 202 84 M 265 58 L 218 84" stroke="#eab308" stroke-width="3"/>
+            <circle cx="210" cy="92" r="14" fill="#fde047" stroke="#ca8a04" stroke-width="2"/>
+            <text x="155" y="48" text-anchor="middle" fill="#7f1d1d" font-size="10" font-weight="800">콩팥</text>
+            <text x="265" y="48" text-anchor="middle" fill="#7f1d1d" font-size="10" font-weight="800">콩팥</text>
+            <text x="210" y="96" text-anchor="middle" fill="#713f12" font-size="10" font-weight="800">방광</text>
+          </svg>`,
+        heart_pump: `
+          <svg viewBox="0 0 420 115" width="100%" style="max-width:420px;height:auto;">
+            <path d="M 210 96 C 145 56 155 18 188 18 C 201 18 207 26 210 32 C 213 26 219 18 232 18 C 265 18 275 56 210 96 Z" fill="#fb7185" stroke="#be123c" stroke-width="2.5"/>
+            <text x="315" y="48" text-anchor="middle" fill="#9f1239" font-size="11" font-weight="800">가슴 중앙 약간 왼쪽</text>
+            <text x="315" y="68" text-anchor="middle" fill="#334155" font-size="11">주먹 크기 · 혈액 펌프</text>
+          </svg>`,
+        photosynthesis_organisms: `
+          <svg viewBox="0 0 420 115" width="100%" style="max-width:420px;height:auto;">
+            <circle cx="70" cy="40" r="18" fill="#f59e0b"/>
+            <text x="70" y="44" text-anchor="middle" fill="#fff" font-size="10" font-weight="800">빛</text>
+            <rect x="135" y="24" width="265" height="68" rx="12" fill="#f0fdf4" stroke="#16a34a" stroke-width="2"/>
+            <text x="267" y="52" text-anchor="middle" fill="#166534" font-size="12" font-weight="800">광합성 생물: 벼, 감나무 등 식물</text>
+            <text x="267" y="74" text-anchor="middle" fill="#15803d" font-size="11">물 + 이산화탄소 → 포도당(양분) + 산소</text>
+          </svg>`,
+        energy_conversion_soccer: `
+          <svg viewBox="0 0 420 110" width="100%" style="max-width:420px;height:auto;">
+            <rect x="28" y="30" width="155" height="50" rx="10" fill="#fef3c7" stroke="#d97706" stroke-width="2"/>
+            <text x="105" y="60" text-anchor="middle" fill="#92400e" font-size="12" font-weight="800">음식물 화학 에너지</text>
+            <text x="210" y="60" text-anchor="middle" fill="#0066ff" font-size="18" font-weight="900">→</text>
+            <rect x="238" y="30" width="155" height="50" rx="10" fill="#dbeafe" stroke="#2563eb" stroke-width="2"/>
+            <text x="315" y="60" text-anchor="middle" fill="#1e40af" font-size="12" font-weight="800">몸의 운동 에너지</text>
+          </svg>`,
+        energy_saving_school: `
+          <svg viewBox="0 0 420 115" width="100%" style="max-width:420px;height:auto;">
+            <rect x="35" y="26" width="160" height="64" rx="10" fill="#fef2f2" stroke="#dc2626" stroke-width="2"/>
+            <text x="115" y="54" text-anchor="middle" fill="#991b1b" font-size="12" font-weight="800">개선 필요: 단창</text>
+            <text x="115" y="74" text-anchor="middle" fill="#b91c1c" font-size="11">열 손실 큼 → 이중창</text>
+            <rect x="225" y="26" width="160" height="64" rx="10" fill="#ecfdf5" stroke="#059669" stroke-width="2"/>
+            <text x="305" y="54" text-anchor="middle" fill="#065f46" font-size="12" font-weight="800">절약 실천</text>
+            <text x="305" y="74" text-anchor="middle" fill="#047857" font-size="11">단열재 · LED · 태양열</text>
+          </svg>`
+      };
+      return svgs[type] || `<div style="padding:20px;color:#64748b;">문항 참고 그림</div>`;
+    }
+
+    /* 오답노트 모달 */
+    function openWrongModal() {
+      renderWrongModal();
+      document.getElementById("wrongModal").classList.add("open");
+    }
+
+    function renderWrongModal() {
+      const body = document.getElementById("wrongListBody");
+      if (state.wrongWords.length === 0) {
+        body.innerHTML = `<p style="color:var(--muted);text-align:center;padding:20px 0;">아직 오답노트에 기록된 단어가 없습니다.</p>`;
+        return;
+      }
+
+      body.innerHTML = state.wrongWords.map(item => `
+        <div class="wrong-item">
+          <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;">
+            <div>
+              <span style="font-size:0.78rem;color:var(--muted);font-weight:700;">${escapeHtml(item.unitTitle)}</span>
+              <h4 style="margin:2px 0 4px;font-size:1.1rem;font-weight:900;">${escapeHtml(item.word)} <span style="color:var(--blue);font-size:0.9rem;">(${escapeHtml(item.english)})</span></h4>
+            </div>
+            <button type="button" class="btn-ghost" onclick="removeWrongWord('${escapeAttr(item.unitId)}', '${escapeAttr(item.word)}')">삭제</button>
+          </div>
+          ${item.hanja ? `<p style="margin:2px 0;font-size:0.86rem;color:#334155;">한자: ${escapeHtml(item.hanja)}</p>` : ""}
+          <p style="margin:2px 0 0;font-size:0.92rem;">뜻: ${escapeHtml(item.meaning)}</p>
+        </div>
+      `).join("");
+    }
+
+    function closeModal(id) {
+      document.getElementById(id).classList.remove("open");
+    }
+
+    function closeModalOnBackdrop(e, id) {
+      if (e.target.id === id) closeModal(id);
+    }
+
+    function renderAll() {
+      const unit = UNITS[state.unitIndex];
+      const panel = document.getElementById("mainPanel");
+      renderUnitHeader();
+      updateBadges();
+      renderBottomBar();
+
+      if (state.step === 1) renderStep1(panel, unit);
+      else if (state.step === 2) renderStep2(panel, unit);
+      else if (state.step === 3) renderStep3(panel, unit);
+      else renderStep4(panel, unit);
+    }
+
+    function escapeHtml(str) {
+      return String(str || "")
+        .replace(/&/g, "&amp;")
+        .replace(/</g, "&lt;")
+        .replace(/>/g, "&gt;")
+        .replace(/"/g, "&quot;");
+    }
+
+    function escapeAttr(str) {
+      return String(str || "")
+        .replace(/\\/g, "\\\\")
+        .replace(/'/g, "\\'")
+        .replace(/"/g, "&quot;");
+    }
+
+    function escapeRegex(str) {
+      return String(str || "").replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
+    }
+
+    loadState();
+    applyFilters();
+    renderAll();
+  </script>
+</body>
+</html>
