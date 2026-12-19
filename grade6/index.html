@@ -1,0 +1,1208 @@
+<!DOCTYPE html>
+<html lang="ko" data-wide>
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<meta name="description" content="초등 6학년 한 문장 요약 문해력 학습 — 10일 지문, 중심 낱말, 추론·확인 문제, 한 문장 요약, 한자 어휘 카드">
+<meta name="theme-color" content="#FFFBF7" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#15141A" media="(prefers-color-scheme: dark)">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<meta name="apple-mobile-web-app-title" content="초6 한 문장 요약 문해력">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ctext y='.9em' font-size='90'%3E📝%3C/text%3E%3C/svg%3E">
+<title>초6 한 문장 요약 문해력</title>
+<style>
+/*
+  Design style: Cute Pastel Neo-Brutalism + Bento Grid
+  - Soft lavender/peach/mint pastel blocks with crisp 2.5px ink borders & offset shadows
+  - Friendly Jua display font + clean Pretendard reading font
+  - Clickable vocabulary words -> Cute Word Card Popup with Hanja breakdown & meaning
+*/
+:root {
+  --ground: #FFFBF7;
+  --surface: #FFFFFF;
+  --surface-tonal: #E4D9FF;
+  --on-tonal: #141414;
+  --accent-peach: #FFD6BA;
+  --accent-mint: #B8F2D6;
+  --fill: #F6F1EC;
+  --ink: #1A1A1A;
+  --quiet: #52525B;
+  --faint: #8E8E93;
+  --primary: #7C3AED;
+  --on-primary: #FFFFFF;
+  --sage-bg: #D1FAE5;
+  --sage-fg: #065F46;
+  --err-bg: #FEE2E2;
+  --err-fg: #B91C1C;
+  --elev-1: 3px 3px 0 var(--ink);
+  --elev-2: 4px 4px 0 var(--ink);
+  --elev-modal: 6px 6px 0 var(--ink);
+}
+@media (prefers-color-scheme: dark) {
+  :root {
+    --ground: #15141A;
+    --surface: #1F1E28;
+    --surface-tonal: #6D4AFF;
+    --on-tonal: #FFFFFF;
+    --accent-peach: #B4533C;
+    --accent-mint: #1D7A56;
+    --fill: #2B2936;
+    --ink: #F4F4F5;
+    --quiet: #B8B8C2;
+    --faint: #7E7E8A;
+    --primary: #A78BFA;
+    --on-primary: #14141A;
+    --sage-bg: rgba(52, 211, 153, 0.18);
+    --sage-fg: #6EE7B7;
+    --err-bg: rgba(248, 113, 113, 0.18);
+    --err-fg: #FCA5A5;
+    --elev-1: 3px 3px 0 #000000;
+    --elev-2: 4px 4px 0 #000000;
+    --elev-modal: 6px 6px 0 #000000;
+  }
+}
+* { box-sizing: border-box; }
+body {
+  margin: 0;
+  background: var(--ground);
+  color: var(--ink);
+  font-family: Pretendard, system-ui, -apple-system, sans-serif;
+  font-variant-numeric: tabular-nums;
+  word-break: keep-all;
+  overflow-wrap: break-word;
+  -webkit-tap-highlight-color: transparent;
+}
+.wrap {
+  max-width: 820px;
+  margin: 0 auto;
+  padding: 16px 16px calc(36px + env(safe-area-inset-bottom));
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+/* Bento Grid Hero */
+.bento-hero {
+  display: grid;
+  grid-template-columns: 1.5fr 1fr 1fr;
+  gap: 12px;
+}
+@media (max-width: 600px) {
+  .bento-hero {
+    grid-template-columns: 1fr 1fr;
+  }
+  .bento-main { grid-column: 1 / -1; }
+}
+.m-card {
+  background: var(--surface);
+  border: 2.5px solid var(--ink);
+  border-radius: 18px;
+  box-shadow: var(--elev-2);
+  padding: 18px;
+}
+.bento-main {
+  background: var(--surface-tonal);
+  color: var(--on-tonal);
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 12px;
+}
+.bento-tile-peach {
+  background: var(--accent-peach);
+  color: #141414;
+}
+.bento-tile-mint {
+  background: var(--accent-mint);
+  color: #141414;
+}
+@media (prefers-color-scheme: dark) {
+  .bento-tile-peach, .bento-tile-mint { color: #F4F4F5; }
+}
+.title-row {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+.hero-pic {
+  width: 34px;
+  height: 34px;
+  object-fit: contain;
+  flex-shrink: 0;
+}
+.bento-title {
+  font-family: Jua, Pretendard, sans-serif;
+  font-size: 20px;
+  line-height: 1.25;
+}
+.bento-sub {
+  font-size: 13px;
+  opacity: 0.8;
+  margin-top: 2px;
+}
+.hero-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  min-height: 44px;
+  padding: 0 14px;
+  border-radius: 12px;
+  border: 2px solid var(--ink);
+  background: #FFFFFF;
+  color: #141414;
+  font-size: 13px;
+  font-weight: 700;
+  text-decoration: none;
+  align-self: flex-start;
+  box-shadow: 2px 2px 0 var(--ink);
+  transition: transform 100ms ease-out;
+}
+.hero-btn:active { transform: translate(2px, 2px); box-shadow: none; }
+.hero-emoji {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 28px;
+  line-height: 1;
+}
+.hero-note {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  min-height: 40px;
+  padding: 8px 12px;
+  border-radius: 12px;
+  border: 2px dashed var(--ink);
+  background: var(--fill);
+  color: var(--quiet);
+  font-size: 12.5px;
+  font-weight: 600;
+  line-height: 1.4;
+  align-self: flex-start;
+  text-align: left;
+}
+
+.bento-tile {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 8px;
+}
+.tile-label {
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--quiet);
+}
+.tile-num {
+  font-size: 28px;
+  font-weight: 800;
+  line-height: 1;
+  letter-spacing: -0.02em;
+}
+.bar-track {
+  height: 6px;
+  border-radius: 999px;
+  background: var(--fill);
+  overflow: hidden;
+}
+.bar-fill {
+  height: 100%;
+  border-radius: 999px;
+  background: var(--primary);
+  width: 0%;
+  transition: width 180ms ease-out;
+}
+
+/* Day chips */
+.days-scroll {
+  display: flex;
+  gap: 8px;
+  overflow-x: auto;
+  padding: 2px 2px 4px;
+  scrollbar-width: none;
+  min-width: 0;
+}
+.days-scroll::-webkit-scrollbar { display: none; }
+.day-chip {
+  appearance: none;
+  border: 2px solid var(--ink);
+  background: var(--surface);
+  color: var(--ink);
+  border-radius: 12px;
+  min-height: 44px;
+  padding: 0 15px;
+  font-family: inherit;
+  font-size: 14px;
+  font-weight: 700;
+  white-space: nowrap;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  flex-shrink: 0;
+  box-shadow: var(--elev-1);
+  transition: transform 100ms ease-out;
+}
+.day-chip:active { transform: translate(2px, 2px); box-shadow: none; }
+.day-chip.active {
+  background: var(--ink);
+  color: var(--surface);
+}
+.dot-done {
+  width: 7px;
+  height: 7px;
+  border-radius: 999px;
+  background: #10B981;
+}
+
+/* Bento 2-column body on wide */
+@media (min-width: 700px) {
+  .lesson-bento {
+    display: grid;
+    grid-template-columns: 1.15fr 1fr;
+    gap: 14px;
+    align-items: start;
+  }
+  .col { min-width: 0; display: flex; flex-direction: column; gap: 14px; }
+}
+@media (max-width: 699px) {
+  .lesson-bento, .col { display: flex; flex-direction: column; gap: 14px; }
+}
+
+.card-gap {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+.lesson-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+.tag {
+  display: inline-flex;
+  align-items: center;
+  padding: 4px 10px;
+  border-radius: 999px;
+  font-size: 12px;
+  font-weight: 600;
+  background: var(--fill);
+  color: var(--quiet);
+}
+.tag-done { background: var(--sage-bg); color: var(--sage-fg); }
+
+.lesson-title {
+  font-family: Jua, Pretendard, sans-serif;
+  font-size: 22px;
+  line-height: 1.35;
+  margin: 0;
+  text-wrap: balance;
+}
+.vocab-tip {
+  font-size: 13px;
+  color: var(--on-tonal);
+  background: var(--surface-tonal);
+  border: 2px solid var(--ink);
+  padding: 9px 12px;
+  border-radius: 12px;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  font-weight: 600;
+}
+.passage {
+  font-family: Pretendard, system-ui, sans-serif;
+  font-size: 16px;
+  line-height: 1.85;
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+.passage p { margin: 0; }
+
+/* Clickable vocab word */
+.vocab-word {
+  appearance: none;
+  border: none;
+  border-bottom: 2px solid var(--primary);
+  background: var(--surface-tonal);
+  color: var(--on-tonal);
+  font-family: inherit;
+  font-size: inherit;
+  font-weight: 600;
+  padding: 1px 5px;
+  margin: 0 1px;
+  border-radius: 6px;
+  cursor: pointer;
+  display: inline;
+  line-height: 1.3;
+  transition: transform 100ms ease-out;
+}
+.vocab-word:active { transform: scale(.96); }
+.vocab-word.learned {
+  background: var(--sage-bg);
+  color: var(--sage-fg);
+  border-bottom-color: var(--sage-fg);
+}
+
+.step-title {
+  font-size: 15px;
+  font-weight: 700;
+  margin: 0;
+}
+.step-sub {
+  font-size: 13px;
+  color: var(--quiet);
+  line-height: 1.45;
+}
+
+.kw-grid {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+.kw-btn {
+  appearance: none;
+  border: none;
+  min-height: 44px;
+  padding: 0 15px;
+  border-radius: 12px;
+  background: var(--fill);
+  color: var(--ink);
+  font-family: inherit;
+  font-size: 14px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: transform 120ms ease-out;
+}
+.kw-btn:active { transform: scale(.97); }
+.kw-btn.correct { background: var(--sage-bg); color: var(--sage-fg); }
+.kw-btn.wrong { background: var(--err-bg); color: var(--err-fg); }
+
+.q-stem {
+  font-size: 15px;
+  font-weight: 700;
+  line-height: 1.45;
+}
+.opt-list {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+.opt-btn {
+  appearance: none;
+  border: none;
+  width: 100%;
+  text-align: left;
+  min-height: 48px;
+  padding: 12px 14px;
+  border-radius: 14px;
+  background: var(--fill);
+  color: var(--ink);
+  font-family: inherit;
+  font-size: 14px;
+  line-height: 1.45;
+  cursor: pointer;
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+  transition: transform 120ms ease-out;
+}
+.opt-btn:active { transform: scale(.98); }
+.opt-num { font-weight: 700; color: var(--quiet); flex-shrink: 0; }
+.opt-btn.picked-right { background: var(--sage-bg); color: var(--sage-fg); font-weight: 600; }
+.opt-btn.picked-right .opt-num { color: var(--sage-fg); }
+.opt-btn.picked-wrong { background: var(--err-bg); color: var(--err-fg); }
+.opt-btn.picked-wrong .opt-num { color: var(--err-fg); }
+
+.explain-box {
+  padding: 12px 14px;
+  border-radius: 12px;
+  background: var(--fill);
+  font-size: 14px;
+  line-height: 1.55;
+}
+.hint-pill {
+  padding: 10px 12px;
+  border-radius: 12px;
+  background: var(--surface-tonal);
+  color: var(--on-tonal);
+  font-size: 13px;
+  line-height: 1.45;
+}
+
+.textarea {
+  appearance: none;
+  width: 100%;
+  min-height: 92px;
+  padding: 12px 14px;
+  border-radius: 14px;
+  border: none;
+  background: var(--fill);
+  color: var(--ink);
+  font-family: inherit;
+  font-size: 15px;
+  line-height: 1.55;
+  resize: vertical;
+  outline: none;
+}
+.textarea::placeholder { color: var(--faint); }
+.textarea:focus { box-shadow: 0 0 0 2px var(--primary); }
+
+.btn-row {
+  display: flex;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+.btn-primary {
+  appearance: none;
+  border: none;
+  flex: 1;
+  min-height: 48px;
+  padding: 0 18px;
+  border-radius: 999px;
+  background: var(--primary);
+  color: var(--on-primary);
+  font-family: inherit;
+  font-size: 15px;
+  font-weight: 600;
+  cursor: pointer;
+  box-shadow: var(--elev-1);
+  transition: transform 120ms ease-out;
+}
+.btn-primary:active { transform: scale(.97); }
+.btn-secondary {
+  appearance: none;
+  border: none;
+  min-height: 48px;
+  padding: 0 16px;
+  border-radius: 999px;
+  background: var(--fill);
+  color: var(--ink);
+  font-family: inherit;
+  font-size: 14px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: transform 120ms ease-out;
+}
+.btn-secondary:active { transform: scale(.97); }
+
+/* Elevated Word Card Popup */
+.modal-backdrop {
+  position: fixed;
+  inset: 0;
+  background: rgba(17, 24, 39, 0.45);
+  display: none;
+  align-items: flex-end;
+  justify-content: center;
+  padding: 16px 16px calc(20px + env(safe-area-inset-bottom));
+  z-index: 100;
+}
+.modal-backdrop.open { display: flex; }
+@media (min-width: 600px) {
+  .modal-backdrop { align-items: center; }
+}
+.word-modal {
+  width: 100%;
+  max-width: 460px;
+  background: var(--surface);
+  border: 3px solid var(--ink);
+  border-radius: 24px;
+  box-shadow: var(--elev-modal);
+  padding: 22px;
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  animation: popIn 150ms ease-out;
+}
+@keyframes popIn {
+  from { transform: translateY(14px); opacity: 0; }
+  to { transform: translateY(0); opacity: 1; }
+}
+.wm-head {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 12px;
+}
+.wm-word {
+  font-family: Jua, Pretendard, serif;
+  font-size: 26px;
+  line-height: 1.2;
+}
+.wm-hanja {
+  display: inline-block;
+  margin-top: 6px;
+  padding: 4px 10px;
+  border-radius: 999px;
+  background: var(--surface-tonal);
+  color: var(--on-tonal);
+  font-size: 14px;
+  font-weight: 700;
+}
+.wm-close {
+  appearance: none;
+  border: none;
+  background: var(--fill);
+  color: var(--ink);
+  width: 44px;
+  height: 44px;
+  border-radius: 999px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  flex-shrink: 0;
+}
+.wm-hanja-detail {
+  background: var(--fill);
+  border-radius: 14px;
+  padding: 11px 14px;
+  font-size: 14px;
+  font-weight: 600;
+  line-height: 1.5;
+}
+.wm-meaning {
+  font-size: 15px;
+  line-height: 1.65;
+}
+.wm-example {
+  font-size: 14px;
+  color: var(--quiet);
+  line-height: 1.5;
+  padding-left: 10px;
+  border-left: 3px solid var(--primary);
+}
+.glyph { width: 18px; height: 18px; flex-shrink: 0; }
+</style>
+</head>
+<body>
+<svg xmlns="http://www.w3.org/2000/svg" style="display:none" aria-hidden="true" focusable="false">
+  <symbol id="glyph-plus" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/></symbol>
+  <symbol id="glyph-x" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/></symbol>
+  <symbol id="glyph-book" viewBox="0 0 24 24"><path d="M4 5.5A2.5 2.5 0 0 1 6.5 3H20v15H6.5A2.5 2.5 0 0 0 4 20.5zM4 20.5A2.5 2.5 0 0 1 6.5 18H20v3H6.5A2.5 2.5 0 0 1 4 20.5z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></symbol>
+</svg>
+<div class="wrap">
+  <!-- Bento Grid Hero -->
+  <section class="bento-hero">
+    <div class="m-card bento-main">
+      <div class="title-row">
+        <span class="hero-pic hero-emoji" aria-hidden="true">📖</span>
+        <div>
+          <div class="bento-title">초6 한 문장 요약 문해력</div>
+          <div class="bento-sub">지문 속 단어 누르면 한자 뜻풀이 카드가 열려요</div>
+        </div>
+      </div>
+      <div class="hero-note">10일차 지문까지 준비돼 있어요 · 새 지문은 피클에게 부탁해요</div>
+    </div>
+
+    <div class="m-card bento-tile bento-tile-peach">
+      <div class="tile-label" style="color:inherit;opacity:0.8;">학습 진도</div>
+      <div>
+        <span class="tile-num" id="doneCount">0</span><span style="font-size:14px;opacity:0.8;"> / 10일</span>
+      </div>
+      <div class="bar-track"><div class="bar-fill" id="doneBar"></div></div>
+    </div>
+
+    <div class="m-card bento-tile bento-tile-mint">
+      <div class="tile-label" style="color:inherit;opacity:0.8;">익힌 한자 어휘</div>
+      <div class="tile-num" id="vocabCount">0</div>
+      <div style="font-size:12px;opacity:0.8;">총 30어휘 중</div>
+    </div>
+  </section>
+
+  <div class="days-scroll" id="dayChips"></div>
+
+  <div id="lessonArea"></div>
+</div>
+
+<!-- Elevated Word Card Popup -->
+<div class="modal-backdrop" id="wordModalBackdrop" role="dialog" aria-modal="true" aria-labelledby="wmWord">
+  <div class="word-modal">
+    <div class="wm-head">
+      <div>
+        <div class="wm-word" id="wmWord"></div>
+        <div class="wm-hanja" id="wmHanja"></div>
+      </div>
+      <button type="button" class="wm-close" id="wmCloseBtn" aria-label="닫기">
+        <svg class="glyph" aria-hidden="true"><use href="#glyph-x"></use></svg>
+      </button>
+    </div>
+    <div class="wm-hanja-detail" id="wmHanjaDetail"></div>
+    <div class="wm-meaning" id="wmMeaning"></div>
+    <div class="wm-example" id="wmExample"></div>
+    <button type="button" class="btn-primary" id="wmLearnBtn"></button>
+  </div>
+</div>
+
+<script>
+const VOCAB = {
+  "민주주의": { hanja: "民主主義", detail: "民(백성 민) + 主(주인 주) + 主(주인 주) + 義(옳을 의)", meaning: "나라의 주인이 국민이며, 국민이 스스로 대표를 뽑아 나라를 다스리는 정치 제도예요.", example: "민주주의 사회에서는 시민의 참여가 중요해요." },
+  "감시": { hanja: "監視", detail: "監(볼 감) + 視(볼 시)", meaning: "잘못된 일이 일어나지 않도록 주의 깊게 살펴보는 거예요.", example: "언론은 권력이 약속을 지키는지 감시해요." },
+  "편향": { hanja: "偏向", detail: "偏(치우칠 편) + 向(향할 향)", meaning: "공정하지 못하고 어느 한쪽으로 치우쳐 있는 상태예요.", example: "편향된 정보만 보면 판단이 흐려질 수 있어요." },
+  "남중 고도": { hanja: "南中高度", detail: "南(남녘 남) + 中(가운데 중) + 高(높을 고) + 度(법도 도)", meaning: "태양이 정남쪽 하늘에 왔을 때 지평선과 이루는 가장 높은 각도예요.", example: "여름에는 태양의 남중 고도가 높아요." },
+  "자전축": { hanja: "自轉軸", detail: "自(스스로 자) + 轉(구를 전) + 軸(굴대 축)", meaning: "지구가 스스로 돌 때 중심이 되는 가상의 직선이에요.", example: "지구의 자전축은 약 23.5도 기울어져 있어요." },
+  "공전": { hanja: "公轉", detail: "公(공변될 공) + 轉(구를 전)", meaning: "지구가 태양의 둘레를 1년에 한 바퀴씩 도는 움직임이에요.", example: "지구의 공전과 자전축 기울기로 계절이 바뀌어요." },
+  "수요": { hanja: "需要", detail: "需(구할 수) + 要(요구할 요)", meaning: "시장에서 어떤 물건이나 서비스를 사려고 하는 욕구와 힘이에요.", example: "비가 오면 우산에 대한 수요가 늘어나요." },
+  "공급": { hanja: "供給", detail: "供(이바지할 공) + 給(줄 급)", meaning: "시장에서 물건이나 서비스를 팔려고 내놓는 양이에요.", example: "수확량이 늘면 과일 공급이 많아져요." },
+  "균형": { hanja: "均衡", detail: "均(고를 균) + 衡(저울 형)", meaning: "어느 한쪽으로 기울지 않고 고르게 맞은 상태예요.", example: "수요와 공급이 균형을 이루는 곳에서 가격이 정해져요." },
+  "방대": { hanja: "尨大", detail: "尨(클 방) + 大(큰 대)", meaning: "양이나 규모가 매우 크고 넓음을 뜻해요.", example: "인공지능은 방대한 자료를 빠르게 분석해요." },
+  "편견": { hanja: "偏見", detail: "偏(치우칠 편) + 見(볼 견)", meaning: "공정하지 못하고 한쪽으로 치우친 생각이나 견해예요.", example: "자료에 편견이 있으면 결과도 공정하지 않아요." },
+  "존엄성": { hanja: "尊嚴性", detail: "尊(높일 존) + 嚴(엄할 엄) + 性(성품 성)", meaning: "사람이라면 누구나 마땅히 존중받아야 할 귀한 가치예요.", example: "모든 기술은 인간의 존엄성을 해치지 않아야 해요." },
+  "과장": { hanja: "誇張", detail: "誇(자랑할 과) + 張(베풀 장)", meaning: "실제보다 훨씬 크게 부풀려 나타내는 거예요.", example: "광고에는 과장된 표현이 없는지 살펴보아야 해요." },
+  "출처": { hanja: "出處", detail: "出(날 출) + 處(곳 처)", meaning: "글이나 정보, 말 등이 어디에서 나왔는지 알 수 있는 곳이에요.", example: "기사나 통계를 볼 때는 출처를 먼저 확인해요." },
+  "합리적": { hanja: "合理的", detail: "合(합할 합) + 理(이치 리) + 的(과녁 적)", meaning: "이치에 맞고 근거가 뚜렷하여 수긍할 수 있는 성질이에요.", example: "비판적으로 읽어야 합리적인 선택을 할 수 있어요." },
+  "산성": { hanja: "酸性", detail: "酸(실 산) + 性(성질 성)", meaning: "신맛이 나며 푸른 리트머스 종이를 붉게 바꾸는 성질이에요.", example: "레몬즙과 식초는 대표적인 산성 용액이에요." },
+  "염기성": { hanja: "鹽基性", detail: "鹽(소금 염) + 基(터 기) + 性(성질 성)", meaning: "미끈거리고 붉은 리트머스 종이를 푸르게 바꾸는 성질이에요.", example: "비눗물이나 유리 세정제는 염기성 용액이에요." },
+  "지시약": { hanja: "指示藥", detail: "指(가리킬 지) + 示(보일 시) + 藥(약 약)", meaning: "용액의 성질에 따라 색깔이 변해 산성·염기성을 알려 주는 약품이에요.", example: "붉은 양배추 즙도 자연 지시약으로 쓸 수 있어요." },
+  "인권": { hanja: "人權", detail: "人(사람 인) + 權(권세 권)", meaning: "사람이 태어나면서부터 당연히 가지는 자유와 권리예요.", example: "법은 모든 사람의 인권을 지키기 위해 있어요." },
+  "침해": { hanja: "侵害", detail: "侵(침노할 침) + 害(해칠 해)", meaning: "남의 권리나 이익을 침범하여 해를 입히는 거예요.", example: "약한 사람의 권리가 침해되지 않도록 보호해야 해요." },
+  "임금": { hanja: "賃金", detail: "賃(품삯 임) + 金(쇠 금)", meaning: "일을 한 대가로 받는 돈이나 급여를 뜻해요.", example: "근로 기준법은 정당한 임금을 받도록 지켜 줘요." },
+  "연소": { hanja: "燃燒", detail: "燃(탈 연) + 燒(사를 소)", meaning: "물질이 산소와 빠르게 결합해 빛과 열을 내며 타는 현상이에요.", example: "연소가 일어나려면 세 가지 조건이 필요해요." },
+  "발화점": { hanja: "發火點", detail: "發(필 발) + 火(불 화) + 點(점 점)", meaning: "탈 물질에 불이 붙기 시작하는 가장 낮은 온도예요.", example: "물을 뿌리면 온도를 발화점 아래로 낮출 수 있어요." },
+  "소화": { hanja: "消火", detail: "消(끌 소) + 火(불 화)", meaning: "타고 있는 불을 끄는 것을 말해요.", example: "산소를 차단하는 것도 중요한 소화 방법이에요." },
+  "해양": { hanja: "海洋", detail: "海(바다 해) + 洋(큰 바다 양)", meaning: "지구 표면을 덮고 있는 넓고 큰 바다예요.", example: "플라스틱 쓰레기가 해양 생물을 위협해요." },
+  "위협": { hanja: "威脅", detail: "威(위엄 위) + 脅(으를 협)", meaning: "해치거나 위험에 빠뜨려 두려움을 주는 거예요.", example: "환경 오염은 인류의 미래를 위협해요." },
+  "습관": { hanja: "習慣", detail: "習(익힐 습) + 慣(익숙할 관)", meaning: "오랫동안 되풀이하여 몸에 익은 행동 방식이에요.", example: "다회용 컵을 쓰는 작은 습관이 지구를 지켜요." },
+  "배경": { hanja: "背景", detail: "背(등 배) + 景(볕 경)", meaning: "어떤 일이나 작품이 나오게 된 앞뒤의 상황과 환경이에요.", example: "시대 배경을 알면 시의 뜻을 더 잘 이해해요." },
+  "화자": { hanja: "話者", detail: "話(말씀 화) + 者(사람 자)", meaning: "시나 이야기 속에서 말을 건네는 가상의 인물이에요.", example: "시 「길」의 화자는 돌담을 따라 걸어가요." },
+  "성찰": { hanja: "省察", detail: "省(살필 성) + 察(살필 찰)", meaning: "자신의 마음과 행동을 깊이 돌이켜 살피는 거예요.", example: "윤동주 시인은 시를 통해 끊임없이 자기 성찰을 했어요." }
+};
+
+const LESSONS = [
+  {
+    day: 1, subject: "사회", title: "민주주의에서 미디어의 역할",
+    paragraphs: [
+      "[[민주주의]] 사회에서는 시민들이 선거에 참여하고 사회 문제에 대해 올바른 결정을 내려야 합니다. 그런데 시민 혼자서 나라 안팎의 모든 일을 직접 보고 듣기란 어렵습니다. 이때 신문, 방송, 인터넷 뉴스 같은 미디어가 사회의 소식을 빠르고 정확하게 전달하는 다리 역할을 합니다.",
+      "또한 미디어는 정부나 기업이 법과 약속을 잘 지키는지 [[감시]]하고, 잘못된 점이 있으면 비판하여 바로잡도록 돕습니다. 반대로 미디어가 [[편향]]된 정보나 가짜 뉴스를 퍼뜨리면 시민의 판단이 흐려질 수 있으므로, 시민 역시 여러 출처를 비교하며 비판적으로 읽는 태도가 필요합니다."
+    ],
+    kwQuestion: "이 글의 중심 낱말 2개를 골라 보세요.",
+    keywords: ["미디어", "인터넷", "감시와 비판", "선거일"],
+    correctKws: [0, 2],
+    kwExplain: "미디어는 소식을 전달할 뿐 아니라 권력을 감시·비판하며, 시민은 이를 비판적으로 읽어야 합니다.",
+    quiz: {
+      stem: "이 글의 내용으로 보아, 미디어가 제 역할을 다하지 못할 때 나타날 수 있는 문제로 가장 알맞은 것은?",
+      options: [
+        "시민들이 사회 문제를 객관적으로 판단하기 어려워진다.",
+        "모든 시민이 직접 국회에 들어가 회의를 하게 된다.",
+        "신문과 방송이 사라져 인터넷만 남는다.",
+        "선거가 1년에 열 번 이상 열리게 된다."
+      ],
+      answer: 0,
+      explain: "미디어가 편향되거나 잘못된 정보를 전하면 시민이 올바른 판단을 내리기 어려워집니다."
+    },
+    sumHint: "요약 틀: 미디어는 (무슨 역할을 하며), 시민은 (어떤 태도를 가져야 하는지) 한 문장으로 묶어 보세요.",
+    sumExample: "미디어는 사회 소식을 전하고 권력을 감시하는 역할을 하므로, 시민은 미디어를 비판적으로 읽으며 올바르게 판단해야 한다."
+  },
+  {
+    day: 2, subject: "과학", title: "태양의 고도와 계절이 바뀌는 까닭",
+    paragraphs: [
+      "여름 한낮에는 태양이 머리 위 높이에 떠 있어 그림자가 짧고 날씨가 몹시 덥습니다. 반면 겨울에는 같은 시각에도 태양이 낮게 떠 있어 그림자가 길어지고 기온이 내려갑니다.",
+      "계절에 따라 태양의 [[남중 고도]]가 달라지는 이유는 지구가 [[자전축]]이 약 23.5도 기울어진 채 태양 주위를 [[공전]]하기 때문입니다. 태양의 고도가 높을수록 같은 넓이의 땅에 모이는 태양 에너지의 양이 많아져 기온이 올라가고, 낮을수록 에너지가 넓게 퍼져 기온이 낮아집니다."
+    ],
+    kwQuestion: "글의 핵심 개념이 되는 낱말 2개를 골라 보세요.",
+    keywords: ["자전축 기울기", "그림자 놀이", "태양 에너지", "구름"],
+    correctKws: [0, 2],
+    kwExplain: "지구의 자전축 기울기와 공전 때문에 태양의 고도가 달라지고, 이에 따라 지표면에 닿는 태양 에너지의 양이 변해 계절이 생깁니다.",
+    quiz: {
+      stem: "만약 지구의 자전축이 기울어지지 않고 똑바로 선 채 공전한다면 어떤 일이 벌어질까요?",
+      options: [
+        "일 년 내내 태양의 남중 고도가 변하지 않아 뚜렷한 계절 변화가 사라진다.",
+        "여름이 지금보다 두 배 더 더워진다.",
+        "낮과 밤이 사라지고 계속 낮만 이어진다.",
+        "지구의 공전 속도가 갑자기 빨라진다."
+      ],
+      answer: 0,
+      explain: "계절 변화의 근본 원인이 자전축 기울기이므로, 기울기가 없다면 태양 고도 변화와 계절 변화가 거의 없어집니다."
+    },
+    sumHint: "요약 틀: (무엇 때문에) 태양의 고도가 달라지고, 그 결과 (무엇이 어떻게 변하는지) 정리해 보세요.",
+    sumExample: "지구의 자전축이 기울어진 채 공전하면서 태양의 고도와 지표면의 태양 에너지 양이 달라져 계절의 변화가 나타난다."
+  },
+  {
+    day: 3, subject: "사회", title: "시장에서 물건의 가격이 정해지는 원리",
+    paragraphs: [
+      "비 오는 날에는 갑자기 우산을 사려는 사람이 많아져 우산 값이 평소보다 비싸지기도 합니다. 반대로 여름이 지나 선풍기를 찾는 사람이 줄어들면 가게에서는 값을 내려서라도 팔려고 합니다.",
+      "이처럼 시장에서 물건의 가격은 사려는 사람의 힘([[수요]])과 팔려는 물건의 양([[공급]])이 만나 [[균형]]을 이루는 곳에서 결정됩니다. 사고 싶은 사람이 많고 물건이 귀하면 가격이 오르고, 물건이 넘쳐나고 찾는 사람이 적으면 가격은 내려갑니다."
+    ],
+    kwQuestion: "이 글의 중심 낱말 2개를 골라 보세요.",
+    keywords: ["수요와 공급", "우산", "가격 결정", "백화점"],
+    correctKws: [0, 2],
+    kwExplain: "시장의 가격은 사려는 수요와 팔려는 공급의 관계에 따라 결정됩니다.",
+    quiz: {
+      stem: "올해 맑고 따뜻한 날씨가 이어져 딸기 수확량이 예년보다 두 배로 크게 늘었다면, 시장에서 딸기 가격은 어떻게 될 가능성이 클까요?",
+      options: [
+        "공급이 늘어나 가격이 내려간다.",
+        "공급이 늘어나 가격이 오른다.",
+        "수요가 사라져 딸기가 모두 버려진다.",
+        "가격은 언제나 일정하므로 변하지 않는다."
+      ],
+      answer: 0,
+      explain: "팔려는 물건(공급)이 평소보다 많아지면 가격이 내려가는 방향으로 균형이 맞춰집니다."
+    },
+    sumHint: "요약 틀: 시장에서 물건의 가격은 (어떤 두 가지의 관계에 따라) 결정되는지 한 문장으로 써 보세요.",
+    sumExample: "시장에서 물건의 가격은 사려는 수요와 팔려는 공급의 균형에 따라 오르내리며 결정된다."
+  },
+  {
+    day: 4, subject: "도덕", title: "인공지능 로봇, 편리함과 우리가 지켜야 할 기준",
+    paragraphs: [
+      "인공지능은 [[방대]]한 자료를 순식간에 분석해 병을 진단하거나 위험한 재난 현장에 대신 들어가 사람을 구합니다. 덕분에 우리의 생활은 훨씬 안전하고 편리해졌습니다.",
+      "하지만 인공지능이 내린 판단이 항상 옳은 것은 아닙니다. 학습한 자료에 [[편견]]이 섞여 있으면 불공정한 결과를 낼 수 있고, 잘못이 생겼을 때 누가 책임을 져야 하는지도 분명히 정해야 합니다. 따라서 인공지능을 설계하고 사용하는 과정에서는 사람의 [[존엄성]]과 공정함이라는 기준이 늘 먼저여야 합니다."
+    ],
+    kwQuestion: "이 글의 중심 낱말 2개를 골라 보세요.",
+    keywords: ["인공지능", "재난 현장", "공정함과 책임", "속도"],
+    correctKws: [0, 2],
+    kwExplain: "인공지능의 편리함 뒤에는 편견과 책임 문제가 따르므로 공정함과 사람의 존엄성을 기준으로 삼아야 합니다.",
+    quiz: {
+      stem: "글쓴이가 인공지능 기술이 발전할수록 더 중요하게 여겨야 한다고 보는 것은 무엇인가요?",
+      options: [
+        "인공지능이 사람보다 더 빨리 계산하도록 만드는 것",
+        "사람의 존엄성과 공정함, 책임 기준을 지키는 것",
+        "모든 결정을 인공지능에게 완전히 맡기는 것",
+        "인공지능의 사용을 법으로 전면 금지하는 것"
+      ],
+      answer: 1,
+      explain: "글쓴이는 인공지능 활용에서 사람의 존엄성과 공정함, 책임의 기준이 우선되어야 한다고 강조합니다."
+    },
+    sumHint: "요약 틀: 인공지능은 (어떤 장점이 있지만) (무엇을 기준으로) 활용해야 하는지 한 문장으로 써 보세요.",
+    sumExample: "인공지능은 생활을 편리하게 해 주지만 편견과 책임 문제가 생길 수 있으므로 사람의 존엄성과 공정함을 기준으로 삼아 활용해야 한다."
+  },
+  {
+    day: 5, subject: "국어", title: "비판적으로 읽기가 필요한 까닭",
+    paragraphs: [
+      "광고나 인터넷 글을 읽다 보면 '100% 효과 보장', '누구나 쓰는 필수품' 같은 강렬한 표현을 자주 만납니다. 이런 문장만 믿고 물건을 샀다가 실망한 경험은 누구에게나 한 번쯤 있습니다.",
+      "글쓴이의 주장을 무조건 받아들이지 않고, 주장에 알맞은 근거가 있는지, [[출처]]가 믿을 만한지, [[과장]]되거나 빠진 정보는 없는지 따져 보며 읽는 것을 '비판적 읽기'라고 합니다. 비판적으로 읽으면 겉으로 드러난 말에 휘둘리지 않고 스스로 [[합리적]]인 선택을 할 수 있습니다."
+    ],
+    kwQuestion: "이 글의 중심 낱말 2개를 골라 보세요.",
+    keywords: ["비판적 읽기", "쇼핑몰", "근거 따지기", "강렬한 표현"],
+    correctKws: [0, 2],
+    kwExplain: "주장의 근거와 출처를 따져 보는 비판적 읽기가 합리적인 선택을 돕습니다.",
+    quiz: {
+      stem: "다음 중 글을 비판적으로 읽는 태도로 가장 거리가 먼 학생은?",
+      options: [
+        "민수: 이 통계가 언제, 어디서 조사한 자료인지 확인해 보았어.",
+        "지연: 글쓴이의 주장을 뒷받침하는 근거가 충분한지 따져 보았어.",
+        "현우: 제목이 자극적이고 조회수가 많으니까 무조건 사실일 거야.",
+        "서연: 반대쪽 입장의 글도 함께 찾아 비교해 보았어."
+      ],
+      answer: 2,
+      explain: "조회수나 자극적인 제목만으로 사실이라고 믿는 것은 비판적 읽기와 정반대입니다."
+    },
+    sumHint: "요약 틀: 비판적 읽기란 (무엇을 따져 보며 읽는 것이며), 그 결과 (어떤 도움이 되는지) 정리해 보세요.",
+    sumExample: "주장의 근거와 출처를 따져 보는 비판적 읽기를 통해 정보에 휘둘리지 않고 합리적인 선택을 할 수 있다."
+  },
+  {
+    day: 6, subject: "과학", title: "산성 용액과 염기성 용액을 구별하는 지시약",
+    paragraphs: [
+      "식초나 레몬즙처럼 신맛이 나고 금속을 녹이는 성질이 있는 용액을 [[산성]] 용액이라고 합니다. 반면 비눗물이나 유리 세정제처럼 미끈거리고 단백질을 녹이는 성질이 있는 용액은 [[염기성]] 용액입니다.",
+      "그렇다고 모든 용액의 성질을 맛을 보거나 손으로 만져서 확인할 수는 없습니다. 위험할 수 있기 때문입니다. 그래서 리트머스 종이나 페놀프탈레인 용액, 붉은 양배추 지시약처럼 용액의 성질에 따라 색깔이 변하는 '[[지시약]]'을 사용해 안전하게 구별합니다."
+    ],
+    kwQuestion: "이 글의 핵심 낱말 2개를 골라 보세요.",
+    keywords: ["산성과 염기성", "레몬즙", "지시약", "단백질"],
+    correctKws: [0, 2],
+    kwExplain: "산성과 염기성 용액은 위험할 수 있어 색깔 변화로 성질을 알려 주는 지시약으로 안전하게 구별합니다.",
+    quiz: {
+      stem: "실험실에서 이름표가 떨어진 투명한 액체가 산성인지 염기성인지 알아보려 할 때, 가장 올바른 방법은?",
+      options: [
+        "손가락에 조금 묻혀 미끈거리는지 만져 본다.",
+        "혀끝으로 아주 조금만 맛을 본다.",
+        "리트머스 종이 등 지시약을 떨어뜨려 색 변화를 본다.",
+        "냄새를 깊게 들이마셔 신 냄새가 나는지 확인한다."
+      ],
+      answer: 2,
+      explain: "정체를 모르는 용액을 만지거나 맛보는 것은 위험하므로 반드시 지시약을 사용해야 합니다."
+    },
+    sumHint: "요약 틀: 산성과 염기성 용액은 (왜) 직접 만지거나 맛보지 않고 (무엇으로) 구별하는지 써 보세요.",
+    sumExample: "산성과 염기성 용액은 직접 맛보거나 만지면 위험할 수 있으므로 색깔이 변하는 지시약을 이용해 안전하게 구별한다."
+  },
+  {
+    day: 7, subject: "사회", title: "인권 보장을 위한 법의 역할",
+    paragraphs: [
+      "사람은 누구나 태어날 때부터 존중받고 자유롭게 살아갈 권리인 [[인권]]을 가집니다. 하지만 힘이 센 사람이나 다수의 생각만으로 모든 일을 정한다면 약한 사람의 권리가 [[침해]]될 수 있습니다.",
+      "그래서 사회는 모두의 인권을 지키기 위해 '법'을 만듭니다. 근로 기준법이 일하는 사람의 휴식과 정당한 [[임금]]을 보호하고, 교통법이 보행자의 안전을 지키는 것처럼, 법은 인권을 현실에서 지켜 주는 든든한 울타리 역할을 합니다."
+    ],
+    kwQuestion: "이 글의 중심 낱말 2개를 골라 보세요.",
+    keywords: ["인권 보장", "울타리", "법의 역할", "임금"],
+    correctKws: [0, 2],
+    kwExplain: "법은 모든 사람의 인권이 침해되지 않도록 실제로 보호하는 역할을 합니다.",
+    quiz: {
+      stem: "이 글의 설명을 바탕으로 볼 때, '어린이 보호 구역 제한 속도 30km' 법이 만들어진 까닭으로 가장 알맞은 것은?",
+      options: [
+        "자동차 회사들이 차를 더 많이 팔기 위해서",
+        "어린이의 생명과 안전이라는 인권을 법으로 지키기 위해서",
+        "운전자들이 천천히 풍경을 구경하게 하려고",
+        "학교 앞 도로를 넓히기 위해서"
+      ],
+      answer: 1,
+      explain: "보행자와 어린이의 안전권을 보호하기 위해 법으로 기준을 정해 둔 것입니다."
+    },
+    sumHint: "요약 틀: 법은 (누구의 무엇을) 지키기 위해 존재하며 (어떤 역할을) 하는지 한 문장으로 써 보세요.",
+    sumExample: "법은 모든 사람의 인권이 침해되지 않도록 기준을 정하고 현실에서 보호해 주는 역할을 한다."
+  },
+  {
+    day: 8, subject: "과학", title: "연소와 소화, 불을 끄는 세 가지 원리",
+    paragraphs: [
+      "물질이 빛과 열을 내며 타는 현상을 '[[연소]]'라고 합니다. 연소가 일어나려면 탈 물질, 산소, 그리고 [[발화점]] 이상의 온도라는 세 가지 조건이 모두 갖추어져야 합니다.",
+      "반대로 불을 끄는 '[[소화]]'는 이 세 가지 조건 중 하나 이상을 없애면 됩니다. 가스 밸브를 잠가 탈 물질을 막거나, 모래를 덮어 산소 공급을 끊거나, 물을 뿌려 온도를 발화점 아래로 낮추는 방법이 모두 같은 원리입니다."
+    ],
+    kwQuestion: "이 글의 중심 낱말 2개를 골라 보세요.",
+    keywords: ["연소의 조건", "가스 밸브", "소화 원리", "모래"],
+    correctKws: [0, 2],
+    kwExplain: "연소의 세 조건 중 하나 이상을 제거하는 것이 소화의 원리입니다.",
+    quiz: {
+      stem: "알코올램프 불을 끌 때 뚜껑을 덮어 끄는 것은 연소의 세 가지 조건 중 무엇을 없애는 방법인가요?",
+      options: ["탈 물질", "산소 공급", "발화점 이상의 온도", "알코올의 색깔"],
+      answer: 1,
+      explain: "뚜껑을 덮으면 바깥 공기 중의 산소가 들어오는 것을 막아 불이 꺼집니다."
+    },
+    sumHint: "요약 틀: 연소가 일어나기 위한 (세 가지 조건)과, 불을 끄는 (소화의 원리)를 한 문장으로 이어 보세요.",
+    sumExample: "연소는 탈 물질, 산소, 발화점 이상의 온도가 모두 필요하며, 소화는 이 조건 중 하나 이상을 없애 불을 끄는 원리이다."
+  },
+  {
+    day: 9, subject: "도덕", title: "환경을 살리는 우리의 작은 선택",
+    paragraphs: [
+      "편리함 때문에 한 번 쓰고 버리는 플라스틱 컵과 비닐봉지가 하루에도 엄청나게 쌓이고 있습니다. 잘 썩지 않는 플라스틱 쓰레기는 바다로 흘러가 [[해양]] 생물의 생명을 [[위협]]하고, 미세 플라스틱이 되어 결국 우리 식탁으로 되돌아옵니다.",
+      "거창한 발명품이 없어도 우리가 매일 내리는 선택이 변화를 만듭니다. 장바구니를 챙기고, 다회용 컵을 쓰며, 꼭 필요한 물건만 사는 작은 [[습관]]이 모이면 지구의 내일을 바꿀 수 있습니다."
+    ],
+    kwQuestion: "이 글의 중심 낱말 2개를 골라 보세요.",
+    keywords: ["플라스틱 문제", "장바구니", "일상 실천", "식탁"],
+    correctKws: [0, 2],
+    kwExplain: "일회용 플라스틱이 생태계와 우리에게 되돌아오므로 일상 속 작은 실천이 중요합니다.",
+    quiz: {
+      stem: "글쓴이가 플라스틱 쓰레기 문제를 해결하기 위해 강조한 방법은 무엇인가요?",
+      options: [
+        "바다에 들어가지 않도록 모래에 묻는다.",
+        "장바구니, 다회용 컵 사용 등 일상의 작은 소비 습관을 바꾼다.",
+        "모든 음식점을 당장 닫게 한다.",
+        "플라스틱 대신 유리를 바다에 버린다."
+      ],
+      answer: 1,
+      explain: "글쓴이는 일상에서 다회용품을 쓰고 필요한 물건만 사는 작은 선택과 습관의 힘을 강조하고 있습니다."
+    },
+    sumHint: "요약 틀: 무분별한 일회용품 사용이 (어떤 결과를 낳으므로) 우리가 (무엇을 해야 하는지) 한 문장으로 써 보세요.",
+    sumExample: "일회용 플라스틱 쓰레기는 생태계와 우리 삶을 위협하므로 일상에서 다회용품을 쓰는 작은 실천으로 환경을 지켜야 한다."
+  },
+  {
+    day: 10, subject: "국어", title: "윤동주의 시 「길」과 자기 성찰",
+    paragraphs: [
+      "문학 작품을 읽을 때 시인이 살았던 시대 [[배경]]과 삶을 함께 알면 시의 의미가 훨씬 깊게 다가옵니다. 윤동주 시인은 일제 강점기라는 어두운 시대를 살면서도 부끄러움 없는 삶을 살기 위해 끊임없이 자신을 돌아보았습니다.",
+      "시 「길」에서 [[화자]]는 잃어버린 무언가를 찾아 돌담을 더듬으며 걸어갑니다. 그리고 마침내 담 저편에 '내가' 남아 있음을 깨닫습니다. 이는 어려운 현실 속에서도 참된 자신의 모습을 잃지 않고 [[성찰]]하려는 시인의 마음을 보여 줍니다."
+    ],
+    kwQuestion: "이 글의 중심 낱말 2개를 골라 보세요.",
+    keywords: ["시대 배경", "돌담", "자기 성찰", "화자"],
+    correctKws: [0, 2],
+    kwExplain: "시인의 시대 배경을 알면 시에 담긴 자기 성찰의 의미를 더 깊이 이해할 수 있습니다.",
+    quiz: {
+      stem: "이 글에 따르면, 윤동주의 시 「길」에서 화자가 돌담 저편에 '내가' 남아 있음을 확인하는 것은 무엇을 뜻할까요?",
+      options: [
+        "집 열쇠를 돌담 뒤에 숨겨 두었다는 뜻",
+        "어려운 현실 속에서도 참된 자신의 모습을 되찾으려는 성찰의 마음",
+        "산책을 하다가 길을 잃어 친구를 부르는 모습",
+        "돌담을 허물고 새 길을 만들려는 계획"
+      ],
+      answer: 1,
+      explain: "글의 마지막 문장처럼 참된 자아를 잃지 않고 스스로를 성찰하려는 마음을 상징합니다."
+    },
+    sumHint: "요약 틀: 시인의 (무엇을) 이해하면 시 「길」이 (어떤 마음을) 담은 작품인지 알 수 있는지 한 문장으로 써 보세요.",
+    sumExample: "일제 강점기라는 시대 배경을 함께 이해하면 윤동주의 시 「길」이 어려운 현실 속에서 참된 자아를 성찰하는 작품임을 깊이 알 수 있다."
+  }
+];
+
+// Standalone browser storage (GitHub Pages): keep progress in localStorage so it
+// survives refreshes and reopenings on the kids' phones.
+const store = {
+  get(key) { try { return localStorage.getItem(key); } catch (e) { return null; } },
+  set(key, value) { try { localStorage.setItem(key, value); } catch (e) {} },
+  remove(key) { try { localStorage.removeItem(key); } catch (e) {} }
+};
+let activeDay = Number(store.get("g6_active_day")) || 1;
+if (activeDay < 1 || activeDay > LESSONS.length) activeDay = 1;
+let currentModalWord = null;
+
+function isDone(day) { return store.get("g6_done_d" + day) === "1"; }
+function isVocabLearned(word) { return store.get("g6_vocab_" + word) === "1"; }
+function getKwState(day) {
+  try { return JSON.parse(store.get("g6_kw_d" + day)) || []; } catch (e) { return []; }
+}
+function getQuizPick(day) {
+  const v = store.get("g6_quiz_d" + day);
+  return v === null ? null : Number(v);
+}
+function getSum(day) { return store.get("g6_sum_d" + day) || ""; }
+
+function renderProgress() {
+  const done = LESSONS.filter(l => isDone(l.day)).length;
+  document.getElementById("doneCount").textContent = done;
+  document.getElementById("doneBar").style.width = `${Math.round((done / LESSONS.length) * 100)}%`;
+
+  const learnedCount = Object.keys(VOCAB).filter(w => isVocabLearned(w)).length;
+  document.getElementById("vocabCount").textContent = learnedCount;
+}
+
+function renderDayChips() {
+  const wrap = document.getElementById("dayChips");
+  wrap.innerHTML = "";
+  LESSONS.forEach(l => {
+    const btn = document.createElement("button");
+    btn.type = "button";
+    btn.className = "day-chip" + (l.day === activeDay ? " active" : "");
+    btn.innerHTML = `${isDone(l.day) ? '<span class="dot-done"></span>' : ''}<span>${l.day}일차</span>`;
+    btn.addEventListener("click", () => {
+      activeDay = l.day;
+      store.set("g6_active_day", String(activeDay));
+      renderDayChips();
+      renderLesson();
+    });
+    wrap.appendChild(btn);
+  });
+}
+
+function buildPassageEl(paragraphs) {
+  const box = document.createElement("div");
+  box.className = "passage";
+  paragraphs.forEach(text => {
+    const p = document.createElement("p");
+    const parts = text.split(/(\[\[[^\]]+\]\])/g);
+    parts.forEach(part => {
+      if (part.startsWith("[[") && part.endsWith("]]")) {
+        const word = part.slice(2, -2);
+        const btn = document.createElement("button");
+        btn.type = "button";
+        btn.className = "vocab-word" + (isVocabLearned(word) ? " learned" : "");
+        btn.textContent = word;
+        btn.addEventListener("click", () => openWordModal(word));
+        p.appendChild(btn);
+      } else {
+        p.appendChild(document.createTextNode(part));
+      }
+    });
+    box.appendChild(p);
+  });
+  return box;
+}
+
+function openWordModal(word) {
+  const info = VOCAB[word];
+  if (!info) return;
+  currentModalWord = word;
+  document.getElementById("wmWord").textContent = word;
+  document.getElementById("wmHanja").textContent = info.hanja;
+  document.getElementById("wmHanjaDetail").textContent = info.detail;
+  document.getElementById("wmMeaning").textContent = info.meaning;
+  document.getElementById("wmExample").textContent = "예문: " + info.example;
+  updateModalLearnBtn();
+  document.getElementById("wordModalBackdrop").classList.add("open");
+}
+
+function updateModalLearnBtn() {
+  if (!currentModalWord) return;
+  const learned = isVocabLearned(currentModalWord);
+  const btn = document.getElementById("wmLearnBtn");
+  btn.textContent = learned ? "외운 단어예요! (해제하기)" : "이 단어 외웠어요!";
+}
+
+document.getElementById("wmLearnBtn").addEventListener("click", () => {
+  if (!currentModalWord) return;
+  if (isVocabLearned(currentModalWord)) store.remove("g6_vocab_" + currentModalWord);
+  else store.set("g6_vocab_" + currentModalWord, "1");
+  updateModalLearnBtn();
+  renderProgress();
+  renderLesson();
+});
+
+document.getElementById("wmCloseBtn").addEventListener("click", () => {
+  document.getElementById("wordModalBackdrop").classList.remove("open");
+});
+document.getElementById("wordModalBackdrop").addEventListener("click", (e) => {
+  if (e.target.id === "wordModalBackdrop") {
+    document.getElementById("wordModalBackdrop").classList.remove("open");
+  }
+});
+
+function renderLesson() {
+  const l = LESSONS.find(x => x.day === activeDay);
+  const area = document.getElementById("lessonArea");
+  area.innerHTML = "";
+
+  const bento = document.createElement("div");
+  bento.className = "lesson-bento";
+
+  const leftCol = document.createElement("div");
+  leftCol.className = "col";
+  const rightCol = document.createElement("div");
+  rightCol.className = "col";
+
+  // 1. Passage card (left)
+  const pCard = document.createElement("section");
+  pCard.className = "m-card card-gap";
+  pCard.innerHTML = `
+    <div class="lesson-head">
+      <span class="tag">${l.day}일차 · ${l.subject}</span>
+      ${isDone(l.day) ? '<span class="tag tag-done">학습 완료</span>' : ''}
+    </div>
+    <h2 class="lesson-title">${l.title}</h2>
+    <div class="vocab-tip">
+      <svg class="glyph" aria-hidden="true"><use href="#glyph-book"></use></svg>
+      <span>표시된 단어를 누르면 한자 뜻과 설명 카드가 열려요</span>
+    </div>
+  `;
+  pCard.appendChild(buildPassageEl(l.paragraphs));
+  leftCol.appendChild(pCard);
+
+  // 2. Keywords card (right)
+  const kwCard = document.createElement("section");
+  kwCard.className = "m-card card-gap";
+  kwCard.innerHTML = `
+    <div>
+      <div class="step-title">1단계 · 중심 낱말 찾기</div>
+      <div class="step-sub" style="margin-top:4px;">${l.kwQuestion}</div>
+    </div>
+  `;
+  const kwGrid = document.createElement("div");
+  kwGrid.className = "kw-grid";
+  let pickedKws = getKwState(l.day);
+
+  const kwExplain = document.createElement("div");
+  kwExplain.className = "explain-box";
+  kwExplain.style.display = "none";
+
+  function updateKwUI() {
+    if (l.correctKws.every(idx => pickedKws.includes(idx))) {
+      kwExplain.style.display = "block";
+      kwExplain.textContent = "정답! " + l.kwExplain;
+    }
+  }
+
+  l.keywords.forEach((word, idx) => {
+    const btn = document.createElement("button");
+    btn.type = "button";
+    btn.className = "kw-btn";
+    btn.textContent = word;
+    if (pickedKws.includes(idx)) btn.classList.add(l.correctKws.includes(idx) ? "correct" : "wrong");
+    btn.addEventListener("click", () => {
+      if (!pickedKws.includes(idx)) {
+        pickedKws.push(idx);
+        store.set("g6_kw_d" + l.day, JSON.stringify(pickedKws));
+      }
+      btn.classList.add(l.correctKws.includes(idx) ? "correct" : "wrong");
+      updateKwUI();
+    });
+    kwGrid.appendChild(btn);
+  });
+  kwCard.appendChild(kwGrid);
+  kwCard.appendChild(kwExplain);
+  updateKwUI();
+  rightCol.appendChild(kwCard);
+
+  // 3. Quiz card (right)
+  const qCard = document.createElement("section");
+  qCard.className = "m-card card-gap";
+  qCard.innerHTML = `
+    <div class="step-title">2단계 · 내용 확인 · 추론 문제</div>
+    <div class="q-stem">${l.quiz.stem}</div>
+  `;
+  const optList = document.createElement("div");
+  optList.className = "opt-list";
+  const qExplain = document.createElement("div");
+  qExplain.className = "explain-box";
+  qExplain.style.display = "none";
+
+  let pickedOpt = getQuizPick(l.day);
+  function renderOptions() {
+    optList.innerHTML = "";
+    l.quiz.options.forEach((opt, idx) => {
+      const btn = document.createElement("button");
+      btn.type = "button";
+      btn.className = "opt-btn";
+      if (pickedOpt !== null) {
+        if (idx === l.quiz.answer) btn.classList.add("picked-right");
+        else if (idx === pickedOpt) btn.classList.add("picked-wrong");
+      }
+      btn.innerHTML = `<span class="opt-num">${idx + 1}</span><span>${opt}</span>`;
+      btn.addEventListener("click", () => {
+        pickedOpt = idx;
+        store.set("g6_quiz_d" + l.day, String(idx));
+        renderOptions();
+        qExplain.style.display = "block";
+        qExplain.textContent = (idx === l.quiz.answer ? "정답이에요! " : "다시 생각해 볼까요? ") + l.quiz.explain;
+      });
+      optList.appendChild(btn);
+    });
+    if (pickedOpt !== null) {
+      qExplain.style.display = "block";
+      qExplain.textContent = (pickedOpt === l.quiz.answer ? "정답이에요! " : "다시 생각해 볼까요? ") + l.quiz.explain;
+    }
+  }
+  renderOptions();
+  qCard.appendChild(optList);
+  qCard.appendChild(qExplain);
+  rightCol.appendChild(qCard);
+
+  // 4. Summary card (right)
+  const sCard = document.createElement("section");
+  sCard.className = "m-card card-gap";
+  sCard.innerHTML = `
+    <div class="step-title">3단계 · 한 문장 요약하기</div>
+    <div class="hint-pill">${l.sumHint}</div>
+  `;
+  const ta = document.createElement("textarea");
+  ta.className = "textarea";
+  ta.placeholder = "글의 핵심을 담아 한 문장으로 정리해 보세요";
+  ta.value = getSum(l.day);
+  ta.addEventListener("input", () => {
+    store.set("g6_sum_d" + l.day, ta.value);
+  });
+
+  const exBox = document.createElement("div");
+  exBox.className = "explain-box";
+  exBox.style.display = "none";
+  exBox.textContent = "예시 요약: " + l.sumExample;
+
+  const btnRow = document.createElement("div");
+  btnRow.className = "btn-row";
+
+  const exBtn = document.createElement("button");
+  exBtn.type = "button";
+  exBtn.className = "btn-secondary";
+  exBtn.textContent = "예시 요약 보기";
+  exBtn.addEventListener("click", () => {
+    const open = exBox.style.display === "block";
+    exBox.style.display = open ? "none" : "block";
+    exBtn.textContent = open ? "예시 요약 보기" : "예시 요약 닫기";
+  });
+
+  const doneBtn = document.createElement("button");
+  doneBtn.type = "button";
+  doneBtn.className = "btn-primary";
+  doneBtn.textContent = isDone(l.day) ? "완료됨 (다시 누르면 해제)" : "오늘 학습 완료!";
+  doneBtn.addEventListener("click", () => {
+    const next = !isDone(l.day);
+    if (next) store.set("g6_done_d" + l.day, "1");
+    else store.remove("g6_done_d" + l.day);
+    renderProgress();
+    renderDayChips();
+    renderLesson();
+  });
+
+  btnRow.appendChild(exBtn);
+  btnRow.appendChild(doneBtn);
+  sCard.appendChild(ta);
+  sCard.appendChild(exBox);
+  sCard.appendChild(btnRow);
+  rightCol.appendChild(sCard);
+
+  bento.appendChild(leftCol);
+  bento.appendChild(rightCol);
+  area.appendChild(bento);
+}
+
+renderProgress();
+renderDayChips();
+renderLesson();
+</script>
+</body>
+</html>

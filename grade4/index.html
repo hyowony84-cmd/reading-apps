@@ -1,0 +1,1184 @@
+<!DOCTYPE html>
+<html lang="ko" data-wide>
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<meta name="description" content="초등 4학년 추론 문해력 학습 — 10일 지문, 중심 낱말, 추론 문제, 한자 어휘 카드">
+<meta name="theme-color" content="#FFFDF7" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#13151A" media="(prefers-color-scheme: dark)">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<meta name="apple-mobile-web-app-title" content="초4 추론 문해력">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ctext y='.9em' font-size='90'%3E📖%3C/text%3E%3C/svg%3E">
+<title>초4 추론 문해력</title>
+<style>
+/*
+  Design style: Neo-Brutalism + Bento Grid
+  - Thick ink borders (2.5px), hard offset shadows (4px 4px 0), crisp primary/pastel accents
+  - Bento Grid top summary tiles + structured learning cards
+  - Clickable passage vocabulary chips -> Word Card Popup with Hanja breakdown & meaning
+*/
+:root {
+  --ground: #FFFDF7;
+  --card: #FFFFFF;
+  --fill: #F4F1EA;
+  --ink: #141414;
+  --quiet: #525252;
+  --faint: #8A8A8A;
+  --accent-yellow: #FFE14D;
+  --accent-mint: #9BF0C7;
+  --accent-sky: #A8DCFF;
+  --accent-coral: #FFACA3;
+  --green: #0F7B48;
+  --green-bg: #D1FAE5;
+  --red: #C81E1E;
+  --red-bg: #FEE2E2;
+  --shadow: 4px 4px 0 var(--ink);
+  --shadow-sm: 3px 3px 0 var(--ink);
+}
+@media (prefers-color-scheme: dark) {
+  :root {
+    --ground: #13151A;
+    --card: #1D2028;
+    --fill: #272B36;
+    --ink: #F3F4F6;
+    --quiet: #B4B9C4;
+    --faint: #7E8594;
+    --accent-yellow: #D9B310;
+    --accent-mint: #1E7A52;
+    --accent-sky: #236494;
+    --accent-coral: #9E3B33;
+    --green: #4ADE80;
+    --green-bg: rgba(74, 222, 128, 0.16);
+    --red: #F87171;
+    --red-bg: rgba(248, 113, 113, 0.16);
+    --shadow: 4px 4px 0 #000000;
+    --shadow-sm: 3px 3px 0 #000000;
+  }
+}
+* { box-sizing: border-box; }
+body {
+  margin: 0;
+  background: var(--ground);
+  color: var(--ink);
+  font-family: Pretendard, system-ui, -apple-system, sans-serif;
+  font-variant-numeric: tabular-nums;
+  word-break: keep-all;
+  overflow-wrap: break-word;
+  -webkit-tap-highlight-color: transparent;
+}
+.wrap {
+  max-width: 780px;
+  margin: 0 auto;
+  padding: 16px 16px calc(36px + env(safe-area-inset-bottom));
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+/* Bento Grid Hero */
+.bento-hero {
+  display: grid;
+  grid-template-columns: 1.4fr 1fr;
+  gap: 12px;
+}
+@media (max-width: 520px) {
+  .bento-hero {
+    grid-template-columns: 1fr 1fr;
+  }
+  .bento-main { grid-column: 1 / -1; }
+}
+.nb-card {
+  background: var(--card);
+  border: 2.5px solid var(--ink);
+  border-radius: 16px;
+  box-shadow: var(--shadow);
+  padding: 16px;
+}
+.bento-main {
+  background: var(--accent-yellow);
+  color: #141414;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 12px;
+}
+@media (prefers-color-scheme: dark) {
+  .bento-main { color: #111214; }
+  .bento-main .bento-sub { color: rgba(17,18,20,0.75); }
+}
+.bento-title-row {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+.hero-pic {
+  width: 36px;
+  height: 36px;
+  object-fit: contain;
+  flex-shrink: 0;
+}
+.bento-title {
+  font-family: Jua, Pretendard, sans-serif;
+  font-size: 20px;
+  line-height: 1.2;
+}
+.bento-sub {
+  font-size: 13px;
+  color: rgba(20,20,20,0.72);
+  margin-top: 2px;
+}
+.bento-stat {
+  background: var(--accent-mint);
+  color: #141414;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 8px;
+}
+@media (prefers-color-scheme: dark) {
+  .bento-stat { color: #F3F4F6; }
+}
+.big-num {
+  font-size: 32px;
+  font-weight: 800;
+  line-height: 1;
+  letter-spacing: -0.02em;
+}
+.bar-track {
+  height: 10px;
+  border-radius: 999px;
+  border: 2px solid var(--ink);
+  background: var(--card);
+  overflow: hidden;
+}
+.bar-fill {
+  height: 100%;
+  background: var(--ink);
+  width: 0%;
+  transition: width 180ms ease-out;
+}
+.bento-vocab {
+  background: var(--accent-sky);
+  color: #141414;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 6px;
+}
+@media (prefers-color-scheme: dark) {
+  .bento-vocab { color: #F3F4F6; }
+}
+.hero-link {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  min-height: 44px;
+  padding: 0 14px;
+  border-radius: 12px;
+  border: 2px solid #141414;
+  background: #FFFFFF;
+  color: #141414;
+  font-size: 13px;
+  font-weight: 700;
+  text-decoration: none;
+  box-shadow: 2px 2px 0 #141414;
+  align-self: flex-start;
+  transition: transform 100ms ease-out;
+}
+.hero-link:active { transform: translate(2px, 2px); box-shadow: none; }
+.hero-emoji {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 28px;
+  line-height: 1;
+}
+.hero-note {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  min-height: 40px;
+  padding: 8px 12px;
+  border-radius: 12px;
+  border: 2px dashed var(--ink);
+  background: var(--fill);
+  color: var(--quiet);
+  font-size: 12.5px;
+  font-weight: 600;
+  line-height: 1.4;
+  align-self: flex-start;
+  text-align: left;
+}
+
+/* Day chips */
+.days-scroll {
+  display: flex;
+  gap: 8px;
+  overflow-x: auto;
+  padding: 4px 2px 6px;
+  scrollbar-width: none;
+  min-width: 0;
+}
+.days-scroll::-webkit-scrollbar { display: none; }
+.day-chip {
+  appearance: none;
+  border: 2px solid var(--ink);
+  background: var(--card);
+  color: var(--ink);
+  border-radius: 12px;
+  min-height: 44px;
+  padding: 0 14px;
+  font-family: inherit;
+  font-size: 14px;
+  font-weight: 700;
+  white-space: nowrap;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  flex-shrink: 0;
+  box-shadow: var(--shadow-sm);
+  transition: transform 100ms ease-out;
+}
+.day-chip:active { transform: translate(2px, 2px); box-shadow: none; }
+.day-chip.active {
+  background: var(--ink);
+  color: var(--card);
+}
+.dot-done {
+  width: 8px;
+  height: 8px;
+  border-radius: 999px;
+  background: #10B981;
+}
+
+/* Lesson cards */
+.lesson-grid {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+.card-gap {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+.lesson-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+.tag {
+  display: inline-flex;
+  align-items: center;
+  padding: 4px 10px;
+  border-radius: 8px;
+  border: 2px solid var(--ink);
+  font-size: 12px;
+  font-weight: 700;
+  background: var(--fill);
+  color: var(--ink);
+}
+.tag-done {
+  background: var(--green-bg);
+  color: var(--green);
+}
+.lesson-title {
+  font-family: Jua, Pretendard, sans-serif;
+  font-size: 22px;
+  line-height: 1.3;
+  margin: 0;
+  text-wrap: balance;
+}
+.vocab-tip {
+  font-size: 13px;
+  color: var(--quiet);
+  background: var(--fill);
+  padding: 8px 12px;
+  border-radius: 10px;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+.passage {
+  font-size: 16px;
+  line-height: 1.85;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+.passage p { margin: 0; }
+
+/* Clickable vocab word inside passage */
+.vocab-word {
+  appearance: none;
+  border: none;
+  border-bottom: 2.5px solid var(--ink);
+  background: var(--accent-yellow);
+  color: #141414;
+  font-family: inherit;
+  font-size: inherit;
+  font-weight: 700;
+  padding: 1px 5px;
+  margin: 0 1px;
+  border-radius: 6px;
+  cursor: pointer;
+  display: inline;
+  line-height: 1.3;
+  transition: transform 100ms ease-out;
+}
+.vocab-word:active { transform: scale(.96); }
+.vocab-word.learned {
+  background: var(--green-bg);
+  color: var(--green);
+  border-bottom-color: var(--green);
+}
+
+.step-title {
+  font-size: 16px;
+  font-weight: 800;
+  margin: 0;
+}
+.step-sub {
+  font-size: 13px;
+  color: var(--quiet);
+  line-height: 1.45;
+}
+
+/* Keywords & Quiz */
+.kw-grid {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+.kw-btn {
+  appearance: none;
+  border: 2px solid var(--ink);
+  min-height: 44px;
+  padding: 0 16px;
+  border-radius: 12px;
+  background: var(--card);
+  color: var(--ink);
+  font-family: inherit;
+  font-size: 15px;
+  font-weight: 700;
+  cursor: pointer;
+  box-shadow: var(--shadow-sm);
+  transition: transform 100ms ease-out;
+}
+.kw-btn:active { transform: translate(2px, 2px); box-shadow: none; }
+.kw-btn.correct { background: var(--green-bg); color: var(--green); }
+.kw-btn.wrong { background: var(--red-bg); color: var(--red); }
+
+.q-stem {
+  font-size: 16px;
+  font-weight: 700;
+  line-height: 1.45;
+}
+.opt-list {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+.opt-btn {
+  appearance: none;
+  border: 2px solid var(--ink);
+  width: 100%;
+  text-align: left;
+  min-height: 48px;
+  padding: 12px 14px;
+  border-radius: 12px;
+  background: var(--card);
+  color: var(--ink);
+  font-family: inherit;
+  font-size: 15px;
+  font-weight: 500;
+  line-height: 1.4;
+  cursor: pointer;
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+  box-shadow: var(--shadow-sm);
+  transition: transform 100ms ease-out;
+}
+.opt-btn:active { transform: translate(2px, 2px); box-shadow: none; }
+.opt-num {
+  font-weight: 800;
+  flex-shrink: 0;
+}
+.opt-btn.picked-right { background: var(--green-bg); color: var(--green); font-weight: 700; }
+.opt-btn.picked-wrong { background: var(--red-bg); color: var(--red); }
+
+.explain-box {
+  padding: 12px 14px;
+  border-radius: 12px;
+  border: 2px solid var(--ink);
+  background: var(--fill);
+  font-size: 14px;
+  line-height: 1.55;
+}
+
+.textarea {
+  appearance: none;
+  width: 100%;
+  min-height: 88px;
+  padding: 12px 14px;
+  border-radius: 12px;
+  border: 2px solid var(--ink);
+  background: var(--fill);
+  color: var(--ink);
+  font-family: inherit;
+  font-size: 15px;
+  line-height: 1.5;
+  resize: vertical;
+  outline: none;
+}
+.textarea::placeholder { color: var(--faint); }
+
+.btn-row {
+  display: flex;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+.btn-primary {
+  appearance: none;
+  border: 2px solid var(--ink);
+  flex: 1;
+  min-height: 48px;
+  padding: 0 18px;
+  border-radius: 12px;
+  background: var(--accent-yellow);
+  color: #141414;
+  font-family: inherit;
+  font-size: 15px;
+  font-weight: 800;
+  cursor: pointer;
+  box-shadow: var(--shadow-sm);
+  transition: transform 100ms ease-out;
+}
+.btn-primary:active { transform: translate(2px, 2px); box-shadow: none; }
+.btn-secondary {
+  appearance: none;
+  border: 2px solid var(--ink);
+  min-height: 48px;
+  padding: 0 16px;
+  border-radius: 12px;
+  background: var(--card);
+  color: var(--ink);
+  font-family: inherit;
+  font-size: 14px;
+  font-weight: 700;
+  cursor: pointer;
+  box-shadow: var(--shadow-sm);
+  transition: transform 100ms ease-out;
+}
+.btn-secondary:active { transform: translate(2px, 2px); box-shadow: none; }
+
+/* Word Card Popup Modal */
+.modal-backdrop {
+  position: fixed;
+  inset: 0;
+  background: rgba(0, 0, 0, 0.55);
+  display: none;
+  align-items: flex-end;
+  justify-content: center;
+  padding: 16px 16px calc(20px + env(safe-area-inset-bottom));
+  z-index: 100;
+}
+.modal-backdrop.open { display: flex; }
+@media (min-width: 600px) {
+  .modal-backdrop { align-items: center; }
+}
+.word-modal {
+  width: 100%;
+  max-width: 460px;
+  background: var(--card);
+  border: 3px solid var(--ink);
+  border-radius: 20px;
+  box-shadow: 6px 6px 0 var(--ink);
+  padding: 20px;
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  animation: popIn 140ms ease-out;
+}
+@keyframes popIn {
+  from { transform: translateY(12px); opacity: 0; }
+  to { transform: translateY(0); opacity: 1; }
+}
+.wm-head {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 12px;
+}
+.wm-word {
+  font-family: Jua, Pretendard, sans-serif;
+  font-size: 28px;
+  line-height: 1.15;
+}
+.wm-hanja {
+  display: inline-block;
+  margin-top: 4px;
+  padding: 3px 10px;
+  border-radius: 8px;
+  border: 2px solid var(--ink);
+  background: var(--accent-yellow);
+  color: #141414;
+  font-size: 15px;
+  font-weight: 800;
+}
+.wm-close {
+  appearance: none;
+  border: 2px solid var(--ink);
+  background: var(--fill);
+  color: var(--ink);
+  width: 44px;
+  height: 44px;
+  border-radius: 12px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  flex-shrink: 0;
+}
+.wm-hanja-detail {
+  background: var(--fill);
+  border: 2px solid var(--ink);
+  border-radius: 12px;
+  padding: 10px 12px;
+  font-size: 14px;
+  font-weight: 600;
+  line-height: 1.5;
+}
+.wm-meaning {
+  font-size: 15px;
+  line-height: 1.6;
+}
+.wm-example {
+  font-size: 14px;
+  color: var(--quiet);
+  line-height: 1.5;
+  padding-left: 10px;
+  border-left: 3px solid var(--ink);
+}
+.glyph { width: 18px; height: 18px; flex-shrink: 0; }
+</style>
+</head>
+<body>
+<svg xmlns="http://www.w3.org/2000/svg" style="display:none" aria-hidden="true" focusable="false">
+  <symbol id="glyph-plus" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/></symbol>
+  <symbol id="glyph-x" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/></symbol>
+  <symbol id="glyph-book" viewBox="0 0 24 24"><path d="M4 5.5A2.5 2.5 0 0 1 6.5 3H20v15H6.5A2.5 2.5 0 0 0 4 20.5zM4 20.5A2.5 2.5 0 0 1 6.5 18H20v3H6.5A2.5 2.5 0 0 1 4 20.5z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></symbol>
+</svg>
+<div class="wrap">
+  <!-- Bento Grid Hero -->
+  <section class="bento-hero">
+    <div class="nb-card bento-main">
+      <div class="bento-title-row">
+        <span class="hero-pic hero-emoji" aria-hidden="true">📚</span>
+        <div>
+          <div class="bento-title">초4 추론 문해력</div>
+          <div class="bento-sub">지문 속 단어 누르면 한자 카드가 열려요</div>
+        </div>
+      </div>
+      <div class="hero-note">10일차 지문까지 준비돼 있어요 · 새 지문은 피클에게 부탁해요</div>
+    </div>
+
+    <div class="nb-card bento-stat">
+      <div style="font-size:13px;font-weight:700;">학습 진도</div>
+      <div>
+        <span class="big-num" id="doneCount">0</span><span style="font-size:15px;font-weight:700;"> / 10일</span>
+      </div>
+      <div class="bar-track"><div class="bar-fill" id="doneBar"></div></div>
+    </div>
+
+    <div class="nb-card bento-vocab" style="grid-column: 1 / -1; flex-direction: row; align-items: center;">
+      <div>
+        <div style="font-size:13px;font-weight:700;">내가 익힌 한자 어휘</div>
+        <div style="font-size:12px;opacity:0.8;margin-top:2px;">지문 속 노란색 단어를 눌러 외워 보세요</div>
+      </div>
+      <div class="big-num" id="vocabCount" style="font-size:26px;">0개</div>
+    </div>
+  </section>
+
+  <div class="days-scroll" id="dayChips"></div>
+
+  <div class="lesson-grid" id="lessonArea"></div>
+</div>
+
+<!-- Word Card Popup -->
+<div class="modal-backdrop" id="wordModalBackdrop" role="dialog" aria-modal="true" aria-labelledby="wmWord">
+  <div class="word-modal">
+    <div class="wm-head">
+      <div>
+        <div class="wm-word" id="wmWord"></div>
+        <div class="wm-hanja" id="wmHanja"></div>
+      </div>
+      <button type="button" class="wm-close" id="wmCloseBtn" aria-label="닫기">
+        <svg class="glyph" aria-hidden="true"><use href="#glyph-x"></use></svg>
+      </button>
+    </div>
+    <div class="wm-hanja-detail" id="wmHanjaDetail"></div>
+    <div class="wm-meaning" id="wmMeaning"></div>
+    <div class="wm-example" id="wmExample"></div>
+    <button type="button" class="btn-primary" id="wmLearnBtn"></button>
+  </div>
+</div>
+
+<script>
+const VOCAB = {
+  "자전": { hanja: "自轉", detail: "自(스스로 자) + 轉(구를 전)", meaning: "지구 같은 천체가 스스로 중심축을 기준으로 한 바퀴 도는 움직임이에요.", example: "지구의 자전 때문에 낮과 밤이 생겨요." },
+  "태양": { hanja: "太陽", detail: "太(클 태) + 陽(볕 양)", meaning: "지구에 빛과 열을 보내 주는 태양계의 중심 별이에요.", example: "태양이 높이 뜨면 그림자가 짧아져요." },
+  "물체": { hanja: "物體", detail: "物(만물 물) + 體(몸 체)", meaning: "공간을 차지하고 만질 수 있는 구체적인 사물을 말해요.", example: "빛이 물체에 가로막히면 뒤에 그림자가 생겨요." },
+  "축척": { hanja: "縮尺", detail: "縮(줄일 축) + 尺(자 척)", meaning: "지도를 그릴 때 실제 거리를 일정한 비율로 줄인 크기예요.", example: "1:5,000 축척 지도는 동네 길이 자세히 나와요." },
+  "비율": { hanja: "比率", detail: "比(견줄 비) + 率(비율 률)", meaning: "두 수나 양을 서로 비교하여 나타낸 값이에요.", example: "지도는 실제 거리를 일정한 비율로 줄여 그려요." },
+  "지역": { hanja: "地域", detail: "地(땅 지) + 域(지경 역)", meaning: "구분된 일정한 범위의 땅이나 동네를 뜻해요.", example: "우리 지역에는 문화재가 아주 많아요." },
+  "표현": { hanja: "表現", detail: "表(겉 표) + 現(나타날 현)", meaning: "생각이나 느낌을 말, 글, 몸짓으로 드러내어 나타내요.", example: "상황에 맞는 높임 표현을 쓰면 예의 바르게 들려요." },
+  "존중": { hanja: "尊重", detail: "尊(높일 존) + 重(무거울 중)", meaning: "상대방을 귀하게 여기고 소중히 대하는 마음이에요.", example: "서로의 생각을 존중하며 대화해요." },
+  "전달": { hanja: "傳達", detail: "傳(전할 전) + 達(통달할 달)", meaning: "말이나 뜻, 물건 따위를 다른 사람에게 전하여 이르게 해요.", example: "높임말을 쓰면 공경하는 마음이 잘 전달돼요." },
+  "지층": { hanja: "地層", detail: "地(땅 지) + 層(층 층)", meaning: "자갈, 모래, 진흙 등이 오랜 시간 쌓여 층을 이룬 바위예요.", example: "바닷가 절벽에서 줄무늬 지층을 보았어요." },
+  "화석": { hanja: "化石", detail: "化(될 화) + 石(돌 석)", meaning: "옛날에 살던 생물의 몸이나 흔적이 돌처럼 굳어 남은 것이에요.", example: "지층 속에서 공룡 발자국 화석을 찾았어요." },
+  "짐작": { hanja: "斟酌", detail: "斟(짐작할 짐) + 酌(따를 작)", meaning: "사정이나 형편을 미루어 헤아려 보는 거예요.", example: "화석을 보면 옛날 환경을 짐작할 수 있어요." },
+  "어림": { hanja: "고유어", detail: "순우리말 어휘", meaning: "정확히 재거나 계산하지 않고 대강 헤아려 잡는 것을 말해요.", example: "장보기 전에 총금액을 어림해 보았어요." },
+  "반올림": { hanja: "半올림", detail: "半(반 반) + 올림", meaning: "구하려는 자리 아래 숫자가 5 이상이면 올리고, 4 이하면 버리는 어림 방법이에요.", example: "1,980원을 백의 자리에서 반올림하면 2,000원이에요." },
+  "편리": { hanja: "便利", detail: "便(편할 편) + 利(이로울 리)", meaning: "쓰거나 이용하기에 편하고 이로워요.", example: "어림하기를 쓰면 빠르게 계산할 수 있어 편리해요." },
+  "공공장소": { hanja: "公共場所", detail: "公(공평할 공) + 共(함께 공) + 場(마당 장) + 所(곳 소)", meaning: "도서관, 공원처럼 여러 사람이 함께 이용하는 곳이에요.", example: "공공장소에서는 목소리를 낮춰야 해요." },
+  "권리": { hanja: "權利", detail: "權(권세 권) + 利(이로울 리)", meaning: "마땅히 누리고 행사할 수 있는 정당한 힘이나 자격이에요.", example: "모든 사람은 조용히 책을 읽을 권리가 있어요." },
+  "집중": { hanja: "集中", detail: "集(모을 집) + 中(가운데 중)", meaning: "마음이나 주의를 한곳에 모아 쏟는 거예요.", example: "주변이 조용하면 공부에 집중이 잘 돼요." },
+  "촌락": { hanja: "村落", detail: "村(마을 촌) + 落(떨어질 락)", meaning: "농촌, 어촌, 산촌처럼 자연을 이용해 살아가는 시골 마을이에요.", example: "촌락에서는 신선한 농수산물을 생산해요." },
+  "도시": { hanja: "都市", detail: "都(도읍 도) + 市(저자 시)", meaning: "많은 사람이 모여 살며 건물과 교통, 편의 시설이 발달한 곳이에요.", example: "도시에는 큰 병원과 학교가 많아요." },
+  "생산": { hanja: "生産", detail: "生(날 생) + 産(낳을 산)", meaning: "사람의 생활에 필요한 물건이나 먹거리를 만들어 내는 거예요.", example: "농촌에서 생산한 쌀이 도시로 와요." },
+  "양분": { hanja: "養分", detail: "養(기를 양) + 分(나눌 분)", meaning: "생물이 자라고 살아가는 데 꼭 필요한 영양 성분이에요.", example: "식물은 뿌리로 물과 양분을 빨아들여요." },
+  "이동": { hanja: "移動", detail: "移(옮길 이) + 動(움직일 동)", meaning: "한곳에서 다른 곳으로 자리를 옮겨 움직이는 거예요.", example: "민들레 씨앗은 바람을 타고 멀리 이동해요." },
+  "다투다": { hanja: "고유어", detail: "순우리말 동사", meaning: "서로 이기거나 차지하려고 경쟁하며 맞서는 거예요.", example: "씨앗들이 햇빛을 두고 다투지 않으려고 멀리 퍼져요." },
+  "사실": { hanja: "事實", detail: "事(일 사) + 實(열매 실)", meaning: "실제로 있었던 일이나 누구나 확인할 수 있는 참된 내용이에요.", example: "신라 시대에 불국사가 세워진 것은 역사적 사실이에요." },
+  "의견": { hanja: "意見", detail: "意(뜻 의) + 見(볼 견)", meaning: "어떤 대상이나 일에 대해 각자 가지고 있는 생각이나 판단이에요.", example: "친구와 서로의 의견을 나누었어요." },
+  "객관적": { hanja: "客觀的", detail: "客(손 객) + 觀(볼 관) + 的(과녁 적)", meaning: "개인의 감정에 치우치지 않고 누구에게나 똑같이 확인되는 성질이에요.", example: "숫자나 날짜는 객관적인 근거가 돼요." },
+  "불평": { hanja: "不平", detail: "不(아닐 불) + 平(평평할 평)", meaning: "마음에 들지 않아 투덜거리며 불만을 나타내는 거예요.", example: "불평만 하기보다 해결 방법을 찾아보아요." },
+  "건의": { hanja: "建議", detail: "建(세울 건) + 議(의논할 의)", meaning: "어떤 문제를 해결할 수 있는 의견이나 안건을 공식적으로 제안하는 거예요.", example: "학생들이 시청에 안전 신호등을 건의했어요." },
+  "참여": { hanja: "參與", detail: "參(참여할 참) + 與(더불 여)", meaning: "어떤 일이나 모임에 들어가 함께 활동하는 거예요.", example: "모두의 참여가 우리 동네를 더 안전하게 만들어요." }
+};
+
+const LESSONS = [
+  {
+    day: 1, subject: "과학", title: "그림자의 길이가 달라지는 까닭",
+    paragraphs: [
+      "맑은 날 운동장에 나가 보면 아침과 낮에 내 그림자의 길이가 다릅니다. 아침에는 그림자가 길게 늘어지지만, [[태양]]이 머리 위로 높이 뜨는 낮 12시 무렵에는 그림자가 발밑으로 아주 짧아집니다.",
+      "이것은 지구가 스스로 한 바퀴 도는 [[자전]] 때문에 태양이 하늘에서 움직이는 것처럼 보이기 때문입니다. 빛이 비스듬히 비추면 [[물체]] 뒤에 빛이 닿지 않는 부분이 넓어져 그림자가 길어지고, 위에서 곧바로 비추면 그림자가 짧아집니다."
+    ],
+    kwQuestion: "이 글에서 그림자 길이 변화의 가장 핵심이 되는 낱말 2개를 골라 보세요.",
+    keywords: ["자전", "운동장", "빛의 각도", "구름"],
+    correctKws: [0, 2],
+    kwExplain: "태양이 비추는 각도(빛의 각도)가 달라지는 이유는 지구의 자전 때문입니다.",
+    quiz: {
+      stem: "오후 5시 해가 서쪽으로 질 때, 나무의 그림자는 어떤 모습일까요?",
+      options: [
+        "아침처럼 그림자가 길고 동쪽을 향한다.",
+        "낮 12시보다 그림자가 훨씬 짧아진다.",
+        "빛이 위에서 바로 비춰 그림자가 사라진다.",
+        "서쪽을 향해 그림자가 길게 생긴다."
+      ],
+      answer: 0,
+      explain: "오후 늦게는 해가 서쪽 낮게 떠서 빛이 비스듬히 비추므로, 반대쪽인 동쪽으로 그림자가 길게 생깁니다."
+    },
+    thinkPrompt: "옛날 사람들은 해시계를 만들어 시간을 알았어요. 그림자가 시간마다 어떻게 달라졌을까요?",
+    thinkExample: "아침에는 서쪽에서 해가 비쳐 그림자가 동쪽으로 길고, 낮에는 짧아졌다가 오후에는 서쪽으로 길어지는 것을 보고 시간을 알았을 거예요."
+  },
+  {
+    day: 2, subject: "사회", title: "지도에서 축척이 알려 주는 것",
+    paragraphs: [
+      "우리 동네 전체를 실제 크기 그대로 종이에 그릴 수는 없습니다. 그래서 지도는 실제 거리를 일정한 [[비율]]로 줄여서 나타내는데, 이것을 [[축척]]이라고 합니다.",
+      "예를 들어 1:10,000 지도는 실제 10,000cm(100m)를 지도 위에 1cm로 줄여 그린 것입니다. 같은 크기의 종이라도 1:5,000 지도는 동네 골목길까지 자세히 보이고, 1:50,000 지도는 더 넓은 [[지역]]을 한눈에 볼 수 있습니다."
+    ],
+    kwQuestion: "이 글의 중심 낱말 2개를 골라 보세요.",
+    keywords: ["축척", "종이", "비율", "나침반"],
+    correctKws: [0, 2],
+    kwExplain: "축척은 실제 거리를 일정한 비율로 줄여 지도에 나타낸 것입니다.",
+    quiz: {
+      stem: "우리 집에서 학교까지 걸어가는 골목길을 자세히 찾으려면 어떤 지도가 더 알맞을까요?",
+      options: ["1:5,000 지도", "1:50,000 지도", "1:100,000 지도", "세계 전도"],
+      answer: 0,
+      explain: "1:5,000 지도는 적게 줄여서 그린 지도이므로, 좁은 지역인 동네 골목길을 가장 자세히 볼 수 있습니다."
+    },
+    thinkPrompt: "여행할 때 넓은 고속도로 노선을 보려면 어떤 축척의 지도가 편할까요?",
+    thinkExample: "넓은 지역을 한눈에 볼 수 있도록 1:50,000처럼 많이 줄여서 그린 지도가 편해요."
+  },
+  {
+    day: 3, subject: "국어", title: "높임 표현이 어색한 까닭",
+    paragraphs: [
+      "지수는 할머니께 \"할머니, 진지 드세요.\"라고 말씀드렸습니다. 그런데 옆에 있던 동생은 \"할머니, 밥 먹으세요.\"라고 말해 할머니께서 웃으셨습니다.",
+      "우리말에는 듣는 사람이나 행동하는 사람을 높이는 높임 [[표현]]이 있습니다. '밥' 대신 '진지', '먹다' 대신 '드시다'처럼 상황에 맞는 낱말을 쓰면 상대를 [[존중]]하는 마음이 더 잘 [[전달]]됩니다."
+    ],
+    kwQuestion: "글의 핵심이 되는 낱말 2개를 골라 보세요.",
+    keywords: ["높임 표현", "웃음", "존중", "동생"],
+    correctKws: [0, 2],
+    kwExplain: "상황에 맞는 높임 표현을 써야 상대를 존중하는 마음이 잘 전해집니다.",
+    quiz: {
+      stem: "다음 중 선생님께 드리는 말씀으로 가장 자연스러운 것은?",
+      options: [
+        "선생님, 교무실에 계세요.",
+        "선생님, 교무실에 있으세요.",
+        "선생님, 제가 여쭤볼 게 있어요.",
+        "선생님, 이 책 좀 봐요."
+      ],
+      answer: 2,
+      explain: "'묻다'의 높임말인 '여쭙다'를 쓴 3번이 바른 높임 표현입니다."
+    },
+    thinkPrompt: "가족이나 선생님께 최근에 썼던 높임말 중 헷갈렸던 표현이 있었나요?",
+    thinkExample: "'할아버지, 안녕히 주무셨어요?'처럼 '자다' 대신 '주무시다'를 쓰는 게 중요해요."
+  },
+  {
+    day: 4, subject: "과학", title: "지층이 차곡차곡 쌓이는 순서",
+    paragraphs: [
+      "바닷가 절벽에 가면 줄무늬가 있는 바위를 볼 수 있습니다. 이것이 자갈, 모래, 진흙 등이 물에 실려 와 오랜 시간 쌓여 만들어진 [[지층]]입니다.",
+      "지층은 특별한 일이 없다면 아래쪽에서부터 위쪽으로 차례대로 쌓입니다. 따라서 지층 속에서 발견된 [[화석]]을 살펴보면, 어느 생물이 더 옛날에 살았는지도 [[짐작]]할 수 있습니다."
+    ],
+    kwQuestion: "이 글의 중심 낱말 2개를 골라 보세요.",
+    keywords: ["지층", "절벽", "쌓이는 순서", "바닷물"],
+    correctKws: [0, 2],
+    kwExplain: "지층은 아래에서 위로 차례대로 쌓이므로 지층의 순서를 보면 옛날 생물의 시기를 알 수 있습니다.",
+    quiz: {
+      stem: "지층 A(맨 아래), B(중간), C(맨 위)에서 각각 다른 화석이 나왔다면 가장 오래된 화석은 어디에 있을까요?",
+      options: ["지층 A (맨 아래)", "지층 B (중간)", "지층 C (맨 위)", "세 지층 모두 같은 시기이다."],
+      answer: 0,
+      explain: "지층은 아래부터 먼저 쌓이므로 맨 아래 지층 A에 있는 화석이 가장 오래된 것입니다."
+    },
+    thinkPrompt: "만약 지층이 땅의 힘으로 뒤집혀 있다면 연구자들은 어떻게 순서를 알아낼 수 있을까요?",
+    thinkExample: "지층 속 알갱이 크기나 다른 지역의 지층, 화석의 종류를 비교해서 원래 순서를 추론할 수 있어요."
+  },
+  {
+    day: 5, subject: "수학", title: "어림하기가 유용한 순간",
+    paragraphs: [
+      "마트에서 1,980원짜리 우유와 2,950원짜리 빵, 4,100원짜리 사과를 장바구니에 담았습니다. 계산대에 가기 전에 만 원 한 장으로 살 수 있을지 빠르게 알고 싶습니다.",
+      "이럴 때는 정확한 계산 대신 '올림'이나 '[[반올림]]'으로 [[어림]]해 보면 [[편리]]합니다. 각각 2,000원, 3,000원, 4,000원으로 어림해 더하면 약 9,000원이므로 만 원으로 충분하다는 것을 금방 알 수 있습니다."
+    ],
+    kwQuestion: "이 글의 중심 낱말 2개를 골라 보세요.",
+    keywords: ["어림하기", "장바구니", "반올림", "거스름돈"],
+    correctKws: [0, 2],
+    kwExplain: "정확한 값이 필요 없을 때는 반올림 등으로 어림하기를 하면 빠르게 판단할 수 있습니다.",
+    quiz: {
+      stem: "1,200원짜리 공책 4권을 살 때, 5,000원으로 살 수 있는지 '올림'으로 안전하게 어림해 보면 얼마일까요?",
+      options: [
+        "1,000원 × 4 = 4,000원",
+        "1,500원 × 4 = 6,000원",
+        "2,000원 × 4 = 8,000원",
+        "1,200원을 1,000원으로 버림한다."
+      ],
+      answer: 1,
+      explain: "돈이 모자라지 않게 확인하려면 원래 값보다 조금 크게 어림(올림)하는 편이 안전합니다."
+    },
+    thinkPrompt: "생활 속에서 정확한 숫자보다 어림한 숫자가 더 잘 쓰이는 경우는 언제일까요?",
+    thinkExample: "우리 반 친구들의 간식 개수를 준비할 때나, 버스 도착까지 남은 시간을 말할 때 어림해서 말해요."
+  },
+  {
+    day: 6, subject: "도덕", title: "공공장소에서 지켜야 할 선",
+    paragraphs: [
+      "도서관은 누구나 조용히 책을 읽고 공부하는 곳입니다. 그런데 한 사람이 큰 소리로 통화를 하면 주변에 있던 수십 명의 [[집중]]이 한꺼번에 깨집니다.",
+      "내가 편하자고 한 작은 행동이 다른 사람의 [[권리]]를 빼앗을 수 있습니다. [[공공장소]]에서는 '나 혼자'가 아니라 '함께 쓰는 공간'이라는 생각을 먼저 떠올려야 합니다."
+    ],
+    kwQuestion: "이 글의 핵심 낱말 2개를 골라 보세요.",
+    keywords: ["공공장소", "통화", "배려", "집중"],
+    correctKws: [0, 2],
+    kwExplain: "공공장소에서는 함께 쓰는 사람을 위한 배려가 필요합니다.",
+    quiz: {
+      stem: "이 글의 글쓴이가 가장 강조하고 싶은 생각은 무엇인가요?",
+      options: [
+        "도서관에서는 절대 말을 하면 안 된다.",
+        "공공장소에서는 다른 사람에게 피해를 주지 않도록 배려해야 한다.",
+        "휴대폰은 도서관 밖에 두고 들어가야 한다.",
+        "집에서 책을 읽는 것이 가장 좋다."
+      ],
+      answer: 1,
+      explain: "글쓴이는 함께 쓰는 공공장소에서 타인의 권리를 존중하고 배려해야 한다는 점을 말하고 있습니다."
+    },
+    thinkPrompt: "도서관이나 엘리베이터에서 내가 지킬 수 있는 작은 배려는 무엇이 있을까요?",
+    thinkExample: "도서관에서는 휴대폰을 진동으로 바꾸고, 엘리베이터에서는 내리는 사람이 먼저 내릴 수 있게 비켜 서요."
+  },
+  {
+    day: 7, subject: "사회", title: "촌락과 도시가 서로 돕는 까닭",
+    paragraphs: [
+      "[[도시]]에는 높은 건물과 회사, 병원이 많지만 넓은 논과 밭은 적습니다. 반대로 [[촌락]]에는 신선한 채소와 쌀, 생선 같은 먹거리가 풍부하지만 큰 병원이나 문화 시설이 부족합니다.",
+      "그래서 도시는 촌락에서 [[생산]]한 농수산물을 사 오고, 촌락 사람들은 도시의 병원이나 백화점, 대학을 이용합니다. 이처럼 촌락과 도시는 서로 부족한 점을 채워 주며 함께 살아갑니다."
+    ],
+    kwQuestion: "이 글의 중심 낱말 2개를 골라 보세요.",
+    keywords: ["촌락과 도시", "백화점", "상호 의존", "채소"],
+    correctKws: [0, 2],
+    kwExplain: "촌락과 도시는 서로 필요한 것을 주고받으며 돕는 관계(상호 의존)입니다.",
+    quiz: {
+      stem: "만약 촌락에서 도시로 농산물 이동이 일주일간 멈춘다면 도시에 어떤 일이 생길까요?",
+      options: [
+        "도시의 병원이 문을 닫는다.",
+        "신선한 채소와 과일을 구하기 어려워진다.",
+        "도시 사람들이 모두 촌락으로 이사한다.",
+        "아무런 변화가 없다."
+      ],
+      answer: 1,
+      explain: "도시는 먹거리의 많은 부분을 촌락에 의존하므로 신선한 농산물을 구하기 어려워집니다."
+    },
+    thinkPrompt: "내가 오늘 먹은 음식 중에서 촌락에서 온 재료는 무엇이 있을까요?",
+    thinkExample: "아침에 먹은 밥의 쌀, 시금치나물, 달걀 등이 모두 농촌이나 촌락에서 길러 온 재료예요."
+  },
+  {
+    day: 8, subject: "과학", title: "식물이 씨앗을 멀리 퍼뜨리는 전략",
+    paragraphs: [
+      "식물은 동물처럼 다리가 없어 걸어서 [[이동]]할 수 없습니다. 만약 모든 씨앗이 어미 식물 바로 아래에만 떨어진다면, 햇빛과 물, [[양분]]을 두고 서로 [[다투다]]가 함께 자라기 어려울 것입니다.",
+      "그래서 민들레는 갓털을 달아 바람을 타고 날아가고, 도깨비바늘은 동물 털에 붙어 먼 곳으로 이동합니다. 봉선화처럼 열매가 톡 터지며 씨앗을 튕겨 보내는 식물도 있습니다."
+    ],
+    kwQuestion: "이 글의 중심 낱말 2개를 골라 보세요.",
+    keywords: ["씨앗 퍼뜨리기", "동물 털", "경쟁 피하기", "민들레"],
+    correctKws: [0, 2],
+    kwExplain: "식물은 한곳에서 햇빛과 양분을 두고 경쟁하지 않으려고 다양한 방법으로 씨앗을 멀리 퍼뜨립니다.",
+    quiz: {
+      stem: "도깨비바늘 씨앗 끝에 갈고리 같은 가시가 붙어 있는 까닭을 바르게 추론한 것은?",
+      options: [
+        "바람을 잘 타기 위해서",
+        "물에 둥둥 떠다니기 위해서",
+        "지나가는 동물이나 사람 옷에 붙어 멀리 가기 위해서",
+        "새가 먹지 못하게 막기 위해서"
+      ],
+      answer: 2,
+      explain: "갈고리 모양 가시는 동물의 털이나 사람의 옷에 잘 달라붙어 먼 곳까지 이동하는 데 알맞은 구조입니다."
+    },
+    thinkPrompt: "연꽃이나 코코넛처럼 물가에 사는 식물은 어떤 방법으로 씨앗을 퍼뜨릴까요?",
+    thinkExample: "씨앗이 가볍거나 껍질 안에 공기가 들어 있어서 물에 떠서 멀리 흘러갈 것 같아요."
+  },
+  {
+    day: 9, subject: "국어", title: "사실과 의견을 구별하며 읽기",
+    paragraphs: [
+      "\"경주 불국사는 통일 신라 시대에 세워진 절이다.\"라는 문장은 누구에게나 확인되는 '[[사실]]'입니다. 반면 \"불국사는 우리나라에서 가장 아름다운 절이다.\"는 글쓴이의 생각인 '[[의견]]'입니다.",
+      "글을 읽을 때 사실과 의견을 구별하지 못하면 다른 사람의 생각을 [[객관적]]인 사실로 착각하기 쉽습니다. 근거가 있는 사실인지, 개인의 느낌인지 따져 보며 읽는 습관이 중요합니다."
+    ],
+    kwQuestion: "이 글의 핵심 낱말 2개를 골라 보세요.",
+    keywords: ["사실과 의견", "불국사", "구별하기", "신라"],
+    correctKws: [0, 2],
+    kwExplain: "글을 읽을 때는 객관적인 사실과 글쓴이의 의견을 구별해서 읽어야 합니다.",
+    quiz: {
+      stem: "다음 중 '사실'에 해당하는 문장은 어느 것인가요?",
+      options: [
+        "겨울에는 따끈한 어묵이 제일 맛있다.",
+        "경주시립도서관에서는 1인당 5권까지 빌릴 수 있다.",
+        "추운 날보다 더운 날이 놀기 더 좋다.",
+        "주말에는 집에서 쉬는 것이 최고다."
+      ],
+      answer: 1,
+      explain: "도서관 대출 권수 규정은 실제로 확인 가능한 객관적인 사실이고, 나머지는 개인의 느낌과 의견입니다."
+    },
+    thinkPrompt: "오늘 친구나 가족과 나눈 말 중 '의견'이었던 말 한 가지를 떠올려 보세요.",
+    thinkExample: "'이 만화책이 제일 재미있어'라고 말한 것은 내 느낌이라서 의견이에요."
+  },
+  {
+    day: 10, subject: "사회", title: "우리 지역의 문제, 함께 해결해요",
+    paragraphs: [
+      "학교 앞 횡단보도 신호등 시간이 너무 짧아 저학년 동생들이 건너기 위험하다는 이야기가 나왔습니다. 혼자 [[불평]]만 하면 바뀌지 않지만, 문제를 알리고 해결 방법을 찾으면 달라집니다.",
+      "학생들이 직접 건너는 시간을 재어 보고, 안전을 바라는 편지를 모아 시청이나 교육청에 [[건의]]할 수 있습니다. 작은 관심과 [[참여]]가 우리 동네를 더 안전하게 만듭니다."
+    ],
+    kwQuestion: "이 글의 중심 낱말 2개를 골라 보세요.",
+    keywords: ["지역 문제", "횡단보도", "참여와 해결", "동생"],
+    correctKws: [0, 2],
+    kwExplain: "지역의 문제를 해결하려면 주민과 학생의 관심과 적극적인 참여가 필요합니다.",
+    quiz: {
+      stem: "이 글에서 학생들이 시청에 건의하기 전에 먼저 '건너는 시간을 재어 본' 까닭은 무엇일까요?",
+      options: [
+        "신호등 색깔을 바꾸고 싶어서",
+        "주장에 객관적인 근거를 갖추기 위해서",
+        "달리기 연습을 하기 위해서",
+        "시청 위치를 알아보기 위해서"
+      ],
+      answer: 1,
+      explain: "실제로 몇 초가 걸리는지 재어 보면 왜 위험한지 분명한 근거를 들어 설득할 수 있기 때문입니다."
+    },
+    thinkPrompt: "우리 동네나 학교 주변에서 불편하거나 바뀌었으면 하는 점이 있다면 무엇인가요?",
+    thinkExample: "밤에 골목길이 조금 어두워서 가로등이 하나 더 생기면 좋겠어요."
+  }
+];
+
+// Standalone browser storage (GitHub Pages): keep progress in localStorage so it
+// survives refreshes and reopenings on the kids' phones.
+const store = {
+  get(key) { try { return localStorage.getItem(key); } catch (e) { return null; } },
+  set(key, value) { try { localStorage.setItem(key, value); } catch (e) {} },
+  remove(key) { try { localStorage.removeItem(key); } catch (e) {} }
+};
+let activeDay = Number(store.get("g4_active_day")) || 1;
+if (activeDay < 1 || activeDay > LESSONS.length) activeDay = 1;
+let currentModalWord = null;
+
+function isDone(day) { return store.get("g4_done_d" + day) === "1"; }
+function isVocabLearned(word) { return store.get("g4_vocab_" + word) === "1"; }
+function getKwState(day) {
+  try { return JSON.parse(store.get("g4_kw_d" + day)) || []; } catch (e) { return []; }
+}
+function getQuizPick(day) {
+  const v = store.get("g4_quiz_d" + day);
+  return v === null ? null : Number(v);
+}
+function getThink(day) { return store.get("g4_think_d" + day) || ""; }
+
+function renderProgress() {
+  const done = LESSONS.filter(l => isDone(l.day)).length;
+  document.getElementById("doneCount").textContent = done;
+  document.getElementById("doneBar").style.width = `${Math.round((done / LESSONS.length) * 100)}%`;
+
+  const learnedCount = Object.keys(VOCAB).filter(w => isVocabLearned(w)).length;
+  document.getElementById("vocabCount").textContent = `${learnedCount} / ${Object.keys(VOCAB).length}개`;
+}
+
+function renderDayChips() {
+  const wrap = document.getElementById("dayChips");
+  wrap.innerHTML = "";
+  LESSONS.forEach(l => {
+    const btn = document.createElement("button");
+    btn.type = "button";
+    btn.className = "day-chip" + (l.day === activeDay ? " active" : "");
+    btn.innerHTML = `${isDone(l.day) ? '<span class="dot-done"></span>' : ''}<span>${l.day}일차</span>`;
+    btn.addEventListener("click", () => {
+      activeDay = l.day;
+      store.set("g4_active_day", String(activeDay));
+      renderDayChips();
+      renderLesson();
+    });
+    wrap.appendChild(btn);
+  });
+}
+
+function buildPassageEl(paragraphs) {
+  const box = document.createElement("div");
+  box.className = "passage";
+  paragraphs.forEach(text => {
+    const p = document.createElement("p");
+    const parts = text.split(/(\[\[[^\]]+\]\])/g);
+    parts.forEach(part => {
+      if (part.startsWith("[[") && part.endsWith("]]")) {
+        const word = part.slice(2, -2);
+        const btn = document.createElement("button");
+        btn.type = "button";
+        btn.className = "vocab-word" + (isVocabLearned(word) ? " learned" : "");
+        btn.textContent = word;
+        btn.addEventListener("click", () => openWordModal(word));
+        p.appendChild(btn);
+      } else {
+        p.appendChild(document.createTextNode(part));
+      }
+    });
+    box.appendChild(p);
+  });
+  return box;
+}
+
+function openWordModal(word) {
+  const info = VOCAB[word];
+  if (!info) return;
+  currentModalWord = word;
+  document.getElementById("wmWord").textContent = word;
+  document.getElementById("wmHanja").textContent = info.hanja;
+  document.getElementById("wmHanjaDetail").textContent = info.detail;
+  document.getElementById("wmMeaning").textContent = info.meaning;
+  document.getElementById("wmExample").textContent = "예문: " + info.example;
+  updateModalLearnBtn();
+  document.getElementById("wordModalBackdrop").classList.add("open");
+}
+
+function updateModalLearnBtn() {
+  if (!currentModalWord) return;
+  const learned = isVocabLearned(currentModalWord);
+  const btn = document.getElementById("wmLearnBtn");
+  btn.textContent = learned ? "외운 단어예요! (해제하기)" : "이 단어 외웠어요!";
+}
+
+document.getElementById("wmLearnBtn").addEventListener("click", () => {
+  if (!currentModalWord) return;
+  if (isVocabLearned(currentModalWord)) store.remove("g4_vocab_" + currentModalWord);
+  else store.set("g4_vocab_" + currentModalWord, "1");
+  updateModalLearnBtn();
+  renderProgress();
+  renderLesson();
+});
+
+document.getElementById("wmCloseBtn").addEventListener("click", () => {
+  document.getElementById("wordModalBackdrop").classList.remove("open");
+});
+document.getElementById("wordModalBackdrop").addEventListener("click", (e) => {
+  if (e.target.id === "wordModalBackdrop") {
+    document.getElementById("wordModalBackdrop").classList.remove("open");
+  }
+});
+
+function renderLesson() {
+  const l = LESSONS.find(x => x.day === activeDay);
+  const area = document.getElementById("lessonArea");
+  area.innerHTML = "";
+
+  // 1. Passage card
+  const pCard = document.createElement("section");
+  pCard.className = "nb-card card-gap";
+  pCard.innerHTML = `
+    <div class="lesson-head">
+      <span class="tag">${l.day}일차 · ${l.subject}</span>
+      ${isDone(l.day) ? '<span class="tag tag-done">학습 완료</span>' : ''}
+    </div>
+    <h2 class="lesson-title">${l.title}</h2>
+    <div class="vocab-tip">
+      <svg class="glyph" aria-hidden="true"><use href="#glyph-book"></use></svg>
+      <span>노란색 단어를 누르면 한자 뜻과 설명 카드가 열려요!</span>
+    </div>
+  `;
+  pCard.appendChild(buildPassageEl(l.paragraphs));
+  area.appendChild(pCard);
+
+  // 2. Keywords card
+  const kwCard = document.createElement("section");
+  kwCard.className = "nb-card card-gap";
+  kwCard.innerHTML = `
+    <div>
+      <div class="step-title">1단계 · 중심 낱말 찾기</div>
+      <div class="step-sub" style="margin-top:4px;">${l.kwQuestion}</div>
+    </div>
+  `;
+  const kwGrid = document.createElement("div");
+  kwGrid.className = "kw-grid";
+  let pickedKws = getKwState(l.day);
+
+  const kwExplain = document.createElement("div");
+  kwExplain.className = "explain-box";
+  kwExplain.style.display = "none";
+
+  function updateKwUI() {
+    if (l.correctKws.every(idx => pickedKws.includes(idx))) {
+      kwExplain.style.display = "block";
+      kwExplain.textContent = "정답! " + l.kwExplain;
+    }
+  }
+
+  l.keywords.forEach((word, idx) => {
+    const btn = document.createElement("button");
+    btn.type = "button";
+    btn.className = "kw-btn";
+    btn.textContent = word;
+    if (pickedKws.includes(idx)) btn.classList.add(l.correctKws.includes(idx) ? "correct" : "wrong");
+    btn.addEventListener("click", () => {
+      if (!pickedKws.includes(idx)) {
+        pickedKws.push(idx);
+        store.set("g4_kw_d" + l.day, JSON.stringify(pickedKws));
+      }
+      btn.classList.add(l.correctKws.includes(idx) ? "correct" : "wrong");
+      updateKwUI();
+    });
+    kwGrid.appendChild(btn);
+  });
+  kwCard.appendChild(kwGrid);
+  kwCard.appendChild(kwExplain);
+  updateKwUI();
+  area.appendChild(kwCard);
+
+  // 3. Quiz card
+  const qCard = document.createElement("section");
+  qCard.className = "nb-card card-gap";
+  qCard.innerHTML = `
+    <div class="step-title">2단계 · 추론 문제 풀기</div>
+    <div class="q-stem">${l.quiz.stem}</div>
+  `;
+  const optList = document.createElement("div");
+  optList.className = "opt-list";
+  const qExplain = document.createElement("div");
+  qExplain.className = "explain-box";
+  qExplain.style.display = "none";
+
+  let pickedOpt = getQuizPick(l.day);
+  function renderOptions() {
+    optList.innerHTML = "";
+    l.quiz.options.forEach((opt, idx) => {
+      const btn = document.createElement("button");
+      btn.type = "button";
+      btn.className = "opt-btn";
+      if (pickedOpt !== null) {
+        if (idx === l.quiz.answer) btn.classList.add("picked-right");
+        else if (idx === pickedOpt) btn.classList.add("picked-wrong");
+      }
+      btn.innerHTML = `<span class="opt-num">${idx + 1}.</span><span>${opt}</span>`;
+      btn.addEventListener("click", () => {
+        pickedOpt = idx;
+        store.set("g4_quiz_d" + l.day, String(idx));
+        renderOptions();
+        qExplain.style.display = "block";
+        qExplain.textContent = (idx === l.quiz.answer ? "정답이에요! " : "아쉬워요. ") + l.quiz.explain;
+      });
+      optList.appendChild(btn);
+    });
+    if (pickedOpt !== null) {
+      qExplain.style.display = "block";
+      qExplain.textContent = (pickedOpt === l.quiz.answer ? "정답이에요! " : "아쉬워요. ") + l.quiz.explain;
+    }
+  }
+  renderOptions();
+  qCard.appendChild(optList);
+  qCard.appendChild(qExplain);
+  area.appendChild(qCard);
+
+  // 4. Think card
+  const tCard = document.createElement("section");
+  tCard.className = "nb-card card-gap";
+  tCard.innerHTML = `
+    <div>
+      <div class="step-title">3단계 · 이어 생각하기</div>
+      <div class="step-sub" style="margin-top:4px;">${l.thinkPrompt}</div>
+    </div>
+  `;
+  const ta = document.createElement("textarea");
+  ta.className = "textarea";
+  ta.placeholder = "내 생각을 짧게 적어 보세요";
+  ta.value = getThink(l.day);
+  ta.addEventListener("input", () => {
+    store.set("g4_think_d" + l.day, ta.value);
+  });
+
+  const exBox = document.createElement("div");
+  exBox.className = "explain-box";
+  exBox.style.display = "none";
+  exBox.textContent = "예시 답안: " + l.thinkExample;
+
+  const btnRow = document.createElement("div");
+  btnRow.className = "btn-row";
+
+  const exBtn = document.createElement("button");
+  exBtn.type = "button";
+  exBtn.className = "btn-secondary";
+  exBtn.textContent = "예시 보기";
+  exBtn.addEventListener("click", () => {
+    const open = exBox.style.display === "block";
+    exBox.style.display = open ? "none" : "block";
+    exBtn.textContent = open ? "예시 보기" : "예시 닫기";
+  });
+
+  const doneBtn = document.createElement("button");
+  doneBtn.type = "button";
+  doneBtn.className = "btn-primary";
+  doneBtn.textContent = isDone(l.day) ? "완료됨 (다시 누르면 해제)" : "오늘 학습 완료!";
+  doneBtn.addEventListener("click", () => {
+    const next = !isDone(l.day);
+    if (next) store.set("g4_done_d" + l.day, "1");
+    else store.remove("g4_done_d" + l.day);
+    renderProgress();
+    renderDayChips();
+    renderLesson();
+  });
+
+  btnRow.appendChild(exBtn);
+  btnRow.appendChild(doneBtn);
+  tCard.appendChild(ta);
+  tCard.appendChild(exBox);
+  tCard.appendChild(btnRow);
+  area.appendChild(tCard);
+}
+
+renderProgress();
+renderDayChips();
+renderLesson();
+</script>
+</body>
+</html>

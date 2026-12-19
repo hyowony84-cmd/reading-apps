@@ -1,0 +1,231 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<title>문해력 학습 앱</title>
+<meta name="description" content="초4 추론 문해력 · 초6 한 문장 요약 문해력 — 매일 10일치 지문으로 문해력을 키워요.">
+<meta name="theme-color" content="#FFFDF7" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#13151A" media="(prefers-color-scheme: dark)">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<meta name="apple-mobile-web-app-title" content="문해력 학습">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ctext y='.9em' font-size='90'%3E📚%3C/text%3E%3C/svg%3E">
+<style>
+:root {
+  --ground: #FFFDF7;
+  --card: #FFFFFF;
+  --ink: #141414;
+  --quiet: #525252;
+  --fill: #F4F1EA;
+  --yellow: #FFE14D;
+  --mint: #9BF0C7;
+  --sky: #A8DCFF;
+  --coral: #FFACA3;
+  --lavender: #E4D9FF;
+  --peach: #FFD6BA;
+  --shadow: 4px 4px 0 var(--ink);
+  --shadow-lg: 6px 6px 0 var(--ink);
+}
+@media (prefers-color-scheme: dark) {
+  :root {
+    --ground: #13151A;
+    --card: #1D2028;
+    --ink: #F3F4F6;
+    --quiet: #B4B9C4;
+    --fill: #272B36;
+    --yellow: #D9B310;
+    --mint: #1E7A52;
+    --sky: #236494;
+    --coral: #9E3B33;
+    --lavender: #6D4AFF;
+    --peach: #B4533C;
+    --shadow: 4px 4px 0 #000000;
+    --shadow-lg: 6px 6px 0 #000000;
+  }
+}
+* { box-sizing: border-box; }
+body {
+  margin: 0;
+  background: var(--ground);
+  color: var(--ink);
+  font-family: Pretendard, system-ui, -apple-system, "Apple SD Gothic Neo", "Noto Sans KR", sans-serif;
+  word-break: keep-all;
+  overflow-wrap: break-word;
+  -webkit-tap-highlight-color: transparent;
+}
+.wrap {
+  max-width: 720px;
+  margin: 0 auto;
+  padding: 28px 16px calc(40px + env(safe-area-inset-bottom));
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+}
+.hero {
+  background: var(--yellow);
+  color: #141414;
+  border: 2.5px solid #141414;
+  border-radius: 18px;
+  box-shadow: var(--shadow-lg);
+  padding: 20px 18px;
+  display: flex;
+  align-items: center;
+  gap: 14px;
+}
+@media (prefers-color-scheme: dark) {
+  .hero { border-color: #000; color: #141414; }
+}
+.hero-emoji { font-size: 46px; line-height: 1; flex-shrink: 0; }
+.hero-title {
+  font-family: "Jua", "Apple SD Gothic Neo", system-ui, sans-serif;
+  font-size: 26px;
+  line-height: 1.2;
+  letter-spacing: -0.5px;
+}
+.hero-sub { font-size: 14px; font-weight: 600; opacity: 0.78; margin-top: 4px; line-height: 1.45; }
+.section-label { font-size: 13px; font-weight: 800; color: var(--quiet); letter-spacing: 0.2px; margin: 4px 2px -6px; }
+.cards { display: grid; grid-template-columns: 1fr; gap: 16px; }
+@media (min-width: 620px) { .cards { grid-template-columns: 1fr 1fr; } }
+.app-card {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  padding: 20px 18px;
+  border: 2.5px solid var(--ink);
+  border-radius: 18px;
+  background: var(--card);
+  color: var(--ink);
+  text-decoration: none;
+  box-shadow: var(--shadow-lg);
+  transition: transform 100ms ease-out, box-shadow 100ms ease-out;
+}
+.app-card:active { transform: translate(3px, 3px); box-shadow: 3px 3px 0 var(--ink); }
+.app-card.g4 { border-top: 12px solid var(--sky); }
+.app-card.g6 { border-top: 12px solid var(--lavender); }
+.card-top { display: flex; align-items: center; gap: 12px; }
+.card-emoji {
+  width: 56px; height: 56px; flex-shrink: 0;
+  display: inline-flex; align-items: center; justify-content: center;
+  font-size: 34px; line-height: 1;
+  border: 2px solid var(--ink); border-radius: 14px;
+}
+.g4 .card-emoji { background: var(--sky); }
+.g6 .card-emoji { background: var(--lavender); }
+.card-title {
+  font-family: "Jua", "Apple SD Gothic Neo", system-ui, sans-serif;
+  font-size: 21px; line-height: 1.25;
+}
+.card-grade { font-size: 12px; font-weight: 800; color: var(--quiet); margin-top: 2px; }
+.card-desc { font-size: 14px; line-height: 1.55; color: var(--quiet); margin: 0; }
+.pills { display: flex; flex-wrap: wrap; gap: 6px; }
+.pill {
+  font-size: 12px; font-weight: 700;
+  padding: 5px 9px;
+  border: 2px solid var(--ink);
+  border-radius: 999px;
+  background: var(--fill);
+  color: var(--ink);
+}
+.progress-row { display: flex; flex-direction: column; gap: 6px; margin-top: 2px; }
+.progress-text { display: flex; justify-content: space-between; font-size: 12.5px; font-weight: 800; }
+.bar-track {
+  height: 12px; border: 2px solid var(--ink); border-radius: 999px;
+  background: var(--fill); overflow: hidden;
+}
+.bar-fill { height: 100%; width: 0%; background: var(--ink); border-radius: 999px; transition: width 200ms ease-out; }
+.go-btn {
+  margin-top: 4px;
+  display: inline-flex; align-items: center; justify-content: center; gap: 6px;
+  min-height: 48px;
+  border: 2px solid var(--ink); border-radius: 12px;
+  background: var(--ink); color: var(--ground);
+  font-size: 15px; font-weight: 800;
+  box-shadow: 3px 3px 0 var(--ink);
+}
+.g4 .go-btn { background: var(--sky); color: #141414; border-color: #141414; box-shadow: 3px 3px 0 #141414; }
+.g6 .go-btn { background: var(--lavender); color: #141414; border-color: #141414; box-shadow: 3px 3px 0 #141414; }
+.foot-note {
+  font-size: 12.5px; line-height: 1.55; color: var(--quiet);
+  text-align: center; padding: 4px 8px 0;
+}
+</style>
+</head>
+<body>
+<main class="wrap">
+  <header class="hero">
+    <div class="hero-emoji" aria-hidden="true">📚</div>
+    <div>
+      <div class="hero-title">문해력 학습 앱</div>
+      <div class="hero-sub">매일 한 지문씩, 10일 동안 문해력을 키워 봐요!</div>
+    </div>
+  </header>
+
+  <div class="section-label">오늘의 학습을 골라 볼까요?</div>
+
+  <div class="cards">
+    <a class="app-card g4" href="./grade4/">
+      <div class="card-top">
+        <span class="card-emoji" aria-hidden="true">📖</span>
+        <div>
+          <div class="card-title">초4 추론 문해력</div>
+          <div class="card-grade">초등학교 4학년 · 10일</div>
+        </div>
+      </div>
+      <p class="card-desc">지문을 읽고 중심 낱말을 찾은 뒤, 한 걸음 더 생각하는 추론 문제를 풀어요.</p>
+      <div class="pills">
+        <span class="pill">중심 낱말</span>
+        <span class="pill">4지선다 추론</span>
+        <span class="pill">한자 어휘 카드</span>
+      </div>
+      <div class="progress-row">
+        <div class="progress-text"><span>학습 진도</span><span id="g4ProgressText">0 / 10일</span></div>
+        <div class="bar-track"><div class="bar-fill" id="g4ProgressBar"></div></div>
+      </div>
+      <div class="go-btn">초4 추론 문해력 시작하기 →</div>
+    </a>
+
+    <a class="app-card g6" href="./grade6/">
+      <div class="card-top">
+        <span class="card-emoji" aria-hidden="true">📝</span>
+        <div>
+          <div class="card-title">초6 한 문장 요약 문해력</div>
+          <div class="card-grade">초등학교 6학년 · 10일</div>
+        </div>
+      </div>
+      <p class="card-desc">지문의 중심 낱말을 잡고 추론·확인 문제를 푼 뒤, 핵심을 한 문장으로 요약해요.</p>
+      <div class="pills">
+        <span class="pill">중심 낱말</span>
+        <span class="pill">추론·확인 문제</span>
+        <span class="pill">한 문장 요약</span>
+      </div>
+      <div class="progress-row">
+        <div class="progress-text"><span>학습 진도</span><span id="g6ProgressText">0 / 10일</span></div>
+        <div class="bar-track"><div class="bar-fill" id="g6ProgressBar"></div></div>
+      </div>
+      <div class="go-btn">초6 한 문장 요약 시작하기 →</div>
+    </a>
+  </div>
+
+  <p class="foot-note">학습 기록은 이 브라우저에 저장돼요. 같은 휴대폰에서 다시 열면 이어서 공부할 수 있어요.</p>
+</main>
+<script>
+(function () {
+  function get(key) { try { return localStorage.getItem(key); } catch (e) { return null; } }
+  function countDone(prefix) {
+    var n = 0;
+    for (var d = 1; d <= 10; d++) { if (get(prefix + "_done_d" + d) === "1") n++; }
+    return n;
+  }
+  [["g4", "g4ProgressText", "g4ProgressBar"], ["g6", "g6ProgressText", "g6ProgressBar"]].forEach(function (item) {
+    var done = countDone(item[0]);
+    var textEl = document.getElementById(item[1]);
+    var barEl = document.getElementById(item[2]);
+    if (textEl) textEl.textContent = done + " / 10일";
+    if (barEl) barEl.style.width = Math.round((done / 10) * 100) + "%";
+  });
+})();
+</script>
+</body>
+</html>
